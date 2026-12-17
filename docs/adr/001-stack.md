@@ -1,0 +1,123 @@
+# ADR-001: Stack and hosting on free tiers
+
+**Status:** Accepted (limits table pending: fill in from each console on sign-up)
+**Date:** 17 Dec 2026
+**Deciders:** RP
+**Related:** [spec.md](../spec.md) · Brief section 10 · Stack check of 17 Dec 2026
+
+---
+
+## Context
+
+Heisenscope has to run in public, for free, for at least the 2027 internship and placement season. The constraints:
+
+- **Zero cost and no credit card.** I'm a student. Any service that needs a card, even for a trial, is out.
+- **Mostly MERN + TypeScript,** so about three-quarters of the work stays in a stack I'm learning and can defend in interviews.
+- **A queue between ingest and scoring,** so `/ingest` returns fast and re-scoring and LLM tagging can retry (ADR-003 covers the queue itself).
+- **One LLM feature** (the root-cause tagger) that must keep working when a free quota runs out, because a recruiter might open the demo during a rate-limit spike.
+- **Free tiers change often.** Several of these plans are only weeks old. Railway's free plan changed on 4 Dec 2026, Gemini 2.0 Flash was shut down on 1 Jun 2026, and Cerebras started asking for a card between the brief (16 Dec) and the re-check (17 Dec). The limits I design for must be the ones my own consoles show, not ones copied from a blog.
+
+## Decision
+
+### Code and tooling (all open source)
+
+| Layer | Choice |
+|---|---|
+| Language | TypeScript everywhere, Node.js |
+| Repo layout | npm-workspaces monorepo: `apps/web`, `apps/api`, `packages/shared` |
+| Frontend | React + Vite |
+| API | Express, Zod for request and LLM-output validation |
+| Queue | BullMQ + ioredis |
+| Database access | MongoDB Node driver (or Mongoose) |
+| Tests and lint | Vitest and ESLint for the app; Jest for the flaky-zoo repo |
+| Local run | One Dockerfile per service + `docker-compose.yml` |
+| Load test | k6 |
+
+### Hosted services
+
+| Layer | Service | Notes |
+|---|---|---|
+| Frontend | Vercel Hobby | Backup: Render or Railway static site |
+| API + worker | Railway Free, **one service** | The BullMQ worker runs inside the API process |
+| Redis | Railway Free, **second service** | Memory capped; not Upstash (BullMQ polling would burn its command quota) |
+| Backup API host | Render free web service | Only if Railway fails; no free background workers there |
+| Database | MongoDB Atlas Free cluster (formerly M0) | Batch writes, TTL on old executions |
+| LLM, primary | Gemini API free tier, **Flash-Lite by default** | Flash saved for the final evaluation run |
+| LLM, fallback 1 | Groq free plan | Short prompts (8K tokens/min) |
+| LLM, fallback 2 | OpenRouter `:free` models | 50 requests/day without buying credits |
+| LLM, last resort | Cached / demo mode | Replays stored responses from MongoDB |
+| CI | GitHub Actions on public repos | App repo and zoo repo stay public |
+| Errors | Sentry Developer (upgraded via Student Pack if verified) | |
+| Load test | k6 locally; Grafana Cloud Free if I want hosted runs | |
+| Safety net | GitHub Student Developer Pack | Atlas $50 credit, Azure $100, Heroku credit |
+
+### Rules that follow from this decision
+
+1. Every model call goes through one `LLMProvider` interface. Order: Gemini → Groq → OpenRouter `:free` → cached/demo mode.
+2. Every LLM response is cached in MongoDB on `(model, promptHash)`, so re-running an evaluation costs nothing.
+3. Model IDs are pinned in environment config, never hard-coded. A model listed as free may already be shut down.
+4. LLM output is validated with Zod; on invalid output, retry once, then store `unknown`.
+5. Only public or synthetic test data is sent to any LLM.
+6. Executions are written in batches, with a TTL index on old rows and pre-aggregated per-test stats.
+
+## Recorded free-tier limits
+
+The "Docs say" column is from official pages checked on 16-17 Dec 2026. **The "My console shows" column is mine to fill in on the day I sign up**, copied from the service's own dashboard or usage page. Where the two differ, the console wins and I note it under Consequences.
+
+| Service | Docs say (16-17 Dec 2026) | My console shows | Date checked |
+|---|---|---|---|
+| Vercel Hobby | 100 GB fast data transfer, 1M CDN requests, 1M function invocations a month; going over pauses the feature for up to 30 days | `TODO(RP)` | `TODO` |
+| Railway Free | $5 usage a month, no card. 1 project, up to 3 services, 0.5 GB RAM and 1 vCPU each. Sleeps after 5-10 min with no outbound traffic. No cron. RAM $10/GB-month, CPU $20/vCPU-month | `TODO(RP)`: plan name, monthly credit, per-service RAM/CPU cap | `TODO` |
+| Render free (backup) | 750 instance-hours a month; spins down after 15 min idle; ~1 min wake; no free background workers or cron | `TODO(RP)` (only if used) | `TODO` |
+| MongoDB Atlas Free | 0.5 GB storage, 100 ops/s, 500 connections, 1 free cluster per project, pauses after 30 days with no connections, MongoDB 8.0 | `TODO(RP)`: storage limit, region chosen | `TODO` |
+| Gemini API (AI Studio) | Free models include Gemini 3.5 Flash, 3.1 Flash-Lite, 2.5 Pro, 2.5 Flash, 2.5 Flash-Lite, Gemma 4. Quotas only shown in AI Studio. Third-party reading (Nov 2026): Flash ~5 RPM / 20 RPD, Flash-Lite ~15 RPM / 500 RPD | `TODO(RP)`: exact model IDs + RPM / TPM / RPD for each model I'll pin. Available from India? | `TODO` |
+| Groq free plan | e.g. `openai/gpt-oss-120b`: 10 req/min, 100 req/day, 8K tokens/min, 200K tokens/day | `TODO(RP)`: model ID + limits from console.groq.com | `TODO` |
+| OpenRouter `:free` | 20 req/min, 50 req/day without purchased credits | `TODO(RP)`: model ID chosen | `TODO` |
+| GitHub Actions | Standard hosted runners free on public repos | `TODO(RP)`: confirm repos are public | `TODO` |
+| Sentry Developer | 1 user, 5,000 errors, 5M spans, 50 replays, 5 GB logs, 30-day lookback | `TODO(RP)`: plus Student Pack upgrade if applied | `TODO` |
+| Grafana Cloud Free (k6) | 500 virtual-user hours a month, 14-day retention, no card | `TODO(RP)` (only if used) | `TODO` |
+| Trunk Flaky Tests (head-to-head only) | Free plan up to 5 committers, 1M test results per committer a month | `TODO(RP)` (only if terms allow benchmarking) | `TODO` |
+
+## Alternatives considered
+
+| Option | Why not |
+|---|---|
+| **Cerebras** as an LLM fallback (in the brief) | As of 17 Dec 2026 its $5 credit needs a verified payment method, and access pauses after 30 days. Breaks the no-card rule. Replaced by OpenRouter `:free`. |
+| **Three Railway services** (API, worker, Redis) as in the brief | $5 a month buys about 0.5 GB RAM for a full month. Three always-on services would likely overrun it, and a worker that keeps polling Redis may stop services sleeping. Merging the worker into the API process keeps it to two. |
+| **Upstash Redis** | 500K commands a month free. BullMQ polls Redis even when idle, so it would exhaust that quota. |
+| **Render** as primary API host | Free web services spin down after 15 min with ~1 min wake, and background workers aren't free. Kept as backup. |
+| **Koyeb** | $29 card pre-authorisation that can take 7-21 days to clear. |
+| **Fly.io** | New $5 plan (23 Nov 2026) doesn't say whether a card is needed. |
+| **Google Cloud free trial** | Needs a card. |
+| **Netlify** (frontend) | New-account free plan is a hard 300-credit cap that pauses every project. |
+| **GitHub Models** (LLM) | Retired 30 Jul 2026. |
+| **Gemini Flash as default model** | Free daily quota is very small (~20/day by third-party reading). Flash-Lite has a much larger quota and is enough for classification. |
+| **Self-hosting on a VPS** | Costs money and adds ops work that teaches little for the target roles. |
+| **A GitHub App instead of an Action** | Separate ADR; an Action is simpler to install and needs no hosted OAuth flow. |
+| **Postgres instead of MongoDB** | Keeps the MERN story the brief is built on; Render's free Postgres also expires after 30 days. |
+
+## Consequences
+
+**Good**
+
+- The whole system runs at ₹0 with no card, and anyone can run it locally with `docker compose up`.
+- The four-step LLM chain plus the response cache means the demo survives any single provider's quota running out, and re-running evaluations is free.
+- Pinned model IDs and a recorded limits table make a provider change a config edit plus one line in this ADR.
+
+**Bad, and how I handle it**
+
+- **Cold starts.** Railway sleeps when idle and Render takes ~1 min to wake. The Action retries uploads with backoff, and the dashboard shows a "waking the server" state plus seeded guest data.
+- **Worker shares the API process.** A heavy scoring job can slow `/ingest`. Acceptable at demo scale; splitting the worker into its own service is the first change at 10x load (and is easy because BullMQ already separates them logically).
+- **Railway's $5 is tight.** Cap Redis memory and check the usage page at the end of the first week. If it's running over, move the API to Render and keep Redis on Railway.
+- **Atlas ~100 ops/s.** Batch writes and pre-aggregate; this also gives me a real scaling story for interviews.
+- **Gemini free-tier data use.** Free prompts may be used to improve Google products, so only public or synthetic data is sent.
+- **Limits will change mid-project.** Revisit this ADR if any provider changes its plan, and update the limits table with the date.
+
+## Review triggers
+
+Update this ADR (new row in the limits table, or a superseding ADR) if:
+
+- any console shows a limit lower than the "Docs say" column,
+- a provider starts asking for a card,
+- the Railway usage page projects more than $5 for the month,
+- a pinned model ID is deprecated.

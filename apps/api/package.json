@@ -1,0 +1,32 @@
+{
+  "name": "@heisenscope/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "npm run build -w @heisenscope/shared",
+    "dev": "tsx watch --include ../../packages/shared/dist/index.js --env-file-if-exists=.env src/server.ts",
+    "prebuild": "npm run build -w @heisenscope/shared",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "pretypecheck": "npm run build -w @heisenscope/shared",
+    "typecheck": "tsc --noEmit",
+    "pretest": "npm run build -w @heisenscope/shared",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@heisenscope/shared": "0.1.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "mongodb": "^7.10.1",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.0.0",
+    "@types/supertest": "^6.0.3",
+    "supertest": "^7.1.4",
+    "tsx": "^4.20.0"
+  }
+}

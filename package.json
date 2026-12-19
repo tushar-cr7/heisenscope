@@ -1,0 +1,31 @@
+{
+  "name": "heisenscope",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/shared",
+    "apps/api",
+    "apps/web"
+  ],
+  "engines": {
+    "node": "24.x",
+    "npm": "11.x"
+  },
+  "packageManager": "npm@11.6.2",
+  "scripts": {
+    "dev": "npm run build -w @heisenscope/shared && concurrently --kill-others --names shared,api,web \"npm run dev -w @heisenscope/shared\" \"npm run dev -w @heisenscope/api --ignore-scripts\" \"npm run dev -w @heisenscope/web --ignore-scripts\"",
+    "build": "npm run build -w @heisenscope/shared && npm run build -w @heisenscope/api -w @heisenscope/web --ignore-scripts",
+    "typecheck": "npm run build -w @heisenscope/shared && npm run typecheck --workspaces --ignore-scripts",
+    "lint": "eslint . --max-warnings 0",
+    "test": "npm run build -w @heisenscope/shared && npm run test --workspaces --ignore-scripts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^10.0.0",
+    "eslint-plugin-react-hooks": "^7.0.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.0",
+    "vitest": "^4.0.0"
+  }
+}

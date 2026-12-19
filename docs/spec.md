@@ -141,7 +141,7 @@ These are deliberate. Each one goes in the README's "not doing" list.
 ## 9. Open questions (from the Day-0 checklist)
 
 - [ ] Does any existing tool publish flaky-detection precision and recall? If yes, measure against it.
-- [ ] Do Trunk's terms allow publishing a benchmark? If not, drop the head-to-head.
-- [ ] Does the Hashemi Zenodo package's licence allow redistribution? If not, link only.
-- [ ] Which Gemini models and limits does AI Studio show from India? (Record in ADR-001.)
+- [x] Do Trunk's terms allow publishing a benchmark? **Yes (17 Dec 2026):** trunk.io/terms has no anti-benchmarking clause. Keep the head-to-head; don't scrape their site or copy their content.
+- [ ] Does the Hashemi Zenodo package's licence allow redistribution? If not, link only. **Partly checked (17 Dec 2026):** Zenodo record 7111773, "An Empirical Study of Flaky Tests in JavaScript" (Massey University, ICSME 2022), version 2.0.0, published 27 Jun 2022. One file, `replicationPackage.zip` (43.4 kB): 735 flaky-test-related commits from the 40 most-starred JS projects, 481 of them classified by cause, plus the keyword list and the GitHub API mining script. It is commit metadata, not runnable tests, which fits the root-cause evaluation. **Licence not visible in the page copy I could read.** Until it is confirmed, link to the record and don't commit the zip or its CSVs to this repo.
+- [ ] Which Gemini models and limits does AI Studio show from India? (Record in ADR-001.) **Availability confirmed 17 Dec 2026**; model IDs and limits still to copy from AI Studio.
 - [ ] Do my own mining-script counts land close to the brief's Node.js numbers?

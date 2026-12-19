@@ -1,6 +1,6 @@
 # ADR-001: Stack and hosting on free tiers
 
-**Status:** Accepted (limits table pending: fill in from each console on sign-up)
+**Status:** Accepted (limits table partly filled on 17 Dec 2026; remaining console numbers pending)
 **Date:** 17 Dec 2026
 **Deciders:** RP
 **Related:** [spec.md](../spec.md) · Brief section 10 · Stack check of 17 Dec 2026
@@ -66,17 +66,23 @@ The "Docs say" column is from official pages checked on 16-17 Dec 2026. **The "M
 
 | Service | Docs say (16-17 Dec 2026) | My console shows | Date checked |
 |---|---|---|---|
-| Vercel Hobby | 100 GB fast data transfer, 1M CDN requests, 1M function invocations a month; going over pauses the feature for up to 30 days | `TODO(RP)` | `TODO` |
-| Railway Free | $5 usage a month, no card. 1 project, up to 3 services, 0.5 GB RAM and 1 vCPU each. Sleeps after 5-10 min with no outbound traffic. No cron. RAM $10/GB-month, CPU $20/vCPU-month | `TODO(RP)`: plan name, monthly credit, per-service RAM/CPU cap | `TODO` |
+| Vercel Hobby | 100 GB fast data transfer, 1M CDN requests, 1M function invocations a month; going over pauses the feature for up to 30 days | Signed up 17 Dec 2026. `TODO(RP)`: usage page limits (data transfer, CDN requests, function invocations) | 17 Dec 2026 |
+| Railway Free | $5 usage a month, no card. 1 project, up to 3 services, 0.5 GB RAM and 1 vCPU each. Sleeps after 5-10 min with no outbound traffic. No cron. RAM $10/GB-month, CPU $20/vCPU-month | Signed up 17 Dec 2026. Account is on a **30-day trial with $5 credit**, not yet the $5/month Free plan. `TODO(RP)`: plan it moves to after the trial, per-service RAM/CPU cap | 17 Dec 2026 |
 | Render free (backup) | 750 instance-hours a month; spins down after 15 min idle; ~1 min wake; no free background workers or cron | `TODO(RP)` (only if used) | `TODO` |
-| MongoDB Atlas Free | 0.5 GB storage, 100 ops/s, 500 connections, 1 free cluster per project, pauses after 30 days with no connections, MongoDB 8.0 | `TODO(RP)`: storage limit, region chosen | `TODO` |
-| Gemini API (AI Studio) | Free models include Gemini 3.5 Flash, 3.1 Flash-Lite, 2.5 Pro, 2.5 Flash, 2.5 Flash-Lite, Gemma 4. Quotas only shown in AI Studio. Third-party reading (Nov 2026): Flash ~5 RPM / 20 RPD, Flash-Lite ~15 RPM / 500 RPD | `TODO(RP)`: exact model IDs + RPM / TPM / RPD for each model I'll pin. Available from India? | `TODO` |
-| Groq free plan | e.g. `openai/gpt-oss-120b`: 10 req/min, 100 req/day, 8K tokens/min, 200K tokens/day | `TODO(RP)`: model ID + limits from console.groq.com | `TODO` |
-| OpenRouter `:free` | 20 req/min, 50 req/day without purchased credits | `TODO(RP)`: model ID chosen | `TODO` |
+| MongoDB Atlas Free | 0.5 GB storage, 100 ops/s, 500 connections, 1 free cluster per project, pauses after 30 days with no connections, MongoDB 8.0 | Signed up 17 Dec 2026. `TODO(RP)`: storage limit, region chosen | 17 Dec 2026 |
+| Gemini API (AI Studio) | Free models include Gemini 3.5 Flash, 3.1 Flash-Lite, 2.5 Pro, 2.5 Flash, 2.5 Flash-Lite, Gemma 4. Quotas only shown in AI Studio. Third-party reading (Nov 2026): Flash ~5 RPM / 20 RPD, Flash-Lite ~15 RPM / 500 RPD | Signed up 17 Dec 2026. **Available from India: yes** (AI Studio and the Gemini API). `TODO(RP)`: exact model IDs + RPM / TPM / RPD for each model I'll pin | 17 Dec 2026 |
+| Groq free plan | e.g. `openai/gpt-oss-120b`: 10 req/min, 100 req/day, 8K tokens/min, 200K tokens/day | Signed up 17 Dec 2026. `TODO(RP)`: model ID + limits from console.groq.com | 17 Dec 2026 |
+| OpenRouter `:free` | 20 req/min, 50 req/day without purchased credits | Signed up 17 Dec 2026. `TODO(RP)`: model ID chosen, daily limit shown | 17 Dec 2026 |
 | GitHub Actions | Standard hosted runners free on public repos | `TODO(RP)`: confirm repos are public | `TODO` |
 | Sentry Developer | 1 user, 5,000 errors, 5M spans, 50 replays, 5 GB logs, 30-day lookback | `TODO(RP)`: plus Student Pack upgrade if applied | `TODO` |
 | Grafana Cloud Free (k6) | 500 virtual-user hours a month, 14-day retention, no card | `TODO(RP)` (only if used) | `TODO` |
-| Trunk Flaky Tests (head-to-head only) | Free plan up to 5 committers, 1M test results per committer a month | `TODO(RP)` (only if terms allow benchmarking) | `TODO` |
+| Trunk Flaky Tests (head-to-head only) | Free plan up to 5 committers, 1M test results per committer a month | Terms allow benchmarking (see below). `TODO(RP)`: sign up when the head-to-head starts | 17 Dec 2026 (terms only) |
+
+### Day-0 checks (17 Dec 2026)
+
+- **Sign-ups done:** Vercel, Railway, MongoDB Atlas, Gemini (AI Studio), Groq, OpenRouter. Not yet: Render, Sentry, Grafana Cloud, Trunk (only needed later).
+- **Gemini from India:** supported in Google AI Studio and the Gemini API.
+- **Trunk benchmarking:** the public Terms of Use at trunk.io/terms (last updated 9 Nov 2022) have no anti-benchmarking clause. The nearest restrictions are 1.2(d) no reverse engineering, 1.2(e) no scraping of the website, and 1.2(f) no copying or republishing of Trunk's own material. So publishing my own measured comparison is fine, as long as I don't scrape their site or reproduce their content. If signing up shows a separate product agreement, re-check it.
 
 ## Alternatives considered
 
@@ -108,6 +114,7 @@ The "Docs say" column is from official pages checked on 16-17 Dec 2026. **The "M
 
 - **Cold starts.** Railway sleeps when idle and Render takes ~1 min to wake. The Action retries uploads with backoff, and the dashboard shows a "waking the server" state plus seeded guest data.
 - **Worker shares the API process.** A heavy scoring job can slow `/ingest`. Acceptable at demo scale; splitting the worker into its own service is the first change at 10x load (and is easy because BullMQ already separates them logically).
+- **Railway is a 30-day trial for now.** My account got $5 credit for 30 days (from 17 Dec 2026, so it ends around 16 Jan 2027, after v1.0). Before then, check on the billing page what plan the account drops to and how much credit it gets each month. If it's less than $5 a month, plan the move to Render (API) early.
 - **Railway's $5 is tight.** Cap Redis memory and check the usage page at the end of the first week. If it's running over, move the API to Render and keep Redis on Railway.
 - **Atlas ~100 ops/s.** Batch writes and pre-aggregate; this also gives me a real scaling story for interviews.
 - **Gemini free-tier data use.** Free prompts may be used to improve Google products, so only public or synthetic data is sent.
@@ -120,4 +127,5 @@ Update this ADR (new row in the limits table, or a superseding ADR) if:
 - any console shows a limit lower than the "Docs say" column,
 - a provider starts asking for a card,
 - the Railway usage page projects more than $5 for the month,
+- the Railway trial ends (around 16 Jan 2027) and the account moves to a different plan,
 - a pinned model ID is deprecated.

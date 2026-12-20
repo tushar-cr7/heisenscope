@@ -1,6 +1,6 @@
 # ADR-001: Stack and hosting on free tiers
 
-**Status:** Accepted (limits table partly filled on 17 Dec 2026; remaining console numbers pending)
+**Status:** Accepted (limits table updated 19 Dec 2026; remaining console numbers pending)
 **Date:** 17 Dec 2026
 **Deciders:** RP
 **Related:** [spec.md](../spec.md) · Brief section 10 · Stack check of 17 Dec 2026
@@ -69,7 +69,7 @@ The "Docs say" column is from official pages checked on 16-17 Dec 2026. **The "M
 | Vercel Hobby | 100 GB fast data transfer, 1M CDN requests, 1M function invocations a month; going over pauses the feature for up to 30 days | Signed up 17 Dec 2026. `TODO(RP)`: usage page limits (data transfer, CDN requests, function invocations) | 17 Dec 2026 |
 | Railway Free | $5 usage a month, no card. 1 project, up to 3 services, 0.5 GB RAM and 1 vCPU each. Sleeps after 5-10 min with no outbound traffic. No cron. RAM $10/GB-month, CPU $20/vCPU-month | Signed up 17 Dec 2026. Account is on a **30-day trial with $5 credit**, not yet the $5/month Free plan. `TODO(RP)`: plan it moves to after the trial, per-service RAM/CPU cap | 17 Dec 2026 |
 | Render free (backup) | 750 instance-hours a month; spins down after 15 min idle; ~1 min wake; no free background workers or cron | `TODO(RP)` (only if used) | `TODO` |
-| MongoDB Atlas Free | 0.5 GB storage, 100 ops/s, 500 connections, 1 free cluster per project, pauses after 30 days with no connections, MongoDB 8.0 | Signed up 17 Dec 2026. `TODO(RP)`: storage limit, region chosen | 17 Dec 2026 |
+| MongoDB Atlas Free | 0.5 GB storage, 100 ops/s, 500 connections, 1 free cluster per project, pauses after 30 days with no connections, MongoDB 8.0 | Signed up 17 Dec 2026. Confirmed console configuration: 512 MB storage, 500 maximum connections, AWS, MongoDB 8.0.40. `TODO(RP)`: exact AWS region. | 19 Dec 2026 |
 | Gemini API (AI Studio) | Free models include Gemini 3.5 Flash, 3.1 Flash-Lite, 2.5 Pro, 2.5 Flash, 2.5 Flash-Lite, Gemma 4. Quotas only shown in AI Studio. Third-party reading (Nov 2026): Flash ~5 RPM / 20 RPD, Flash-Lite ~15 RPM / 500 RPD | Signed up 17 Dec 2026. **Available from India: yes** (AI Studio and the Gemini API). `TODO(RP)`: exact model IDs + RPM / TPM / RPD for each model I'll pin | 17 Dec 2026 |
 | Groq free plan | e.g. `openai/gpt-oss-120b`: 10 req/min, 100 req/day, 8K tokens/min, 200K tokens/day | Signed up 17 Dec 2026. `TODO(RP)`: model ID + limits from console.groq.com | 17 Dec 2026 |
 | OpenRouter `:free` | 20 req/min, 50 req/day without purchased credits | Signed up 17 Dec 2026. `TODO(RP)`: model ID chosen, daily limit shown | 17 Dec 2026 |
@@ -83,6 +83,11 @@ The "Docs say" column is from official pages checked on 16-17 Dec 2026. **The "M
 - **Sign-ups done:** Vercel, Railway, MongoDB Atlas, Gemini (AI Studio), Groq, OpenRouter. Not yet: Render, Sentry, Grafana Cloud, Trunk (only needed later).
 - **Gemini from India:** supported in Google AI Studio and the Gemini API.
 - **Trunk benchmarking:** the public Terms of Use at trunk.io/terms (last updated 9 Nov 2022) have no anti-benchmarking clause. The nearest restrictions are 1.2(d) no reverse engineering, 1.2(e) no scraping of the website, and 1.2(f) no copying or republishing of Trunk's own material. So publishing my own measured comparison is fine, as long as I don't scrape their site or reproduce their content. If signing up shows a separate product agreement, re-check it.
+
+### Local Atlas integration (19 Dec 2026)
+
+- The authenticated SRV connection and database ping succeeded locally. The API returned HTTP 200 from `/ready`, with MongoDB reported as up.
+- The live server reports MongoDB 8.0.40 with an Atlas patch build, consistent with the console configuration above.
 
 ## Alternatives considered
 

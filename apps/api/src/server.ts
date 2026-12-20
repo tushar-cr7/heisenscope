@@ -2,6 +2,7 @@ import { MongoClient } from "mongodb";
 import { createApp } from "./app.js";
 import { parseEnv } from "./config.js";
 import { startHttpServer } from "./http-server.js";
+import { checkMongoReadiness } from "./mongo-readiness.js";
 
 async function start() {
   const env = parseEnv(process.env);
@@ -17,9 +18,7 @@ async function start() {
   const app = createApp({
     corsOrigins: env.CORS_ORIGINS,
     ...(mongo && {
-      checkMongo: async () => {
-        await mongo.db().command({ ping: 1 });
-      },
+      checkMongo: () => checkMongoReadiness(mongo),
     }),
   });
 

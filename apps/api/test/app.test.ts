@@ -1,7 +1,9 @@
 import request from "supertest";
 import { describe, expect, it, vi } from "vitest";
 import { isHealthResponse } from "@heisenscope/shared";
+import { MongoClient } from "mongodb";
 import { createApp } from "../src/app.js";
+import { checkMongoReadiness } from "../src/mongo-readiness.js";
 
 const corsOrigins = ["http://127.0.0.1:5173"];
 
@@ -41,6 +43,31 @@ describe("foundation API", () => {
     expect(failure.status).toBe(503);
     expect(failure.body).toEqual({ status: "not_ready", dependencies: { mongodb: "down" } });
     expect((await request(app).get("/ready")).status).toBe(200);
+  });
+
+  it("retries the MongoDB connection after an initial connection failure", async () => {
+    const mongo = new MongoClient("mongodb://127.0.0.1:27017/heisenscope");
+    const db = mongo.db();
+    const connect = vi.spyOn(mongo, "connect")
+      .mockRejectedValueOnce(new Error("Temporary connection failure"))
+      .mockResolvedValueOnce(mongo);
+    vi.spyOn(mongo, "db").mockReturnValue(db);
+    const ping = vi.spyOn(db, "command").mockResolvedValue({ ok: 1 });
+    const app = createApp({ corsOrigins, checkMongo: () => checkMongoReadiness(mongo) });
+
+    try {
+      await request(app).get("/ready").expect(503, {
+        status: "not_ready", dependencies: { mongodb: "down" },
+      });
+      expect(ping).not.toHaveBeenCalled();
+      await request(app).get("/ready").expect(200, {
+        status: "ready", dependencies: { mongodb: "up" },
+      });
+      expect(connect).toHaveBeenCalledTimes(2);
+      expect(ping).toHaveBeenCalledExactlyOnceWith({ ping: 1 });
+    } finally {
+      await mongo.close();
+    }
   });
 
   it("allows configured CORS origins only", async () => {

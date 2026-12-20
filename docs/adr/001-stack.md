@@ -1,6 +1,6 @@
 # ADR-001: Stack and hosting on free tiers
 
-**Status:** Accepted (limits table updated 19 Dec 2026; remaining console numbers pending)
+**Status:** Accepted (limits table updated 20 Dec 2026; remaining console numbers pending)
 **Date:** 17 Dec 2026
 **Deciders:** RP
 **Related:** [spec.md](../spec.md) · Brief section 10 · Stack check of 17 Dec 2026
@@ -66,10 +66,10 @@ The "Docs say" column is from official pages checked on 16-17 Dec 2026. **The "M
 
 | Service | Docs say (16-17 Dec 2026) | My console shows | Date checked |
 |---|---|---|---|
-| Vercel Hobby | 100 GB fast data transfer, 1M CDN requests, 1M function invocations a month; going over pauses the feature for up to 30 days | Signed up 17 Dec 2026. `TODO(RP)`: usage page limits (data transfer, CDN requests, function invocations) | 17 Dec 2026 |
-| Railway Free | $5 usage a month, no card. 1 project, up to 3 services, 0.5 GB RAM and 1 vCPU each. Sleeps after 5-10 min with no outbound traffic. No cron. RAM $10/GB-month, CPU $20/vCPU-month | Signed up 17 Dec 2026. Account is on a **30-day trial with $5 credit**, not yet the $5/month Free plan. `TODO(RP)`: plan it moves to after the trial, per-service RAM/CPU cap | 17 Dec 2026 |
+| Vercel Hobby | 100 GB fast data transfer, 1M CDN requests, 1M function invocations a month; going over pauses the feature for up to 30 days | Hobby confirmed. Team-wide pre-deployment usage: 1.31 MB / 100 GB fast data transfer, 303.92 kB / 10 GB fast origin transfer, 69 / 1M CDN requests. Function invocation usage remains unverified. | 20 Dec 2026 |
+| Railway Free | $5 usage a month, no card. 1 project, up to 3 services, 0.5 GB RAM and 1 vCPU each. Sleeps after 5-10 min with no outbound traffic. No cron. RAM $10/GB-month, CPU $20/vCPU-month | Limited Trial confirmed: $5 remaining, 27 days remaining, $0 current and estimated bill. Plan page shows 2 vCPU and 0.5 GB RAM per service; trial usage page shows a 2 vCPU, 1 GB RAM, 1 GB disk grant. Post-trial plan and allowance remain unverified. | 20 Dec 2026 |
 | Render free (backup) | 750 instance-hours a month; spins down after 15 min idle; ~1 min wake; no free background workers or cron | `TODO(RP)` (only if used) | `TODO` |
-| MongoDB Atlas Free | 0.5 GB storage, 100 ops/s, 500 connections, 1 free cluster per project, pauses after 30 days with no connections, MongoDB 8.0 | Signed up 17 Dec 2026. Confirmed console configuration: 512 MB storage, 500 maximum connections, AWS, MongoDB 8.0.40. `TODO(RP)`: exact AWS region. | 19 Dec 2026 |
+| MongoDB Atlas Free | 0.5 GB storage, 100 ops/s, 500 connections, 1 free cluster per project, pauses after 30 days with no connections, MongoDB 8.0 | Free cluster confirmed: 512 MB storage, 500 maximum connections, AWS, MongoDB 8.0.40. Pre-deployment console snapshot showed 0 B storage and 0 active connections. `TODO(RP)`: exact AWS region. | 20 Dec 2026 |
 | Gemini API (AI Studio) | Free models include Gemini 3.5 Flash, 3.1 Flash-Lite, 2.5 Pro, 2.5 Flash, 2.5 Flash-Lite, Gemma 4. Quotas only shown in AI Studio. Third-party reading (Nov 2026): Flash ~5 RPM / 20 RPD, Flash-Lite ~15 RPM / 500 RPD | Signed up 17 Dec 2026. **Available from India: yes** (AI Studio and the Gemini API). `TODO(RP)`: exact model IDs + RPM / TPM / RPD for each model I'll pin | 17 Dec 2026 |
 | Groq free plan | e.g. `openai/gpt-oss-120b`: 10 req/min, 100 req/day, 8K tokens/min, 200K tokens/day | Signed up 17 Dec 2026. `TODO(RP)`: model ID + limits from console.groq.com | 17 Dec 2026 |
 | OpenRouter `:free` | 20 req/min, 50 req/day without purchased credits | Signed up 17 Dec 2026. `TODO(RP)`: model ID chosen, daily limit shown | 17 Dec 2026 |
@@ -88,6 +88,16 @@ The "Docs say" column is from official pages checked on 16-17 Dec 2026. **The "M
 
 - The authenticated SRV connection and database ping succeeded locally. The API returned HTTP 200 from `/ready`, with MongoDB reported as up.
 - The live server reports MongoDB 8.0.40 with an Atlas patch build, consistent with the console configuration above.
+
+### Foundation deployment (20 Dec 2026)
+
+- The main repository's Node 24 foundation CI passed after the Atlas configuration documentation update ([workflow run](https://github.com/tushar-cr7/heisenscope/actions/runs/50634482847)).
+- Railway's trial initially required a connected GitHub account for full network access. GitHub access was authorized and the running API was able to make outbound HTTPS requests. The workspace CLI rejects a nonzero hard compute limit below $10, so a cap within the $5 trial credit could not be configured. The trial's exact expiry date and recurring allowance after it ends remain unverified. No payment method was added and no plan was upgraded.
+- [Railway API](https://heisenscopeapi-production.up.railway.app/health) runs as one service in the production environment, sourced from the main branch of the application repository at its root directory. Its build and start commands target the API workspace (`npm run build --workspace=@heisenscope/api` and `npm run start --workspace=@heisenscope/api`, the long forms of `-w`). Build logs confirmed Node 24 and npm 11. The service uses Railway's assigned `PORT`, `/health` for the deployment check, `NODE_ENV=production`, the runtime `MONGODB_URI`, and the exact Vercel origin in `CORS_ORIGINS`. Repository-wide deployment triggers include changes to the shared workspace and root configuration.
+- [Vercel frontend](https://heisenscope.vercel.app/) is deployed on Hobby from the main branch, at repository root, with the Vite preset, `npm ci`, `npm run build -w @heisenscope/web`, and `apps/web/dist` as output. The project Node.js version is explicitly set to `24.x`. Its production `VITE_API_URL` points to the public Railway HTTPS domain. Deployment configuration contains only the public API URL.
+- Live verification returned HTTP 200 from the frontend and `/health`, and both domain TLS checks succeeded. The frontend displayed `API is reachable.` The API sent the allow-origin header for `https://heisenscope.vercel.app` and omitted it for an unrelated origin. An allowed CORS preflight returned HTTP 204.
+- Atlas uses an explicit network allowlist and a database-scoped application user. Railway's outbound IPv4 address changed between the initial and CORS deployments. A temporary one-day `/32` entry for the verified current address was authorized and applied, and [the production `/ready` endpoint](https://heisenscopeapi-production.up.railway.app/ready) returned HTTP 200 with MongoDB up. The existing local access entry was preserved. This verification is valid for the observed instance while the temporary entry remains active. Redeployment, address changes, or expiry requires rechecking readiness and the applicable allowlist entry.
+- Post-deployment Railway usage snapshot: $0.0003 current workspace usage, $0.0007 estimated bill, approximately $5 of the trial credit still available at dashboard precision. Service metrics showed 237 MB current memory and less than 0.01 vCPU. Metric-reported ceilings (1 GB memory and 20 vCPU) differ from the trial plan display above; the effective entitlement needs confirmation. The service uses one replica. No additional hosting resources were provisioned.
 
 ## Alternatives considered
 

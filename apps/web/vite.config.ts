@@ -15,6 +15,6 @@ export default defineConfig(({ command, mode }) => {
     plugins: [react()],
     server: localServer,
     preview: localServer,
-    test: { environment: "jsdom" },
+    test: { environment: "jsdom", setupFiles: "./test/setup.ts" },
   };
 });

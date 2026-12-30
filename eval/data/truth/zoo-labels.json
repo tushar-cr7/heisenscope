@@ -1,0 +1,362 @@
+[
+  {
+    "id": "tests/cart.test.js::Shopping cart::calculates tax in integer cents",
+    "file": "tests/cart.test.js",
+    "suite": "Shopping cart",
+    "testName": "calculates tax in integer cents",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "Tax calculation uses fixed integer-cent inputs and deterministic rounding."
+  },
+  {
+    "id": "tests/cart.test.js::Shopping cart::applies a percentage discount",
+    "file": "tests/cart.test.js",
+    "suite": "Shopping cart",
+    "testName": "applies a percentage discount",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "Discount calculation uses a fixed price and percentage."
+  },
+  {
+    "id": "tests/cart.test.js::Shopping cart::caps the discount at the cart total",
+    "file": "tests/cart.test.js",
+    "suite": "Shopping cart",
+    "testName": "caps the discount at the cart total",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "A voucher larger than the price is consistently clamped at zero."
+  },
+  {
+    "id": "tests/cart.test.js::Shopping cart::sorts product SKUs without mutating the input",
+    "file": "tests/cart.test.js",
+    "suite": "Shopping cart",
+    "testName": "sorts product SKUs without mutating the input",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "Sorting is deterministic and operates on a copy."
+  },
+  {
+    "id": "tests/cart.test.js::Shopping cart::formats a zero-cent amount",
+    "file": "tests/cart.test.js",
+    "suite": "Shopping cart",
+    "testName": "formats a zero-cent amount",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "Formatting zero cents yields the same dollar string."
+  },
+  {
+    "id": "tests/cart.test.js::Shopping cart::counts distinct product SKUs",
+    "file": "tests/cart.test.js",
+    "suite": "Shopping cart",
+    "testName": "counts distinct product SKUs",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "Set-based deduplication receives fixed input."
+  },
+  {
+    "id": "tests/cart.test.js::Shopping cart::subtotal includes every item quantity",
+    "file": "tests/cart.test.js",
+    "suite": "Shopping cart",
+    "testName": "subtotal includes every item quantity",
+    "classification": "broken",
+    "rootCause": "deterministic_logic",
+    "explanation": "The subtotal fixture omits item quantity and always returns 200 cents for three 200-cent items."
+  },
+  {
+    "id": "tests/cart.test.js::Shopping cart::selects the default promotion for a new cart",
+    "file": "tests/cart.test.js",
+    "suite": "Shopping cart",
+    "testName": "selects the default promotion for a new cart",
+    "classification": "flaky",
+    "rootCause": "randomness",
+    "explanation": "A seeded draw selects the seasonal promotion for a subset of seeds, while the test assumes the default promotion."
+  },
+  {
+    "id": "tests/cart.test.js::Shopping cart::generates an identifier with the expected prefix",
+    "file": "tests/cart.test.js",
+    "suite": "Shopping cart",
+    "testName": "generates an identifier with the expected prefix",
+    "classification": "flaky",
+    "rootCause": "randomness",
+    "explanation": "The seeded ID generator can select the B segment; the assertion assumes the A segment."
+  },
+  {
+    "id": "tests/cart.test.js::Shopping cart::samples a confidence score above the cutoff",
+    "file": "tests/cart.test.js",
+    "suite": "Shopping cart",
+    "testName": "samples a confidence score above the cutoff",
+    "classification": "flaky",
+    "rootCause": "randomness",
+    "explanation": "A seeded numeric sample can fall below the asserted cutoff of 30."
+  },
+  {
+    "id": "tests/scheduling.test.js::Job scheduling::doubles the backoff on each retry",
+    "file": "tests/scheduling.test.js",
+    "suite": "Job scheduling",
+    "testName": "doubles the backoff on each retry",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "Backoff uses a fixed attempt and base delay."
+  },
+  {
+    "id": "tests/scheduling.test.js::Job scheduling::orders jobs by descending priority",
+    "file": "tests/scheduling.test.js",
+    "suite": "Job scheduling",
+    "testName": "orders jobs by descending priority",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "The two distinct priorities have a deterministic ordering."
+  },
+  {
+    "id": "tests/scheduling.test.js::Job scheduling::returns null for an empty queue",
+    "file": "tests/scheduling.test.js",
+    "suite": "Job scheduling",
+    "testName": "returns null for an empty queue",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "An empty input always has no next job."
+  },
+  {
+    "id": "tests/scheduling.test.js::Job scheduling::never reports negative remaining time",
+    "file": "tests/scheduling.test.js",
+    "suite": "Job scheduling",
+    "testName": "never reports negative remaining time",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "Remaining time is clamped to zero for a fixed expired interval."
+  },
+  {
+    "id": "tests/scheduling.test.js::Job scheduling::resolves an already-completed job",
+    "file": "tests/scheduling.test.js",
+    "suite": "Job scheduling",
+    "testName": "resolves an already-completed job",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "The Promise resolves to a fixed value."
+  },
+  {
+    "id": "tests/scheduling.test.js::Job scheduling::expires the job at its exact deadline",
+    "file": "tests/scheduling.test.js",
+    "suite": "Job scheduling",
+    "testName": "expires the job at its exact deadline",
+    "classification": "broken",
+    "rootCause": "deterministic_logic",
+    "explanation": "The expiry predicate uses greater-than instead of greater-than-or-equal."
+  },
+  {
+    "id": "tests/scheduling.test.js::Job scheduling::records completion before the response is read",
+    "file": "tests/scheduling.test.js",
+    "suite": "Job scheduling",
+    "testName": "records completion before the response is read",
+    "classification": "flaky",
+    "rootCause": "async_timing",
+    "explanation": "A seeded simulated latency of 1 or 3 ms changes whether completion happens before a 1 ms observation; Jest fake timers eliminate wall-clock delays."
+  },
+  {
+    "id": "tests/scheduling.test.js::Job scheduling::reads the most recent update after one microtask",
+    "file": "tests/scheduling.test.js",
+    "suite": "Job scheduling",
+    "testName": "reads the most recent update after one microtask",
+    "classification": "flaky",
+    "rootCause": "async_timing",
+    "explanation": "A seeded choice schedules an update in one or two microtasks; the observation always happens after one."
+  },
+  {
+    "id": "tests/scheduling.test.js::Job scheduling::returns the primary response before the fallback",
+    "file": "tests/scheduling.test.js",
+    "suite": "Job scheduling",
+    "testName": "returns the primary response before the fallback",
+    "classification": "flaky",
+    "rootCause": "async_timing",
+    "explanation": "A seeded primary delay of 2 or 6 ms races a fixed 4 ms fallback using fake timers."
+  },
+  {
+    "id": "tests/workspace.test.js::Workspace settings::enables the feature for the workspace",
+    "file": "tests/workspace.test.js",
+    "suite": "Workspace settings",
+    "testName": "enables the feature for the workspace",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "The assertion follows its own deterministic write to the shared flag, independent of position."
+  },
+  {
+    "id": "tests/workspace.test.js::Workspace settings::stores a lookup result in the module cache",
+    "file": "tests/workspace.test.js",
+    "suite": "Workspace settings",
+    "testName": "stores a lookup result in the module cache",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "The assertion follows its own deterministic write to the cache, independent of position."
+  },
+  {
+    "id": "tests/workspace.test.js::Workspace settings::returns unique project identifiers",
+    "file": "tests/workspace.test.js",
+    "suite": "Workspace settings",
+    "testName": "returns unique project identifiers",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "Set-based deduplication receives fixed project identifiers."
+  },
+  {
+    "id": "tests/workspace.test.js::Workspace settings::merges workspace defaults with overrides",
+    "file": "tests/workspace.test.js",
+    "suite": "Workspace settings",
+    "testName": "merges workspace defaults with overrides",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "Fixed inputs are merged without shared-state mutation."
+  },
+  {
+    "id": "tests/workspace.test.js::Workspace settings::keeps role comparison case-sensitive",
+    "file": "tests/workspace.test.js",
+    "suite": "Workspace settings",
+    "testName": "keeps role comparison case-sensitive",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "The two fixed role strings never match exactly."
+  },
+  {
+    "id": "tests/workspace.test.js::Workspace settings::normalizes member email whitespace",
+    "file": "tests/workspace.test.js",
+    "suite": "Workspace settings",
+    "testName": "normalizes member email whitespace",
+    "classification": "broken",
+    "rootCause": "deterministic_logic",
+    "explanation": "The normalizer lowercases the email but never trims surrounding whitespace."
+  },
+  {
+    "id": "tests/workspace.test.js::Workspace settings::starts with the workspace feature disabled",
+    "file": "tests/workspace.test.js",
+    "suite": "Workspace settings",
+    "testName": "starts with the workspace feature disabled",
+    "classification": "flaky",
+    "rootCause": "shared_state_order",
+    "explanation": "The assertion passes before the feature-enabling test and fails afterward because module state is not reset."
+  },
+  {
+    "id": "tests/workspace.test.js::Workspace settings::starts with an empty lookup cache",
+    "file": "tests/workspace.test.js",
+    "suite": "Workspace settings",
+    "testName": "starts with an empty lookup cache",
+    "classification": "flaky",
+    "rootCause": "shared_state_order",
+    "explanation": "The assertion passes before the cache-populating test and fails afterward because the shared cache is not reset."
+  },
+  {
+    "id": "tests/calendar.test.js::Calendar rules::formats a UTC date without the time portion",
+    "file": "tests/calendar.test.js",
+    "suite": "Calendar rules",
+    "testName": "formats a UTC date without the time portion",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "The fixture uses an explicit UTC timestamp and fixed ISO formatting."
+  },
+  {
+    "id": "tests/calendar.test.js::Calendar rules::advances a UTC date across a month boundary",
+    "file": "tests/calendar.test.js",
+    "suite": "Calendar rules",
+    "testName": "advances a UTC date across a month boundary",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "UTC date arithmetic with fixed inputs deterministically advances to January 1."
+  },
+  {
+    "id": "tests/calendar.test.js::Calendar rules::recognizes Saturday as a weekend day",
+    "file": "tests/calendar.test.js",
+    "suite": "Calendar rules",
+    "testName": "recognizes Saturday as a weekend day",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "The UTC timestamp is a fixed Saturday."
+  },
+  {
+    "id": "tests/calendar.test.js::Calendar rules::recognizes Thursday as a working day",
+    "file": "tests/calendar.test.js",
+    "suite": "Calendar rules",
+    "testName": "recognizes Thursday as a working day",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "The UTC timestamp is a fixed Thursday."
+  },
+  {
+    "id": "tests/calendar.test.js::Calendar rules::calculates the inclusive expiry date",
+    "file": "tests/calendar.test.js",
+    "suite": "Calendar rules",
+    "testName": "calculates the inclusive expiry date",
+    "classification": "broken",
+    "rootCause": "deterministic_logic",
+    "explanation": "The fixture adds the full day count instead of subtracting one for inclusive counting."
+  },
+  {
+    "id": "tests/calendar.test.js::Calendar rules::displays the expected day near midnight",
+    "file": "tests/calendar.test.js",
+    "suite": "Calendar rules",
+    "testName": "displays the expected day near midnight",
+    "classification": "flaky",
+    "rootCause": "date_timezone",
+    "explanation": "A seeded simulated environment selects UTC or America/Los_Angeles for the same near-midnight instant; the test assumes day 17."
+  },
+  {
+    "id": "tests/calendar.test.js::Calendar rules::assigns an occurrence to the new calendar year",
+    "file": "tests/calendar.test.js",
+    "suite": "Calendar rules",
+    "testName": "assigns an occurrence to the new calendar year",
+    "classification": "flaky",
+    "rootCause": "date_timezone",
+    "explanation": "A seeded simulated clock selects an instant on either side of UTC midnight; the test assumes the new year."
+  },
+  {
+    "id": "tests/transport.test.js::HTTP transport::recognizes a no-content response as successful",
+    "file": "tests/transport.test.js",
+    "suite": "HTTP transport",
+    "testName": "recognizes a no-content response as successful",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "The fixed status 204 is in the success range."
+  },
+  {
+    "id": "tests/transport.test.js::HTTP transport::marks a service-unavailable response as retryable",
+    "file": "tests/transport.test.js",
+    "suite": "HTTP transport",
+    "testName": "marks a service-unavailable response as retryable",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "The fixed status 503 is classified as retryable."
+  },
+  {
+    "id": "tests/transport.test.js::HTTP transport::builds headers for a JSON request",
+    "file": "tests/transport.test.js",
+    "suite": "HTTP transport",
+    "testName": "builds headers for a JSON request",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "Header construction uses a fixed synthetic input."
+  },
+  {
+    "id": "tests/transport.test.js::HTTP transport::URL-encodes a query containing a space",
+    "file": "tests/transport.test.js",
+    "suite": "HTTP transport",
+    "testName": "URL-encodes a query containing a space",
+    "classification": "stable",
+    "rootCause": "none",
+    "explanation": "URLSearchParams encodes fixed query parameters deterministically."
+  },
+  {
+    "id": "tests/transport.test.js::HTTP transport::retrieves a profile on the first request",
+    "file": "tests/transport.test.js",
+    "suite": "HTTP transport",
+    "testName": "retrieves a profile on the first request",
+    "classification": "flaky",
+    "rootCause": "intermittent_network",
+    "explanation": "A seeded local Promise-based transport mock rejects with an ECONNRESET-style error for a subset of seeds; no network is used."
+  },
+  {
+    "id": "tests/transport.test.js::HTTP transport::accepts a successful catalog response",
+    "file": "tests/transport.test.js",
+    "suite": "HTTP transport",
+    "testName": "accepts a successful catalog response",
+    "classification": "flaky",
+    "rootCause": "intermittent_network",
+    "explanation": "A seeded local transport mock returns either HTTP 200 or 503, while the assertion assumes 200."
+  }
+]

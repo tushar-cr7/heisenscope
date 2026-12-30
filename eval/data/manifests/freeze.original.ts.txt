@@ -1,0 +1,49 @@
+// Records and checks what was fixed before the held-out cohorts were generated.
+//   node eval/src/freeze.ts write | check
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { SCORING_PARAMETERS } from "@heisenscope/shared/scoring";
+import { at, evalRoot, readJson, sha256, writeJson } from "./files.ts";
+
+export const MODEL_COMMIT = "9735a996c2d36fe4ac89f650ec2482f765a1aa83";
+const MANIFEST = at("data", "manifests", "freeze.json");
+const repository = path.join(evalRoot, "..");
+const MODEL = ["baseline", "evidence", "index", "model", "parameters", "score"].map(name => `packages/shared/src/scoring/${name}.ts`);
+const PARSER = ["identity", "index", "normalize", "redact", "xml"].map(name => `packages/shared/src/junit/${name}.ts`);
+const HARNESS = ["collect-zoo", "config", "detect", "detect-cli", "evaluate", "files", "freeze", "inject", "metrics", "random", "run", "stats"]
+  .map(name => `eval/src/${name}.ts`);
+const FROZEN = [...MODEL, ...PARSER, ...HARNESS, "eval/protocol.md", "eval/data/truth/zoo-labels.json"];
+
+interface Freeze { modelCommit: string; parameters: typeof SCORING_PARAMETERS; files: Record<string, string> }
+// A Windows checkout may hold CRLF where Git stores LF. That is not a change.
+const digest = (data: Uint8Array) => sha256(Buffer.from(data).toString("utf8").replaceAll("\r\n", "\n"));
+const git = (...args: string[]) => execFileSync("git", args, { cwd: repository });
+
+function current(): Freeze {
+  return { modelCommit: MODEL_COMMIT, parameters: SCORING_PARAMETERS,
+    files: Object.fromEntries(FROZEN.map(file => [file, digest(readFileSync(path.join(repository, file)))])) };
+}
+
+export function verifyFreeze({ committed = false } = {}): Freeze {
+  const frozen = readJson<Freeze>(MANIFEST), now = current();
+  const changed = FROZEN.filter(file => frozen.files[file] !== now.files[file]);
+  if (JSON.stringify(frozen.parameters) !== JSON.stringify(now.parameters)) changed.push("parameters");
+  for (const file of [...MODEL, ...PARSER]) {
+    if (digest(git("show", `${MODEL_COMMIT}:${file}`)) !== now.files[file]) changed.push(`${file} (differs from the release candidate)`);
+  }
+  if (changed.length) throw new Error(`Changed since the freeze: ${changed.join(", ")}`);
+  if (committed) {
+    for (const file of ["eval/data/manifests/freeze.json", ...FROZEN]) {
+      if (digest(git("show", `HEAD:${file}`)) !== digest(readFileSync(path.join(repository, file)))) throw new Error(`Not committed: ${file}`);
+    }
+  }
+  return frozen;
+}
+
+if (import.meta.main) {
+  if (process.argv[2] === "write") writeJson(MANIFEST, current());
+  verifyFreeze();
+  process.stdout.write(`Freeze holds for ${FROZEN.length} files, model ${MODEL_COMMIT.slice(0, 7)}\n`);
+}

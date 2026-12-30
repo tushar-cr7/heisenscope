@@ -64,7 +64,7 @@ describe("foundation API", () => {
         status: "ready", dependencies: { mongodb: "up" },
       });
       expect(connect).toHaveBeenCalledTimes(2);
-      expect(ping).toHaveBeenCalledExactlyOnceWith({ ping: 1 });
+      expect(ping).toHaveBeenCalledExactlyOnceWith({ ping: 1, maxTimeMS: 3_000 });
     } finally {
       await mongo.close();
     }

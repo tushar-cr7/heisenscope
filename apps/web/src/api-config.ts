@@ -10,5 +10,9 @@ export function resolveApiUrl(value: string | undefined, development: boolean): 
     throw new Error("VITE_API_URL must be an absolute HTTP(S) base URL without credentials, a query or fragment.");
   }
 
+  if (url.protocol === "http:" && !["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)) {
+    throw new Error("VITE_API_URL must use HTTPS, because the dashboard sends its read token to it.");
+  }
+
   return configuredUrl.replace(/\/+$/, "");
 }

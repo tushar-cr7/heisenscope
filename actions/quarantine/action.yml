@@ -1,0 +1,41 @@
+name: Heisenscope quarantine gate
+description: Let a job pass when every failed test is quarantined by an operator and still currently flaky. In any doubt, the failure stands.
+inputs:
+  api-url:
+    description: Heisenscope API base URL. Falls back to HEISENSCOPE_API_URL.
+    required: false
+  read-token:
+    description: Repository read token (hsr_) from a GitHub Actions secret. It can neither upload nor quarantine.
+    required: true
+  test-outcome:
+    description: Original outcome of the test step, steps.<id>.outcome.
+    required: true
+  upload-status:
+    description: Output status of the upload step. Unless this run's report was stored, the failure stands.
+    required: true
+  report-path:
+    description: Repository-relative path to the JUnit XML report that was uploaded.
+    default: junit.xml
+  framework:
+    description: Reporter framework (jest or vitest).
+    default: jest
+  path-prefix:
+    description: The same path-prefix as in the upload step.
+    required: false
+  workflow-call-id:
+    description: The same workflow-call-id as in the upload step.
+    required: false
+  wait-seconds:
+    description: How long to wait for this run's report to be scored, 0 to 300.
+    default: "90"
+  allow-local-http:
+    description: Explicitly permit HTTP to a loopback API for local testing.
+    default: "false"
+outputs:
+  result:
+    description: passed (the tests passed), suppressed (every failed test is quarantined) or failed.
+  reason:
+    description: Safe diagnostic code when failed.
+runs:
+  using: node24
+  main: dist/index.js

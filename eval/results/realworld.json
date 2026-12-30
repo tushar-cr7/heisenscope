@@ -1,0 +1,1218 @@
+{
+  "source": "Zenodo 13852085, CC BY 4.0",
+  "archiveMd5": "1134aba0e37d5582ac43f988c1307d81",
+  "historiesSha256": "4a739dbefaf12feef2b7c7db9ac94ecc5fcd8356cc484395529202b0964badcb",
+  "skipped": {
+    "ambiguous test names, per report": 23106,
+    "report without an order in its name": 75,
+    "report without test results": 70
+  },
+  "histories": 4736,
+  "publishedPositiveProjects": 9,
+  "budgets": {
+    "3": {
+      "projects": 64,
+      "tests": 4736,
+      "tooFewExecutions": 0,
+      "labels": {
+        "unknown INSUFFICIENT_EVIDENCE": 4697,
+        "unknown CURRENTLY_FAILING": 31,
+        "flaky": 4,
+        "unknown SUSPECTED_FLAKY": 4
+      },
+      "agreement": {
+        "flagged": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 5,
+          "tn": 55,
+          "precision": {
+            "estimate": 1,
+            "hits": 4,
+            "n": 4,
+            "interval": [
+              0.3976353643835253,
+              1
+            ]
+          },
+          "recall": {
+            "estimate": 0.4444444444444444,
+            "hits": 4,
+            "n": 9,
+            "interval": [
+              0.1369956622651664,
+              0.787991493221132
+            ]
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "hits": 0,
+            "n": 55,
+            "interval": [
+              0,
+              0.06487076082542464
+            ]
+          }
+        },
+        "suspected": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 3,
+          "tn": 55,
+          "precision": {
+            "estimate": 1,
+            "hits": 6,
+            "n": 6,
+            "interval": [
+              0.5407418735600995,
+              1
+            ]
+          },
+          "recall": {
+            "estimate": 0.6666666666666666,
+            "hits": 6,
+            "n": 9,
+            "interval": [
+              0.29929505620854024,
+              0.9251453685803082
+            ]
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "hits": 0,
+            "n": 55,
+            "interval": [
+              0,
+              0.06487076082542464
+            ]
+          }
+        },
+        "b1": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 3,
+          "tn": 55,
+          "precision": {
+            "estimate": 1,
+            "hits": 6,
+            "n": 6,
+            "interval": [
+              0.5407418735600995,
+              1
+            ]
+          },
+          "recall": {
+            "estimate": 0.6666666666666666,
+            "hits": 6,
+            "n": 9,
+            "interval": [
+              0.29929505620854024,
+              0.9251453685803082
+            ]
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "hits": 0,
+            "n": 55,
+            "interval": [
+              0,
+              0.06487076082542464
+            ]
+          }
+        },
+        "b2": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 3,
+          "tn": 55,
+          "precision": {
+            "estimate": 1,
+            "hits": 6,
+            "n": 6,
+            "interval": [
+              0.5407418735600995,
+              1
+            ]
+          },
+          "recall": {
+            "estimate": 0.6666666666666666,
+            "hits": 6,
+            "n": 9,
+            "interval": [
+              0.29929505620854024,
+              0.9251453685803082
+            ]
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "hits": 0,
+            "n": 55,
+            "interval": [
+              0,
+              0.06487076082542464
+            ]
+          }
+        }
+      },
+      "perProject": {
+        "KaTeX": {
+          "published": 2,
+          "tests": 1103,
+          "mixed": 1,
+          "flagged": 1,
+          "suspected": 1,
+          "b1": 1,
+          "b2": 1
+        },
+        "jest-image-snapshot": {
+          "published": 2,
+          "tests": 99,
+          "mixed": 2,
+          "flagged": 1,
+          "suspected": 2,
+          "b1": 2,
+          "b2": 2
+        },
+        "jest-junit": {
+          "published": 1,
+          "tests": 52,
+          "mixed": 1,
+          "flagged": 0,
+          "suspected": 1,
+          "b1": 1,
+          "b2": 1
+        },
+        "jest-mock-now": {
+          "published": 1,
+          "tests": 5,
+          "mixed": 1,
+          "flagged": 0,
+          "suspected": 1,
+          "b1": 1,
+          "b2": 1
+        },
+        "jest-webextension-mock": {
+          "published": 35,
+          "tests": 36,
+          "mixed": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "native-testing-library": {
+          "published": 2,
+          "tests": 132,
+          "mixed": 2,
+          "flagged": 1,
+          "suspected": 2,
+          "b1": 1,
+          "b2": 2
+        },
+        "react-testing-library": {
+          "published": 1,
+          "tests": 72,
+          "mixed": 1,
+          "flagged": 1,
+          "suspected": 1,
+          "b1": 1,
+          "b2": 1
+        },
+        "serverless-jest-plugin": {
+          "published": 5,
+          "tests": 2,
+          "mixed": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "vue-testing-with-jest-conf17": {
+          "published": 1,
+          "tests": 11,
+          "mixed": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    "5": {
+      "projects": 64,
+      "tests": 4736,
+      "tooFewExecutions": 0,
+      "labels": {
+        "unknown INSUFFICIENT_EVIDENCE": 4695,
+        "flaky": 10,
+        "unknown CURRENTLY_FAILING": 29,
+        "unknown SUSPECTED_FLAKY": 2
+      },
+      "agreement": {
+        "flagged": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 3,
+          "tn": 55,
+          "precision": {
+            "estimate": 1,
+            "hits": 6,
+            "n": 6,
+            "interval": [
+              0.5407418735600995,
+              1
+            ]
+          },
+          "recall": {
+            "estimate": 0.6666666666666666,
+            "hits": 6,
+            "n": 9,
+            "interval": [
+              0.29929505620854024,
+              0.9251453685803082
+            ]
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "hits": 0,
+            "n": 55,
+            "interval": [
+              0,
+              0.06487076082542464
+            ]
+          }
+        },
+        "suspected": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 2,
+          "tn": 55,
+          "precision": {
+            "estimate": 1,
+            "hits": 7,
+            "n": 7,
+            "interval": [
+              0.5903836027749965,
+              1
+            ]
+          },
+          "recall": {
+            "estimate": 0.7777777777777778,
+            "hits": 7,
+            "n": 9,
+            "interval": [
+              0.3999064262836878,
+              0.9718550265221018
+            ]
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "hits": 0,
+            "n": 55,
+            "interval": [
+              0,
+              0.06487076082542464
+            ]
+          }
+        },
+        "b1": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 2,
+          "tn": 55,
+          "precision": {
+            "estimate": 1,
+            "hits": 7,
+            "n": 7,
+            "interval": [
+              0.5903836027749965,
+              1
+            ]
+          },
+          "recall": {
+            "estimate": 0.7777777777777778,
+            "hits": 7,
+            "n": 9,
+            "interval": [
+              0.3999064262836878,
+              0.9718550265221018
+            ]
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "hits": 0,
+            "n": 55,
+            "interval": [
+              0,
+              0.06487076082542464
+            ]
+          }
+        },
+        "b2": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 2,
+          "tn": 55,
+          "precision": {
+            "estimate": 1,
+            "hits": 7,
+            "n": 7,
+            "interval": [
+              0.5903836027749965,
+              1
+            ]
+          },
+          "recall": {
+            "estimate": 0.7777777777777778,
+            "hits": 7,
+            "n": 9,
+            "interval": [
+              0.3999064262836878,
+              0.9718550265221018
+            ]
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "hits": 0,
+            "n": 55,
+            "interval": [
+              0,
+              0.06487076082542464
+            ]
+          }
+        }
+      },
+      "perProject": {
+        "KaTeX": {
+          "published": 2,
+          "tests": 1103,
+          "mixed": 2,
+          "flagged": 2,
+          "suspected": 2,
+          "b1": 2,
+          "b2": 2
+        },
+        "jest-image-snapshot": {
+          "published": 2,
+          "tests": 99,
+          "mixed": 2,
+          "flagged": 2,
+          "suspected": 2,
+          "b1": 2,
+          "b2": 2
+        },
+        "jest-junit": {
+          "published": 1,
+          "tests": 52,
+          "mixed": 1,
+          "flagged": 1,
+          "suspected": 1,
+          "b1": 1,
+          "b2": 1
+        },
+        "jest-mock-now": {
+          "published": 1,
+          "tests": 5,
+          "mixed": 1,
+          "flagged": 1,
+          "suspected": 1,
+          "b1": 1,
+          "b2": 1
+        },
+        "jest-webextension-mock": {
+          "published": 35,
+          "tests": 36,
+          "mixed": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "native-testing-library": {
+          "published": 2,
+          "tests": 132,
+          "mixed": 4,
+          "flagged": 3,
+          "suspected": 4,
+          "b1": 4,
+          "b2": 4
+        },
+        "react-testing-library": {
+          "published": 1,
+          "tests": 72,
+          "mixed": 1,
+          "flagged": 1,
+          "suspected": 1,
+          "b1": 1,
+          "b2": 1
+        },
+        "serverless-jest-plugin": {
+          "published": 5,
+          "tests": 2,
+          "mixed": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "vue-testing-with-jest-conf17": {
+          "published": 1,
+          "tests": 11,
+          "mixed": 1,
+          "flagged": 0,
+          "suspected": 1,
+          "b1": 1,
+          "b2": 1
+        }
+      }
+    },
+    "10": {
+      "projects": 64,
+      "tests": 4735,
+      "tooFewExecutions": 1,
+      "labels": {
+        "unknown INSUFFICIENT_EVIDENCE": 4692,
+        "flaky": 12,
+        "unknown SUSPECTED_FLAKY": 2,
+        "broken": 29
+      },
+      "agreement": {
+        "flagged": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 2,
+          "tn": 55,
+          "precision": {
+            "estimate": 1,
+            "hits": 7,
+            "n": 7,
+            "interval": [
+              0.5903836027749965,
+              1
+            ]
+          },
+          "recall": {
+            "estimate": 0.7777777777777778,
+            "hits": 7,
+            "n": 9,
+            "interval": [
+              0.3999064262836878,
+              0.9718550265221018
+            ]
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "hits": 0,
+            "n": 55,
+            "interval": [
+              0,
+              0.06487076082542464
+            ]
+          }
+        },
+        "suspected": {
+          "tp": 7,
+          "fp": 2,
+          "fn": 2,
+          "tn": 53,
+          "precision": {
+            "estimate": 0.7777777777777778,
+            "hits": 7,
+            "n": 9,
+            "interval": [
+              0.3999064262836878,
+              0.9718550265221018
+            ]
+          },
+          "recall": {
+            "estimate": 0.7777777777777778,
+            "hits": 7,
+            "n": 9,
+            "interval": [
+              0.3999064262836878,
+              0.9718550265221018
+            ]
+          },
+          "falsePositiveRate": {
+            "estimate": 0.03636363636363636,
+            "hits": 2,
+            "n": 55,
+            "interval": [
+              0.004434547318590684,
+              0.12526425709715028
+            ]
+          }
+        },
+        "b1": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 2,
+          "tn": 54,
+          "precision": {
+            "estimate": 0.875,
+            "hits": 7,
+            "n": 8,
+            "interval": [
+              0.4734903291247934,
+              0.9968402764687481
+            ]
+          },
+          "recall": {
+            "estimate": 0.7777777777777778,
+            "hits": 7,
+            "n": 9,
+            "interval": [
+              0.3999064262836878,
+              0.9718550265221018
+            ]
+          },
+          "falsePositiveRate": {
+            "estimate": 0.01818181818181818,
+            "hits": 1,
+            "n": 55,
+            "interval": [
+              0.0004602178487956919,
+              0.0971910157492537
+            ]
+          }
+        },
+        "b2": {
+          "tp": 7,
+          "fp": 2,
+          "fn": 2,
+          "tn": 53,
+          "precision": {
+            "estimate": 0.7777777777777778,
+            "hits": 7,
+            "n": 9,
+            "interval": [
+              0.3999064262836878,
+              0.9718550265221018
+            ]
+          },
+          "recall": {
+            "estimate": 0.7777777777777778,
+            "hits": 7,
+            "n": 9,
+            "interval": [
+              0.3999064262836878,
+              0.9718550265221018
+            ]
+          },
+          "falsePositiveRate": {
+            "estimate": 0.03636363636363636,
+            "hits": 2,
+            "n": 55,
+            "interval": [
+              0.004434547318590684,
+              0.12526425709715028
+            ]
+          }
+        }
+      },
+      "perProject": {
+        "KaTeX": {
+          "published": 2,
+          "tests": 1103,
+          "mixed": 2,
+          "flagged": 2,
+          "suspected": 2,
+          "b1": 2,
+          "b2": 2
+        },
+        "commander.js": {
+          "published": 0,
+          "tests": 1005,
+          "mixed": 1,
+          "flagged": 0,
+          "suspected": 1,
+          "b1": 1,
+          "b2": 1
+        },
+        "jest-image-snapshot": {
+          "published": 2,
+          "tests": 99,
+          "mixed": 2,
+          "flagged": 2,
+          "suspected": 2,
+          "b1": 2,
+          "b2": 2
+        },
+        "jest-junit": {
+          "published": 1,
+          "tests": 51,
+          "mixed": 1,
+          "flagged": 1,
+          "suspected": 1,
+          "b1": 1,
+          "b2": 1
+        },
+        "jest-mock-now": {
+          "published": 1,
+          "tests": 5,
+          "mixed": 1,
+          "flagged": 1,
+          "suspected": 1,
+          "b1": 1,
+          "b2": 1
+        },
+        "jest-webextension-mock": {
+          "published": 35,
+          "tests": 36,
+          "mixed": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "jest-webpack": {
+          "published": 0,
+          "tests": 24,
+          "mixed": 1,
+          "flagged": 0,
+          "suspected": 1,
+          "b1": 0,
+          "b2": 1
+        },
+        "native-testing-library": {
+          "published": 2,
+          "tests": 132,
+          "mixed": 4,
+          "flagged": 4,
+          "suspected": 4,
+          "b1": 4,
+          "b2": 4
+        },
+        "react-testing-library": {
+          "published": 1,
+          "tests": 72,
+          "mixed": 1,
+          "flagged": 1,
+          "suspected": 1,
+          "b1": 1,
+          "b2": 1
+        },
+        "serverless-jest-plugin": {
+          "published": 5,
+          "tests": 2,
+          "mixed": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "vue-testing-with-jest-conf17": {
+          "published": 1,
+          "tests": 11,
+          "mixed": 1,
+          "flagged": 1,
+          "suspected": 1,
+          "b1": 1,
+          "b2": 1
+        }
+      }
+    },
+    "20": {
+      "projects": 63,
+      "tests": 3833,
+      "tooFewExecutions": 903,
+      "labels": {
+        "unknown INSUFFICIENT_EVIDENCE": 3787,
+        "flaky": 12,
+        "unknown SUSPECTED_FLAKY": 6,
+        "broken": 28
+      },
+      "agreement": {
+        "flagged": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 2,
+          "tn": 54,
+          "precision": {
+            "estimate": 1,
+            "hits": 7,
+            "n": 7,
+            "interval": [
+              0.5903836027749965,
+              1
+            ]
+          },
+          "recall": {
+            "estimate": 0.7777777777777778,
+            "hits": 7,
+            "n": 9,
+            "interval": [
+              0.3999064262836878,
+              0.9718550265221018
+            ]
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "hits": 0,
+            "n": 54,
+            "interval": [
+              0,
+              0.06603151424442188
+            ]
+          }
+        },
+        "suspected": {
+          "tp": 7,
+          "fp": 3,
+          "fn": 2,
+          "tn": 51,
+          "precision": {
+            "estimate": 0.7,
+            "hits": 7,
+            "n": 10,
+            "interval": [
+              0.3475471499400026,
+              0.9332604888222655
+            ]
+          },
+          "recall": {
+            "estimate": 0.7777777777777778,
+            "hits": 7,
+            "n": 9,
+            "interval": [
+              0.3999064262836878,
+              0.9718550265221018
+            ]
+          },
+          "falsePositiveRate": {
+            "estimate": 0.05555555555555555,
+            "hits": 3,
+            "n": 54,
+            "interval": [
+              0.011606774379941311,
+              0.15388503379163354
+            ]
+          }
+        },
+        "b1": {
+          "tp": 7,
+          "fp": 3,
+          "fn": 2,
+          "tn": 51,
+          "precision": {
+            "estimate": 0.7,
+            "hits": 7,
+            "n": 10,
+            "interval": [
+              0.3475471499400026,
+              0.9332604888222655
+            ]
+          },
+          "recall": {
+            "estimate": 0.7777777777777778,
+            "hits": 7,
+            "n": 9,
+            "interval": [
+              0.3999064262836878,
+              0.9718550265221018
+            ]
+          },
+          "falsePositiveRate": {
+            "estimate": 0.05555555555555555,
+            "hits": 3,
+            "n": 54,
+            "interval": [
+              0.011606774379941311,
+              0.15388503379163354
+            ]
+          }
+        },
+        "b2": {
+          "tp": 7,
+          "fp": 3,
+          "fn": 2,
+          "tn": 51,
+          "precision": {
+            "estimate": 0.7,
+            "hits": 7,
+            "n": 10,
+            "interval": [
+              0.3475471499400026,
+              0.9332604888222655
+            ]
+          },
+          "recall": {
+            "estimate": 0.7777777777777778,
+            "hits": 7,
+            "n": 9,
+            "interval": [
+              0.3999064262836878,
+              0.9718550265221018
+            ]
+          },
+          "falsePositiveRate": {
+            "estimate": 0.05555555555555555,
+            "hits": 3,
+            "n": 54,
+            "interval": [
+              0.011606774379941311,
+              0.15388503379163354
+            ]
+          }
+        }
+      },
+      "perProject": {
+        "KaTeX": {
+          "published": 2,
+          "tests": 643,
+          "mixed": 2,
+          "flagged": 2,
+          "suspected": 2,
+          "b1": 2,
+          "b2": 2
+        },
+        "commander.js": {
+          "published": 0,
+          "tests": 950,
+          "mixed": 1,
+          "flagged": 0,
+          "suspected": 1,
+          "b1": 1,
+          "b2": 1
+        },
+        "gulp-jest": {
+          "published": 0,
+          "tests": 5,
+          "mixed": 4,
+          "flagged": 0,
+          "suspected": 4,
+          "b1": 4,
+          "b2": 4
+        },
+        "jest-image-snapshot": {
+          "published": 2,
+          "tests": 99,
+          "mixed": 2,
+          "flagged": 2,
+          "suspected": 2,
+          "b1": 2,
+          "b2": 2
+        },
+        "jest-junit": {
+          "published": 1,
+          "tests": 49,
+          "mixed": 1,
+          "flagged": 1,
+          "suspected": 1,
+          "b1": 1,
+          "b2": 1
+        },
+        "jest-mock-now": {
+          "published": 1,
+          "tests": 5,
+          "mixed": 1,
+          "flagged": 1,
+          "suspected": 1,
+          "b1": 1,
+          "b2": 1
+        },
+        "jest-webextension-mock": {
+          "published": 35,
+          "tests": 35,
+          "mixed": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "jest-webpack": {
+          "published": 0,
+          "tests": 13,
+          "mixed": 1,
+          "flagged": 0,
+          "suspected": 1,
+          "b1": 1,
+          "b2": 1
+        },
+        "native-testing-library": {
+          "published": 2,
+          "tests": 107,
+          "mixed": 4,
+          "flagged": 4,
+          "suspected": 4,
+          "b1": 4,
+          "b2": 4
+        },
+        "react-testing-library": {
+          "published": 1,
+          "tests": 43,
+          "mixed": 1,
+          "flagged": 1,
+          "suspected": 1,
+          "b1": 1,
+          "b2": 1
+        },
+        "serverless-jest-plugin": {
+          "published": 5,
+          "tests": 2,
+          "mixed": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "vue-testing-with-jest-conf17": {
+          "published": 1,
+          "tests": 11,
+          "mixed": 1,
+          "flagged": 1,
+          "suspected": 1,
+          "b1": 1,
+          "b2": 1
+        }
+      }
+    },
+    "100": {
+      "projects": 40,
+      "tests": 2965,
+      "tooFewExecutions": 1771,
+      "labels": {
+        "stable": 2931,
+        "flaky": 8,
+        "unknown SUSPECTED_FLAKY": 5,
+        "broken": 21
+      },
+      "agreement": {
+        "flagged": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 3,
+          "tn": 33,
+          "precision": {
+            "estimate": 1,
+            "hits": 4,
+            "n": 4,
+            "interval": [
+              0.3976353643835253,
+              1
+            ]
+          },
+          "recall": {
+            "estimate": 0.5714285714285714,
+            "hits": 4,
+            "n": 7,
+            "interval": [
+              0.18405156764008296,
+              0.9010117215574921
+            ]
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "hits": 0,
+            "n": 33,
+            "interval": [
+              0,
+              0.10576281007457933
+            ]
+          }
+        },
+        "suspected": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 3,
+          "tn": 32,
+          "precision": {
+            "estimate": 0.8,
+            "hits": 4,
+            "n": 5,
+            "interval": [
+              0.28358206388191054,
+              0.9949492366205319
+            ]
+          },
+          "recall": {
+            "estimate": 0.5714285714285714,
+            "hits": 4,
+            "n": 7,
+            "interval": [
+              0.18405156764008296,
+              0.9010117215574921
+            ]
+          },
+          "falsePositiveRate": {
+            "estimate": 0.030303030303030304,
+            "hits": 1,
+            "n": 33,
+            "interval": [
+              0.0007669120750481043,
+              0.15759397227249705
+            ]
+          }
+        },
+        "b1": {
+          "tp": 4,
+          "fp": 2,
+          "fn": 3,
+          "tn": 31,
+          "precision": {
+            "estimate": 0.6666666666666666,
+            "hits": 4,
+            "n": 6,
+            "interval": [
+              0.22277809550351207,
+              0.9567281317072583
+            ]
+          },
+          "recall": {
+            "estimate": 0.5714285714285714,
+            "hits": 4,
+            "n": 7,
+            "interval": [
+              0.18405156764008296,
+              0.9010117215574921
+            ]
+          },
+          "falsePositiveRate": {
+            "estimate": 0.06060606060606061,
+            "hits": 2,
+            "n": 33,
+            "interval": [
+              0.007425837742259798,
+              0.20226431252635502
+            ]
+          }
+        },
+        "b2": {
+          "tp": 4,
+          "fp": 2,
+          "fn": 3,
+          "tn": 31,
+          "precision": {
+            "estimate": 0.6666666666666666,
+            "hits": 4,
+            "n": 6,
+            "interval": [
+              0.22277809550351207,
+              0.9567281317072583
+            ]
+          },
+          "recall": {
+            "estimate": 0.5714285714285714,
+            "hits": 4,
+            "n": 7,
+            "interval": [
+              0.18405156764008296,
+              0.9010117215574921
+            ]
+          },
+          "falsePositiveRate": {
+            "estimate": 0.06060606060606061,
+            "hits": 2,
+            "n": 33,
+            "interval": [
+              0.007425837742259798,
+              0.20226431252635502
+            ]
+          }
+        }
+      },
+      "perProject": {
+        "KaTeX": {
+          "published": 2,
+          "tests": 643,
+          "mixed": 2,
+          "flagged": 2,
+          "suspected": 2,
+          "b1": 2,
+          "b2": 2
+        },
+        "commander.js": {
+          "published": 0,
+          "tests": 906,
+          "mixed": 9,
+          "flagged": 0,
+          "suspected": 5,
+          "b1": 9,
+          "b2": 9
+        },
+        "jest-image-snapshot": {
+          "published": 2,
+          "tests": 96,
+          "mixed": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "jest-junit": {
+          "published": 1,
+          "tests": 0,
+          "mixed": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "jest-mock-now": {
+          "published": 1,
+          "tests": 5,
+          "mixed": 1,
+          "flagged": 1,
+          "suspected": 1,
+          "b1": 1,
+          "b2": 1
+        },
+        "jest-webextension-mock": {
+          "published": 35,
+          "tests": 6,
+          "mixed": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "jest-webpack": {
+          "published": 0,
+          "tests": 9,
+          "mixed": 1,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 1,
+          "b2": 1
+        },
+        "native-testing-library": {
+          "published": 2,
+          "tests": 64,
+          "mixed": 4,
+          "flagged": 4,
+          "suspected": 4,
+          "b1": 4,
+          "b2": 4
+        },
+        "react-testing-library": {
+          "published": 1,
+          "tests": 26,
+          "mixed": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "serverless-jest-plugin": {
+          "published": 5,
+          "tests": 0,
+          "mixed": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "vue-testing-with-jest-conf17": {
+          "published": 1,
+          "tests": 7,
+          "mixed": 1,
+          "flagged": 1,
+          "suspected": 1,
+          "b1": 1,
+          "b2": 1
+        }
+      }
+    }
+  },
+  "flaggedOutside": []
+}

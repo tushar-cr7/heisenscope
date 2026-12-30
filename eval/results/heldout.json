@@ -1,0 +1,4381 @@
+{
+  "provenance": {
+    "split": "heldout",
+    "eligibleForEvaluation": true,
+    "modelCommit": "9735a996c2d36fe4ac89f650ec2482f765a1aa83",
+    "zooCommit": "b4d61ad11afec60207f88475387ee3fd9cc36c87",
+    "bootstrap": {
+      "resamples": 10000,
+      "seed": "HS-301/bootstrap/v1"
+    }
+  },
+  "sha256": {
+    "zooInputs": "38b57e8a4f1b48e6413356e000d213e1c95a95d36ef1e88fb48a073985912321",
+    "zoo predictions": "0040bd7a8eefbaff13a36e430e44bc1ef5d973e9d0a1c55d4cc90d48d9754112"
+  },
+  "budgets": {
+    "3": {
+      "counts": {
+        "flagged": {
+          "tp": 56,
+          "fp": 0,
+          "fn": 184,
+          "tn": 560
+        },
+        "suspected": {
+          "tp": 160,
+          "fp": 0,
+          "fn": 80,
+          "tn": 560
+        },
+        "b1": {
+          "tp": 103,
+          "fp": 0,
+          "fn": 137,
+          "tn": 560
+        },
+        "b2": {
+          "tp": 160,
+          "fp": 0,
+          "fn": 80,
+          "tn": 560
+        }
+      },
+      "metrics": {
+        "flagged": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 0.23333333333333334,
+            "lower": 0.13333333333333333,
+            "upper": 0.3458333333333333,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": 0.3783783783783784,
+            "lower": 0.23529411764705882,
+            "upper": 0.5139318885448917,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0.7666666666666667,
+            "lower": 0.6541666666666667,
+            "upper": 0.8666666666666667,
+            "method": "bootstrap"
+          },
+          "conditionalRecall": {
+            "estimate": 0.35,
+            "lower": 0.21348143326938887,
+            "upper": 0.484472049689441,
+            "method": "bootstrap"
+          }
+        },
+        "suspected": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 0.6666666666666666,
+            "lower": 0.5458333333333333,
+            "upper": 0.7791666666666667,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": 0.8,
+            "lower": 0.706199460916442,
+            "upper": 0.8758782201405152,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0.3333333333333333,
+            "lower": 0.22083333333333333,
+            "upper": 0.45416666666666666,
+            "method": "bootstrap"
+          },
+          "conditionalRecall": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          }
+        },
+        "b1": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 0.42916666666666664,
+            "lower": 0.3416666666666667,
+            "upper": 0.5166666666666667,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": 0.6005830903790087,
+            "lower": 0.5093167701863354,
+            "upper": 0.6813186813186813,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0.5708333333333333,
+            "lower": 0.48333333333333334,
+            "upper": 0.6583333333333333,
+            "method": "bootstrap"
+          },
+          "conditionalRecall": {
+            "estimate": 0.64375,
+            "lower": 0.520230484031062,
+            "upper": 0.7647058823529411,
+            "method": "bootstrap"
+          }
+        },
+        "b2": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 0.6666666666666666,
+            "lower": 0.5458333333333333,
+            "upper": 0.7791666666666667,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": 0.8,
+            "lower": 0.706199460916442,
+            "upper": 0.8758782201405152,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0.3333333333333333,
+            "lower": 0.22083333333333333,
+            "upper": 0.45416666666666666,
+            "method": "bootstrap"
+          },
+          "conditionalRecall": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          }
+        }
+      },
+      "differences": {
+        "flagged-b1": {
+          "precision": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "recall": {
+            "estimate": -0.1958333333333333,
+            "lower": -0.30833333333333335,
+            "upper": -0.08333333333333337,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": -0.2222047120006303,
+            "lower": -0.36377226859349693,
+            "upper": -0.09237536656891498,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          }
+        },
+        "flagged-b2": {
+          "precision": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "recall": {
+            "estimate": -0.4333333333333333,
+            "lower": -0.5416666666666667,
+            "upper": -0.32916666666666666,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": -0.42162162162162165,
+            "lower": -0.547273215038516,
+            "upper": -0.31280578058605507,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          }
+        },
+        "suspected-b1": {
+          "precision": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "recall": {
+            "estimate": 0.2375,
+            "lower": 0.14166666666666666,
+            "upper": 0.35000000000000003,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": 0.19941690962099134,
+            "lower": 0.12146307798481704,
+            "upper": 0.29070718321581784,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          }
+        },
+        "suspected-b2": {
+          "precision": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "recall": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "f1": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          }
+        }
+      },
+      "averagePrecision": {
+        "estimate": 0.7878232878232877,
+        "lower": 0.7023230744949495,
+        "upper": 0.8698199404761905,
+        "method": "bootstrap"
+      },
+      "chanceAveragePrecision": 0.3,
+      "resampled": "tests within true class, and cohorts",
+      "units": {
+        "tests": 40,
+        "flakyTests": 12,
+        "cohorts": 20
+      },
+      "matrix": {
+        "stable": {
+          "stable": 0,
+          "broken": 0,
+          "flaky": 0,
+          "unknown": 480
+        },
+        "broken": {
+          "stable": 0,
+          "broken": 0,
+          "flaky": 0,
+          "unknown": 80
+        },
+        "flaky": {
+          "stable": 0,
+          "broken": 0,
+          "flaky": 56,
+          "unknown": 184
+        }
+      },
+      "coverage": {
+        "all": {
+          "histories": 800,
+          "decided": 56,
+          "coverage": 0.07,
+          "accuracyWhenDecided": 1
+        },
+        "stable": {
+          "histories": 480,
+          "decided": 0,
+          "coverage": 0,
+          "accuracyWhenDecided": null
+        },
+        "broken": {
+          "histories": 80,
+          "decided": 0,
+          "coverage": 0,
+          "accuracyWhenDecided": null
+        },
+        "flaky": {
+          "histories": 240,
+          "decided": 56,
+          "coverage": 0.23333333333333334,
+          "accuracyWhenDecided": 1
+        }
+      },
+      "reasons": {
+        "stable": {
+          "INSUFFICIENT_EVIDENCE": 480
+        },
+        "broken": {
+          "CURRENTLY_FAILING": 80
+        },
+        "flaky": {
+          "INSUFFICIENT_EVIDENCE": 67,
+          "SUSPECTED_FLAKY": 104,
+          "SAME_COMMIT_CONTRADICTION": 56,
+          "CURRENTLY_FAILING": 13
+        }
+      },
+      "precisionAtPrevalence": {
+        "flagged": [
+          {
+            "share": 0.01,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.01873635230986735
+          },
+          {
+            "share": 0.05,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.09048769143974413
+          },
+          {
+            "share": 0.16,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.26473847636001974
+          }
+        ],
+        "suspected": [
+          {
+            "share": 0.01,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.05173235196545573
+          },
+          {
+            "share": 0.05,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.22134033458642102
+          },
+          {
+            "share": 0.16,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.5070841087089428
+          }
+        ],
+        "b1": [
+          {
+            "share": 0.01,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.03392798243235015
+          },
+          {
+            "share": 0.05,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.15468515030685068
+          },
+          {
+            "share": 0.16,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.3984071306783063
+          }
+        ],
+        "b2": [
+          {
+            "share": 0.01,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.05173235196545573
+          },
+          {
+            "share": 0.05,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.22134033458642102
+          },
+          {
+            "share": 0.16,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.5070841087089428
+          }
+        ]
+      },
+      "verifiedPolicyIdentical": true
+    },
+    "5": {
+      "counts": {
+        "flagged": {
+          "tp": 132,
+          "fp": 0,
+          "fn": 108,
+          "tn": 560
+        },
+        "suspected": {
+          "tp": 207,
+          "fp": 0,
+          "fn": 33,
+          "tn": 560
+        },
+        "b1": {
+          "tp": 175,
+          "fp": 0,
+          "fn": 65,
+          "tn": 560
+        },
+        "b2": {
+          "tp": 207,
+          "fp": 0,
+          "fn": 33,
+          "tn": 560
+        }
+      },
+      "metrics": {
+        "flagged": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 0.55,
+            "lower": 0.42916666666666664,
+            "upper": 0.6791666666666667,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": 0.7096774193548387,
+            "lower": 0.6005830903790087,
+            "upper": 0.8089330024813896,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0.45,
+            "lower": 0.32083333333333336,
+            "upper": 0.5708333333333333,
+            "method": "bootstrap"
+          },
+          "conditionalRecall": {
+            "estimate": 0.6376811594202898,
+            "lower": 0.5164822266934943,
+            "upper": 0.7577127081645957,
+            "method": "bootstrap"
+          }
+        },
+        "suspected": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 0.8625,
+            "lower": 0.7708333333333334,
+            "upper": 0.9375,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": 0.9261744966442953,
+            "lower": 0.8705882352941177,
+            "upper": 0.967741935483871,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0.1375,
+            "lower": 0.0625,
+            "upper": 0.22916666666666666,
+            "method": "bootstrap"
+          },
+          "conditionalRecall": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          }
+        },
+        "b1": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 0.7291666666666666,
+            "lower": 0.6125,
+            "upper": 0.8375,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": 0.8433734939759037,
+            "lower": 0.7596899224806202,
+            "upper": 0.9115646258503401,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0.2708333333333333,
+            "lower": 0.1625,
+            "upper": 0.3875,
+            "method": "bootstrap"
+          },
+          "conditionalRecall": {
+            "estimate": 0.8454106280193237,
+            "lower": 0.7466047709406344,
+            "upper": 0.9262723637842233,
+            "method": "bootstrap"
+          }
+        },
+        "b2": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 0.8625,
+            "lower": 0.7708333333333334,
+            "upper": 0.9375,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": 0.9261744966442953,
+            "lower": 0.8705882352941177,
+            "upper": 0.967741935483871,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0.1375,
+            "lower": 0.0625,
+            "upper": 0.22916666666666666,
+            "method": "bootstrap"
+          },
+          "conditionalRecall": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          }
+        }
+      },
+      "differences": {
+        "flagged-b1": {
+          "precision": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "recall": {
+            "estimate": -0.17916666666666659,
+            "lower": -0.2833333333333333,
+            "upper": -0.07500000000000007,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": -0.13369607462106492,
+            "lower": -0.22076828399300386,
+            "upper": -0.05604151040984132,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          }
+        },
+        "flagged-b2": {
+          "precision": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "recall": {
+            "estimate": -0.3125,
+            "lower": -0.41666666666666674,
+            "upper": -0.2124999999999999,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": -0.21649707728945655,
+            "lower": -0.3094930875576037,
+            "upper": -0.13605442176870752,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          }
+        },
+        "suspected-b1": {
+          "precision": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "recall": {
+            "estimate": 0.13333333333333341,
+            "lower": 0.0625,
+            "upper": 0.21666666666666667,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": 0.08280100266839163,
+            "lower": 0.037972983251878485,
+            "upper": 0.1420692121083998,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          }
+        },
+        "suspected-b2": {
+          "precision": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "recall": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "f1": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          }
+        }
+      },
+      "averagePrecision": {
+        "estimate": 0.9072817460317459,
+        "lower": 0.8435714285714286,
+        "upper": 0.9597023809523808,
+        "method": "bootstrap"
+      },
+      "chanceAveragePrecision": 0.3,
+      "resampled": "tests within true class, and cohorts",
+      "units": {
+        "tests": 40,
+        "flakyTests": 12,
+        "cohorts": 20
+      },
+      "matrix": {
+        "stable": {
+          "stable": 0,
+          "broken": 0,
+          "flaky": 0,
+          "unknown": 480
+        },
+        "broken": {
+          "stable": 0,
+          "broken": 0,
+          "flaky": 0,
+          "unknown": 80
+        },
+        "flaky": {
+          "stable": 0,
+          "broken": 0,
+          "flaky": 132,
+          "unknown": 108
+        }
+      },
+      "coverage": {
+        "all": {
+          "histories": 800,
+          "decided": 132,
+          "coverage": 0.165,
+          "accuracyWhenDecided": 1
+        },
+        "stable": {
+          "histories": 480,
+          "decided": 0,
+          "coverage": 0,
+          "accuracyWhenDecided": null
+        },
+        "broken": {
+          "histories": 80,
+          "decided": 0,
+          "coverage": 0,
+          "accuracyWhenDecided": null
+        },
+        "flaky": {
+          "histories": 240,
+          "decided": 132,
+          "coverage": 0.55,
+          "accuracyWhenDecided": 1
+        }
+      },
+      "reasons": {
+        "stable": {
+          "INSUFFICIENT_EVIDENCE": 480
+        },
+        "broken": {
+          "CURRENTLY_FAILING": 80
+        },
+        "flaky": {
+          "INSUFFICIENT_EVIDENCE": 31,
+          "SAME_COMMIT_CONTRADICTION": 132,
+          "SUSPECTED_FLAKY": 75,
+          "CURRENTLY_FAILING": 2
+        }
+      },
+      "precisionAtPrevalence": {
+        "flagged": [
+          {
+            "share": 0.01,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.04306910191080601
+          },
+          {
+            "share": 0.05,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.18996394560783134
+          },
+          {
+            "share": 0.16,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.45908331397571983
+          }
+        ],
+        "suspected": [
+          {
+            "share": 0.01,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.06592688053267128
+          },
+          {
+            "share": 0.05,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.2688770174743834
+          },
+          {
+            "share": 0.16,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.5709880014837742
+          }
+        ],
+        "b1": [
+          {
+            "share": 0.01,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.05630916568924994
+          },
+          {
+            "share": 0.05,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.23716956677296877
+          },
+          {
+            "share": 0.16,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.5294534831856523
+          }
+        ],
+        "b2": [
+          {
+            "share": 0.01,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.06592688053267128
+          },
+          {
+            "share": 0.05,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.2688770174743834
+          },
+          {
+            "share": 0.16,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.5709880014837742
+          }
+        ]
+      },
+      "verifiedPolicyIdentical": true
+    },
+    "10": {
+      "counts": {
+        "flagged": {
+          "tp": 217,
+          "fp": 0,
+          "fn": 23,
+          "tn": 560
+        },
+        "suspected": {
+          "tp": 237,
+          "fp": 0,
+          "fn": 3,
+          "tn": 560
+        },
+        "b1": {
+          "tp": 235,
+          "fp": 0,
+          "fn": 5,
+          "tn": 560
+        },
+        "b2": {
+          "tp": 237,
+          "fp": 0,
+          "fn": 3,
+          "tn": 560
+        }
+      },
+      "metrics": {
+        "flagged": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 0.9041666666666667,
+            "lower": 0.8291666666666667,
+            "upper": 0.9666666666666667,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": 0.949671772428884,
+            "lower": 0.9066059225512528,
+            "upper": 0.9830508474576272,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0.09583333333333334,
+            "lower": 0.03333333333333333,
+            "upper": 0.17083333333333334,
+            "method": "bootstrap"
+          },
+          "conditionalRecall": {
+            "estimate": 0.9156118143459916,
+            "lower": 0.8471615720524017,
+            "upper": 0.9708333333333333,
+            "method": "bootstrap"
+          }
+        },
+        "suspected": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 0.9875,
+            "lower": 0.9541666666666667,
+            "upper": 1,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": 0.9937106918238994,
+            "lower": 0.976545842217484,
+            "upper": 1,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0.0125,
+            "lower": 0,
+            "upper": 0.04583333333333333,
+            "method": "bootstrap"
+          },
+          "conditionalRecall": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          }
+        },
+        "b1": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 0.9791666666666666,
+            "lower": 0.9375,
+            "upper": 1,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": 0.9894736842105263,
+            "lower": 0.967741935483871,
+            "upper": 1,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0.020833333333333332,
+            "lower": 0,
+            "upper": 0.0625,
+            "method": "bootstrap"
+          },
+          "conditionalRecall": {
+            "estimate": 0.9915611814345991,
+            "lower": 0.9660980887125856,
+            "upper": 1,
+            "method": "bootstrap"
+          }
+        },
+        "b2": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 0.9875,
+            "lower": 0.9541666666666667,
+            "upper": 1,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": 0.9937106918238994,
+            "lower": 0.976545842217484,
+            "upper": 1,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0.0125,
+            "lower": 0,
+            "upper": 0.04583333333333333,
+            "method": "bootstrap"
+          },
+          "conditionalRecall": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          }
+        }
+      },
+      "differences": {
+        "flagged-b1": {
+          "precision": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "recall": {
+            "estimate": -0.07499999999999996,
+            "lower": -0.14166666666666672,
+            "upper": -0.02083333333333326,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": -0.039801911781642274,
+            "lower": -0.07865671942330149,
+            "upper": -0.010570545175867418,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          }
+        },
+        "flagged-b2": {
+          "precision": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "recall": {
+            "estimate": -0.08333333333333337,
+            "lower": -0.15000000000000002,
+            "upper": -0.029166666666666674,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": -0.04403891939501536,
+            "lower": -0.0825366256276222,
+            "upper": -0.014799154334038,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          }
+        },
+        "suspected-b1": {
+          "precision": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "recall": {
+            "estimate": 0.008333333333333415,
+            "lower": 0,
+            "upper": 0.033333333333333326,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": 0.004237007613373089,
+            "lower": 0,
+            "upper": 0.01723949627185487,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          }
+        },
+        "suspected-b2": {
+          "precision": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "recall": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "f1": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          }
+        }
+      },
+      "averagePrecision": {
+        "estimate": 0.99125,
+        "lower": 0.9679166666666668,
+        "upper": 1,
+        "method": "bootstrap"
+      },
+      "chanceAveragePrecision": 0.3,
+      "resampled": "tests within true class, and cohorts",
+      "units": {
+        "tests": 40,
+        "flakyTests": 12,
+        "cohorts": 20
+      },
+      "matrix": {
+        "stable": {
+          "stable": 0,
+          "broken": 0,
+          "flaky": 0,
+          "unknown": 480
+        },
+        "broken": {
+          "stable": 0,
+          "broken": 80,
+          "flaky": 0,
+          "unknown": 0
+        },
+        "flaky": {
+          "stable": 0,
+          "broken": 0,
+          "flaky": 217,
+          "unknown": 23
+        }
+      },
+      "coverage": {
+        "all": {
+          "histories": 800,
+          "decided": 297,
+          "coverage": 0.37125,
+          "accuracyWhenDecided": 1
+        },
+        "stable": {
+          "histories": 480,
+          "decided": 0,
+          "coverage": 0,
+          "accuracyWhenDecided": null
+        },
+        "broken": {
+          "histories": 80,
+          "decided": 80,
+          "coverage": 1,
+          "accuracyWhenDecided": 1
+        },
+        "flaky": {
+          "histories": 240,
+          "decided": 217,
+          "coverage": 0.9041666666666667,
+          "accuracyWhenDecided": 1
+        }
+      },
+      "reasons": {
+        "stable": {
+          "INSUFFICIENT_EVIDENCE": 480
+        },
+        "broken": {
+          "REPRODUCED_FAILURE": 80
+        },
+        "flaky": {
+          "SUSPECTED_FLAKY": 20,
+          "SAME_COMMIT_CONTRADICTION": 217,
+          "INSUFFICIENT_EVIDENCE": 3
+        }
+      },
+      "precisionAtPrevalence": {
+        "flagged": [
+          {
+            "share": 0.01,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.06889234060147424
+          },
+          {
+            "share": 0.05,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.27825196715741324
+          },
+          {
+            "share": 0.16,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.5825041898069613
+          }
+        ],
+        "suspected": [
+          {
+            "share": 0.01,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.07476712936272979
+          },
+          {
+            "share": 0.05,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.296298629878849
+          },
+          {
+            "share": 0.16,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.6037762623666306
+          }
+        ],
+        "b1": [
+          {
+            "share": 0.01,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.07418298860106329
+          },
+          {
+            "share": 0.05,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.2945346770635484
+          },
+          {
+            "share": 0.16,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.6017471007888892
+          }
+        ],
+        "b2": [
+          {
+            "share": 0.01,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.07476712936272979
+          },
+          {
+            "share": 0.05,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.296298629878849
+          },
+          {
+            "share": 0.16,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.6037762623666306
+          }
+        ]
+      },
+      "verifiedPolicyIdentical": true
+    },
+    "20": {
+      "counts": {
+        "flagged": {
+          "tp": 233,
+          "fp": 0,
+          "fn": 7,
+          "tn": 560
+        },
+        "suspected": {
+          "tp": 240,
+          "fp": 0,
+          "fn": 0,
+          "tn": 560
+        },
+        "b1": {
+          "tp": 240,
+          "fp": 0,
+          "fn": 0,
+          "tn": 560
+        },
+        "b2": {
+          "tp": 240,
+          "fp": 0,
+          "fn": 0,
+          "tn": 560
+        }
+      },
+      "metrics": {
+        "flagged": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 0.9708333333333333,
+            "lower": 0.9291666666666667,
+            "upper": 1,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": 0.985200845665962,
+            "lower": 0.9632829373650108,
+            "upper": 1,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0.029166666666666667,
+            "lower": 0,
+            "upper": 0.07083333333333333,
+            "method": "bootstrap"
+          },
+          "conditionalRecall": {
+            "estimate": 0.9708333333333333,
+            "lower": 0.9291666666666667,
+            "upper": 1,
+            "method": "bootstrap"
+          }
+        },
+        "suspected": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "f1": {
+            "estimate": 1,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.2646484693970512,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "conditionalRecall": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          }
+        },
+        "b1": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "f1": {
+            "estimate": 1,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.2646484693970512,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "conditionalRecall": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          }
+        },
+        "b2": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "f1": {
+            "estimate": 1,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.2646484693970512,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "conditionalRecall": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          }
+        }
+      },
+      "differences": {
+        "flagged-b1": {
+          "precision": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "recall": {
+            "estimate": -0.029166666666666674,
+            "lower": -0.0708333333333333,
+            "upper": 0,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": -0.014799154334038,
+            "lower": -0.036717062634989195,
+            "upper": 0,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          }
+        },
+        "flagged-b2": {
+          "precision": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "recall": {
+            "estimate": -0.029166666666666674,
+            "lower": -0.0708333333333333,
+            "upper": 0,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": -0.014799154334038,
+            "lower": -0.036717062634989195,
+            "upper": 0,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          }
+        },
+        "suspected-b1": {
+          "precision": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "recall": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "f1": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          }
+        },
+        "suspected-b2": {
+          "precision": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "recall": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "f1": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          }
+        }
+      },
+      "averagePrecision": {
+        "estimate": 1,
+        "lower": null,
+        "upper": null,
+        "method": "degenerate"
+      },
+      "chanceAveragePrecision": 0.3,
+      "resampled": "tests within true class, and cohorts",
+      "units": {
+        "tests": 40,
+        "flakyTests": 12,
+        "cohorts": 20
+      },
+      "matrix": {
+        "stable": {
+          "stable": 0,
+          "broken": 0,
+          "flaky": 0,
+          "unknown": 480
+        },
+        "broken": {
+          "stable": 0,
+          "broken": 80,
+          "flaky": 0,
+          "unknown": 0
+        },
+        "flaky": {
+          "stable": 0,
+          "broken": 0,
+          "flaky": 233,
+          "unknown": 7
+        }
+      },
+      "coverage": {
+        "all": {
+          "histories": 800,
+          "decided": 313,
+          "coverage": 0.39125,
+          "accuracyWhenDecided": 1
+        },
+        "stable": {
+          "histories": 480,
+          "decided": 0,
+          "coverage": 0,
+          "accuracyWhenDecided": null
+        },
+        "broken": {
+          "histories": 80,
+          "decided": 80,
+          "coverage": 1,
+          "accuracyWhenDecided": 1
+        },
+        "flaky": {
+          "histories": 240,
+          "decided": 233,
+          "coverage": 0.9708333333333333,
+          "accuracyWhenDecided": 1
+        }
+      },
+      "reasons": {
+        "stable": {
+          "INSUFFICIENT_EVIDENCE": 480
+        },
+        "broken": {
+          "REPRODUCED_FAILURE": 80
+        },
+        "flaky": {
+          "SUSPECTED_FLAKY": 7,
+          "SAME_COMMIT_CONTRADICTION": 233
+        }
+      },
+      "precisionAtPrevalence": {
+        "flagged": [
+          {
+            "share": 0.01,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.07359810978521814
+          },
+          {
+            "share": 0.05,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.2927618587013832
+          },
+          {
+            "share": 0.16,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.5996970485294453
+          }
+        ],
+        "suspected": [
+          {
+            "share": 0.01,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.07564195970673088
+          },
+          {
+            "share": 0.05,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.2989280811321033
+          },
+          {
+            "share": 0.16,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.6067815279281629
+          }
+        ],
+        "b1": [
+          {
+            "share": 0.01,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.07564195970673088
+          },
+          {
+            "share": 0.05,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.2989280811321033
+          },
+          {
+            "share": 0.16,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.6067815279281629
+          }
+        ],
+        "b2": [
+          {
+            "share": 0.01,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.07564195970673088
+          },
+          {
+            "share": 0.05,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.2989280811321033
+          },
+          {
+            "share": 0.16,
+            "precision": 1,
+            "ifFalseAlarmsAtUpperLimit": 0.6067815279281629
+          }
+        ]
+      },
+      "verifiedPolicyIdentical": true
+    }
+  },
+  "fragmented": {
+    "commits-1x20": {
+      "counts": {
+        "flagged": {
+          "tp": 233,
+          "fp": 0,
+          "fn": 7,
+          "tn": 560
+        },
+        "suspected": {
+          "tp": 240,
+          "fp": 0,
+          "fn": 0,
+          "tn": 560
+        },
+        "b1": {
+          "tp": 240,
+          "fp": 0,
+          "fn": 0,
+          "tn": 560
+        },
+        "b2": {
+          "tp": 240,
+          "fp": 0,
+          "fn": 0,
+          "tn": 560
+        }
+      },
+      "metrics": {
+        "flagged": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 0.9708333333333333,
+            "lower": 0.9291666666666667,
+            "upper": 1,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": 0.985200845665962,
+            "lower": 0.9632829373650108,
+            "upper": 1,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0.029166666666666667,
+            "lower": 0,
+            "upper": 0.07083333333333333,
+            "method": "bootstrap"
+          },
+          "conditionalRecall": {
+            "estimate": 0.9708333333333333,
+            "lower": 0.9291666666666667,
+            "upper": 1,
+            "method": "bootstrap"
+          }
+        },
+        "suspected": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "f1": {
+            "estimate": 1,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.2646484693970512,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "conditionalRecall": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          }
+        },
+        "b1": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "f1": {
+            "estimate": 1,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.2646484693970512,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "conditionalRecall": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          }
+        },
+        "b2": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "f1": {
+            "estimate": 1,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.2646484693970512,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "conditionalRecall": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          }
+        }
+      },
+      "matrix": {
+        "stable": {
+          "stable": 0,
+          "broken": 0,
+          "flaky": 0,
+          "unknown": 480
+        },
+        "broken": {
+          "stable": 0,
+          "broken": 80,
+          "flaky": 0,
+          "unknown": 0
+        },
+        "flaky": {
+          "stable": 0,
+          "broken": 0,
+          "flaky": 233,
+          "unknown": 7
+        }
+      },
+      "coverage": {
+        "all": {
+          "histories": 800,
+          "decided": 313,
+          "coverage": 0.39125,
+          "accuracyWhenDecided": 1
+        },
+        "stable": {
+          "histories": 480,
+          "decided": 0,
+          "coverage": 0,
+          "accuracyWhenDecided": null
+        },
+        "broken": {
+          "histories": 80,
+          "decided": 80,
+          "coverage": 1,
+          "accuracyWhenDecided": 1
+        },
+        "flaky": {
+          "histories": 240,
+          "decided": 233,
+          "coverage": 0.9708333333333333,
+          "accuracyWhenDecided": 1
+        }
+      },
+      "reasons": {
+        "stable": {
+          "INSUFFICIENT_EVIDENCE": 480
+        },
+        "broken": {
+          "REPRODUCED_FAILURE": 80
+        },
+        "flaky": {
+          "SUSPECTED_FLAKY": 7,
+          "SAME_COMMIT_CONTRADICTION": 233
+        }
+      }
+    },
+    "commits-10x2": {
+      "counts": {
+        "flagged": {
+          "tp": 226,
+          "fp": 0,
+          "fn": 14,
+          "tn": 560
+        },
+        "suspected": {
+          "tp": 236,
+          "fp": 0,
+          "fn": 4,
+          "tn": 560
+        },
+        "b1": {
+          "tp": 226,
+          "fp": 0,
+          "fn": 14,
+          "tn": 560
+        },
+        "b2": {
+          "tp": 240,
+          "fp": 0,
+          "fn": 0,
+          "tn": 560
+        }
+      },
+      "metrics": {
+        "flagged": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 0.9416666666666667,
+            "lower": 0.8791666666666667,
+            "upper": 0.9875,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": 0.9699570815450643,
+            "lower": 0.9356984478935698,
+            "upper": 0.9937106918238994,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0.058333333333333334,
+            "lower": 0.0125,
+            "upper": 0.12083333333333333,
+            "method": "bootstrap"
+          },
+          "conditionalRecall": {
+            "estimate": 0.9416666666666667,
+            "lower": 0.8791666666666667,
+            "upper": 0.9875,
+            "method": "bootstrap"
+          }
+        },
+        "suspected": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 0.9833333333333333,
+            "lower": 0.9541666666666667,
+            "upper": 1,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": 0.9915966386554622,
+            "lower": 0.976545842217484,
+            "upper": 1,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0.016666666666666666,
+            "lower": 0,
+            "upper": 0.04583333333333333,
+            "method": "bootstrap"
+          },
+          "conditionalRecall": {
+            "estimate": 0.9833333333333333,
+            "lower": 0.9541666666666667,
+            "upper": 1,
+            "method": "bootstrap"
+          }
+        },
+        "b1": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 0.9416666666666667,
+            "lower": 0.8958333333333334,
+            "upper": 0.9833333333333333,
+            "method": "bootstrap"
+          },
+          "f1": {
+            "estimate": 0.9699570815450643,
+            "lower": 0.945054945054945,
+            "upper": 0.9915966386554622,
+            "method": "bootstrap"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0.058333333333333334,
+            "lower": 0.016666666666666666,
+            "upper": 0.10416666666666667,
+            "method": "bootstrap"
+          },
+          "conditionalRecall": {
+            "estimate": 0.9416666666666667,
+            "lower": 0.8958333333333334,
+            "upper": 0.9833333333333333,
+            "method": "bootstrap"
+          }
+        },
+        "b2": {
+          "precision": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "recall": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "f1": {
+            "estimate": 1,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.2646484693970512,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "conditionalRecall": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          }
+        }
+      },
+      "matrix": {
+        "stable": {
+          "stable": 0,
+          "broken": 0,
+          "flaky": 0,
+          "unknown": 480
+        },
+        "broken": {
+          "stable": 0,
+          "broken": 80,
+          "flaky": 0,
+          "unknown": 0
+        },
+        "flaky": {
+          "stable": 0,
+          "broken": 4,
+          "flaky": 226,
+          "unknown": 10
+        }
+      },
+      "coverage": {
+        "all": {
+          "histories": 800,
+          "decided": 310,
+          "coverage": 0.3875,
+          "accuracyWhenDecided": 0.9870967741935484
+        },
+        "stable": {
+          "histories": 480,
+          "decided": 0,
+          "coverage": 0,
+          "accuracyWhenDecided": null
+        },
+        "broken": {
+          "histories": 80,
+          "decided": 80,
+          "coverage": 1,
+          "accuracyWhenDecided": 1
+        },
+        "flaky": {
+          "histories": 240,
+          "decided": 230,
+          "coverage": 0.9583333333333334,
+          "accuracyWhenDecided": 0.9826086956521739
+        }
+      },
+      "reasons": {
+        "stable": {
+          "INSUFFICIENT_EVIDENCE": 480
+        },
+        "broken": {
+          "REPRODUCED_FAILURE": 80
+        },
+        "flaky": {
+          "SUSPECTED_FLAKY": 10,
+          "SAME_COMMIT_CONTRADICTION": 226,
+          "REPRODUCED_FAILURE": 4
+        }
+      }
+    },
+    "commits-20x1": {
+      "counts": {
+        "flagged": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 240,
+          "tn": 560
+        },
+        "suspected": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 240,
+          "tn": 560
+        },
+        "b1": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 240,
+          "tn": 560
+        },
+        "b2": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 240,
+          "tn": 560
+        }
+      },
+      "metrics": {
+        "flagged": {
+          "precision": {
+            "estimate": null,
+            "lower": null,
+            "upper": null,
+            "method": "undefined"
+          },
+          "recall": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.2646484693970512,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "f1": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "conditionalRecall": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.2646484693970512,
+            "method": "clopper-pearson",
+            "units": 12
+          }
+        },
+        "suspected": {
+          "precision": {
+            "estimate": null,
+            "lower": null,
+            "upper": null,
+            "method": "undefined"
+          },
+          "recall": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.2646484693970512,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "f1": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "conditionalRecall": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.2646484693970512,
+            "method": "clopper-pearson",
+            "units": 12
+          }
+        },
+        "b1": {
+          "precision": {
+            "estimate": null,
+            "lower": null,
+            "upper": null,
+            "method": "undefined"
+          },
+          "recall": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.2646484693970512,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "f1": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "conditionalRecall": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.2646484693970512,
+            "method": "clopper-pearson",
+            "units": 12
+          }
+        },
+        "b2": {
+          "precision": {
+            "estimate": null,
+            "lower": null,
+            "upper": null,
+            "method": "undefined"
+          },
+          "recall": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.2646484693970512,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "f1": {
+            "estimate": 0,
+            "lower": null,
+            "upper": null,
+            "method": "degenerate"
+          },
+          "falsePositiveRate": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.12343611850026381,
+            "method": "clopper-pearson",
+            "units": 28
+          },
+          "falseNegativeRate": {
+            "estimate": 1,
+            "lower": 0.7353515306029488,
+            "upper": 1,
+            "method": "clopper-pearson",
+            "units": 12
+          },
+          "conditionalRecall": {
+            "estimate": 0,
+            "lower": 0,
+            "upper": 0.2646484693970512,
+            "method": "clopper-pearson",
+            "units": 12
+          }
+        }
+      },
+      "matrix": {
+        "stable": {
+          "stable": 0,
+          "broken": 0,
+          "flaky": 0,
+          "unknown": 480
+        },
+        "broken": {
+          "stable": 0,
+          "broken": 80,
+          "flaky": 0,
+          "unknown": 0
+        },
+        "flaky": {
+          "stable": 0,
+          "broken": 1,
+          "flaky": 0,
+          "unknown": 239
+        }
+      },
+      "coverage": {
+        "all": {
+          "histories": 800,
+          "decided": 81,
+          "coverage": 0.10125,
+          "accuracyWhenDecided": 0.9876543209876543
+        },
+        "stable": {
+          "histories": 480,
+          "decided": 0,
+          "coverage": 0,
+          "accuracyWhenDecided": null
+        },
+        "broken": {
+          "histories": 80,
+          "decided": 80,
+          "coverage": 1,
+          "accuracyWhenDecided": 1
+        },
+        "flaky": {
+          "histories": 240,
+          "decided": 1,
+          "coverage": 0.004166666666666667,
+          "accuracyWhenDecided": 0
+        }
+      },
+      "reasons": {
+        "stable": {
+          "INSUFFICIENT_EVIDENCE": 480
+        },
+        "broken": {
+          "REPRODUCED_FAILURE": 80
+        },
+        "flaky": {
+          "UNRESOLVED_FAILURES": 164,
+          "CURRENTLY_FAILING": 75,
+          "REPRODUCED_FAILURE": 1
+        }
+      }
+    }
+  },
+  "long": {
+    "k": 100,
+    "histories": 4,
+    "counts": {
+      "flagged": {
+        "tp": 48,
+        "fp": 0,
+        "fn": 0,
+        "tn": 112
+      },
+      "suspected": {
+        "tp": 48,
+        "fp": 0,
+        "fn": 0,
+        "tn": 112
+      },
+      "b1": {
+        "tp": 48,
+        "fp": 0,
+        "fn": 0,
+        "tn": 112
+      },
+      "b2": {
+        "tp": 48,
+        "fp": 0,
+        "fn": 0,
+        "tn": 112
+      }
+    },
+    "metrics": {
+      "flagged": {
+        "precision": {
+          "estimate": 1,
+          "lower": 0.7353515306029488,
+          "upper": 1,
+          "method": "clopper-pearson",
+          "units": 12
+        },
+        "recall": {
+          "estimate": 1,
+          "lower": 0.7353515306029488,
+          "upper": 1,
+          "method": "clopper-pearson",
+          "units": 12
+        },
+        "f1": {
+          "estimate": 1,
+          "lower": null,
+          "upper": null,
+          "method": "degenerate"
+        },
+        "falsePositiveRate": {
+          "estimate": 0,
+          "lower": 0,
+          "upper": 0.12343611850026381,
+          "method": "clopper-pearson",
+          "units": 28
+        },
+        "falseNegativeRate": {
+          "estimate": 0,
+          "lower": 0,
+          "upper": 0.2646484693970512,
+          "method": "clopper-pearson",
+          "units": 12
+        },
+        "conditionalRecall": {
+          "estimate": 1,
+          "lower": 0.7353515306029488,
+          "upper": 1,
+          "method": "clopper-pearson",
+          "units": 12
+        }
+      },
+      "suspected": {
+        "precision": {
+          "estimate": 1,
+          "lower": 0.7353515306029488,
+          "upper": 1,
+          "method": "clopper-pearson",
+          "units": 12
+        },
+        "recall": {
+          "estimate": 1,
+          "lower": 0.7353515306029488,
+          "upper": 1,
+          "method": "clopper-pearson",
+          "units": 12
+        },
+        "f1": {
+          "estimate": 1,
+          "lower": null,
+          "upper": null,
+          "method": "degenerate"
+        },
+        "falsePositiveRate": {
+          "estimate": 0,
+          "lower": 0,
+          "upper": 0.12343611850026381,
+          "method": "clopper-pearson",
+          "units": 28
+        },
+        "falseNegativeRate": {
+          "estimate": 0,
+          "lower": 0,
+          "upper": 0.2646484693970512,
+          "method": "clopper-pearson",
+          "units": 12
+        },
+        "conditionalRecall": {
+          "estimate": 1,
+          "lower": 0.7353515306029488,
+          "upper": 1,
+          "method": "clopper-pearson",
+          "units": 12
+        }
+      },
+      "b1": {
+        "precision": {
+          "estimate": 1,
+          "lower": 0.7353515306029488,
+          "upper": 1,
+          "method": "clopper-pearson",
+          "units": 12
+        },
+        "recall": {
+          "estimate": 1,
+          "lower": 0.7353515306029488,
+          "upper": 1,
+          "method": "clopper-pearson",
+          "units": 12
+        },
+        "f1": {
+          "estimate": 1,
+          "lower": null,
+          "upper": null,
+          "method": "degenerate"
+        },
+        "falsePositiveRate": {
+          "estimate": 0,
+          "lower": 0,
+          "upper": 0.12343611850026381,
+          "method": "clopper-pearson",
+          "units": 28
+        },
+        "falseNegativeRate": {
+          "estimate": 0,
+          "lower": 0,
+          "upper": 0.2646484693970512,
+          "method": "clopper-pearson",
+          "units": 12
+        },
+        "conditionalRecall": {
+          "estimate": 1,
+          "lower": 0.7353515306029488,
+          "upper": 1,
+          "method": "clopper-pearson",
+          "units": 12
+        }
+      },
+      "b2": {
+        "precision": {
+          "estimate": 1,
+          "lower": 0.7353515306029488,
+          "upper": 1,
+          "method": "clopper-pearson",
+          "units": 12
+        },
+        "recall": {
+          "estimate": 1,
+          "lower": 0.7353515306029488,
+          "upper": 1,
+          "method": "clopper-pearson",
+          "units": 12
+        },
+        "f1": {
+          "estimate": 1,
+          "lower": null,
+          "upper": null,
+          "method": "degenerate"
+        },
+        "falsePositiveRate": {
+          "estimate": 0,
+          "lower": 0,
+          "upper": 0.12343611850026381,
+          "method": "clopper-pearson",
+          "units": 28
+        },
+        "falseNegativeRate": {
+          "estimate": 0,
+          "lower": 0,
+          "upper": 0.2646484693970512,
+          "method": "clopper-pearson",
+          "units": 12
+        },
+        "conditionalRecall": {
+          "estimate": 1,
+          "lower": 0.7353515306029488,
+          "upper": 1,
+          "method": "clopper-pearson",
+          "units": 12
+        }
+      }
+    },
+    "matrix": {
+      "stable": {
+        "stable": 96,
+        "broken": 0,
+        "flaky": 0,
+        "unknown": 0
+      },
+      "broken": {
+        "stable": 0,
+        "broken": 16,
+        "flaky": 0,
+        "unknown": 0
+      },
+      "flaky": {
+        "stable": 0,
+        "broken": 0,
+        "flaky": 48,
+        "unknown": 0
+      }
+    },
+    "coverage": {
+      "all": {
+        "histories": 160,
+        "decided": 160,
+        "coverage": 1,
+        "accuracyWhenDecided": 1
+      },
+      "stable": {
+        "histories": 96,
+        "decided": 96,
+        "coverage": 1,
+        "accuracyWhenDecided": 1
+      },
+      "broken": {
+        "histories": 16,
+        "decided": 16,
+        "coverage": 1,
+        "accuracyWhenDecided": 1
+      },
+      "flaky": {
+        "histories": 48,
+        "decided": 48,
+        "coverage": 1,
+        "accuracyWhenDecided": 1
+      }
+    },
+    "reasons": {
+      "stable": {
+        "CONSISTENTLY_PASSING": 96
+      },
+      "broken": {
+        "REPRODUCED_FAILURE": 16
+      },
+      "flaky": {
+        "SAME_COMMIT_CONTRADICTION": 48
+      }
+    }
+  },
+  "perTest": [
+    {
+      "id": "tests/cart.test.js::Shopping cart::calculates tax in integer cents",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/cart.test.js::Shopping cart::applies a percentage discount",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/cart.test.js::Shopping cart::caps the discount at the cart total",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/cart.test.js::Shopping cart::sorts product SKUs without mutating the input",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/cart.test.js::Shopping cart::formats a zero-cent amount",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/cart.test.js::Shopping cart::counts distinct product SKUs",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/cart.test.js::Shopping cart::subtotal includes every item quantity",
+      "truth": "broken",
+      "mechanism": "deterministic_logic",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 1,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 1,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 1,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 1,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/cart.test.js::Shopping cart::selects the default promotion for a new cart",
+      "truth": "flaky",
+      "mechanism": "randomness",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0.26666666666666666,
+          "flagged": 1,
+          "suspected": 12,
+          "b1": 8,
+          "b2": 12
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0.29,
+          "flagged": 9,
+          "suspected": 18,
+          "b1": 15,
+          "b2": 18
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0.33,
+          "flagged": 20,
+          "suspected": 20,
+          "b1": 20,
+          "b2": 20
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0.3375,
+          "flagged": 20,
+          "suspected": 20,
+          "b1": 20,
+          "b2": 20
+        }
+      }
+    },
+    {
+      "id": "tests/cart.test.js::Shopping cart::generates an identifier with the expected prefix",
+      "truth": "flaky",
+      "mechanism": "randomness",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0.35,
+          "flagged": 4,
+          "suspected": 17,
+          "b1": 9,
+          "b2": 17
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0.32,
+          "flagged": 12,
+          "suspected": 19,
+          "b1": 19,
+          "b2": 19
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0.325,
+          "flagged": 19,
+          "suspected": 20,
+          "b1": 20,
+          "b2": 20
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0.3475,
+          "flagged": 20,
+          "suspected": 20,
+          "b1": 20,
+          "b2": 20
+        }
+      }
+    },
+    {
+      "id": "tests/cart.test.js::Shopping cart::samples a confidence score above the cutoff",
+      "truth": "flaky",
+      "mechanism": "randomness",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0.2833333333333333,
+          "flagged": 4,
+          "suspected": 10,
+          "b1": 9,
+          "b2": 10
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0.25,
+          "flagged": 9,
+          "suspected": 14,
+          "b1": 11,
+          "b2": 14
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0.28,
+          "flagged": 14,
+          "suspected": 18,
+          "b1": 18,
+          "b2": 18
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0.2825,
+          "flagged": 17,
+          "suspected": 20,
+          "b1": 20,
+          "b2": 20
+        }
+      }
+    },
+    {
+      "id": "tests/scheduling.test.js::Job scheduling::doubles the backoff on each retry",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/scheduling.test.js::Job scheduling::orders jobs by descending priority",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/scheduling.test.js::Job scheduling::returns null for an empty queue",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/scheduling.test.js::Job scheduling::never reports negative remaining time",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/scheduling.test.js::Job scheduling::resolves an already-completed job",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/scheduling.test.js::Job scheduling::expires the job at its exact deadline",
+      "truth": "broken",
+      "mechanism": "deterministic_logic",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 1,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 1,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 1,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 1,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/scheduling.test.js::Job scheduling::records completion before the response is read",
+      "truth": "flaky",
+      "mechanism": "async_timing",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0.3,
+          "flagged": 3,
+          "suspected": 15,
+          "b1": 6,
+          "b2": 15
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0.31,
+          "flagged": 9,
+          "suspected": 19,
+          "b1": 14,
+          "b2": 19
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0.32,
+          "flagged": 16,
+          "suspected": 20,
+          "b1": 20,
+          "b2": 20
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0.335,
+          "flagged": 20,
+          "suspected": 20,
+          "b1": 20,
+          "b2": 20
+        }
+      }
+    },
+    {
+      "id": "tests/scheduling.test.js::Job scheduling::reads the most recent update after one microtask",
+      "truth": "flaky",
+      "mechanism": "async_timing",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0.2833333333333333,
+          "flagged": 4,
+          "suspected": 13,
+          "b1": 9,
+          "b2": 13
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0.27,
+          "flagged": 9,
+          "suspected": 15,
+          "b1": 12,
+          "b2": 15
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0.335,
+          "flagged": 17,
+          "suspected": 19,
+          "b1": 18,
+          "b2": 19
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0.34,
+          "flagged": 19,
+          "suspected": 20,
+          "b1": 20,
+          "b2": 20
+        }
+      }
+    },
+    {
+      "id": "tests/scheduling.test.js::Job scheduling::returns the primary response before the fallback",
+      "truth": "flaky",
+      "mechanism": "async_timing",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0.38333333333333336,
+          "flagged": 5,
+          "suspected": 12,
+          "b1": 10,
+          "b2": 12
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0.32,
+          "flagged": 11,
+          "suspected": 16,
+          "b1": 14,
+          "b2": 16
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0.31,
+          "flagged": 18,
+          "suspected": 20,
+          "b1": 19,
+          "b2": 20
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0.3075,
+          "flagged": 19,
+          "suspected": 20,
+          "b1": 20,
+          "b2": 20
+        }
+      }
+    },
+    {
+      "id": "tests/workspace.test.js::Workspace settings::enables the feature for the workspace",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/workspace.test.js::Workspace settings::stores a lookup result in the module cache",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/workspace.test.js::Workspace settings::returns unique project identifiers",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/workspace.test.js::Workspace settings::merges workspace defaults with overrides",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/workspace.test.js::Workspace settings::keeps role comparison case-sensitive",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/workspace.test.js::Workspace settings::normalizes member email whitespace",
+      "truth": "broken",
+      "mechanism": "deterministic_logic",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 1,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 1,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 1,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 1,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/workspace.test.js::Workspace settings::starts with the workspace feature disabled",
+      "truth": "flaky",
+      "mechanism": "shared_state_order",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0.6166666666666667,
+          "flagged": 9,
+          "suspected": 16,
+          "b1": 11,
+          "b2": 16
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0.63,
+          "flagged": 19,
+          "suspected": 19,
+          "b1": 18,
+          "b2": 19
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0.61,
+          "flagged": 20,
+          "suspected": 20,
+          "b1": 20,
+          "b2": 20
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0.5675,
+          "flagged": 20,
+          "suspected": 20,
+          "b1": 20,
+          "b2": 20
+        }
+      }
+    },
+    {
+      "id": "tests/workspace.test.js::Workspace settings::starts with an empty lookup cache",
+      "truth": "flaky",
+      "mechanism": "shared_state_order",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0.5333333333333333,
+          "flagged": 10,
+          "suspected": 19,
+          "b1": 9,
+          "b2": 19
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0.46,
+          "flagged": 16,
+          "suspected": 20,
+          "b1": 18,
+          "b2": 20
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0.475,
+          "flagged": 20,
+          "suspected": 20,
+          "b1": 20,
+          "b2": 20
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0.48,
+          "flagged": 20,
+          "suspected": 20,
+          "b1": 20,
+          "b2": 20
+        }
+      }
+    },
+    {
+      "id": "tests/calendar.test.js::Calendar rules::formats a UTC date without the time portion",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/calendar.test.js::Calendar rules::advances a UTC date across a month boundary",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/calendar.test.js::Calendar rules::recognizes Saturday as a weekend day",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/calendar.test.js::Calendar rules::recognizes Thursday as a working day",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/calendar.test.js::Calendar rules::calculates the inclusive expiry date",
+      "truth": "broken",
+      "mechanism": "deterministic_logic",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 1,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 1,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 1,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 1,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/calendar.test.js::Calendar rules::displays the expected day near midnight",
+      "truth": "flaky",
+      "mechanism": "date_timezone",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0.35,
+          "flagged": 7,
+          "suspected": 14,
+          "b1": 8,
+          "b2": 14
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0.31,
+          "flagged": 11,
+          "suspected": 16,
+          "b1": 15,
+          "b2": 16
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0.33,
+          "flagged": 20,
+          "suspected": 20,
+          "b1": 20,
+          "b2": 20
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0.335,
+          "flagged": 19,
+          "suspected": 20,
+          "b1": 20,
+          "b2": 20
+        }
+      }
+    },
+    {
+      "id": "tests/calendar.test.js::Calendar rules::assigns an occurrence to the new calendar year",
+      "truth": "flaky",
+      "mechanism": "date_timezone",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0.35,
+          "flagged": 4,
+          "suspected": 11,
+          "b1": 7,
+          "b2": 11
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0.34,
+          "flagged": 12,
+          "suspected": 18,
+          "b1": 14,
+          "b2": 18
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0.35,
+          "flagged": 18,
+          "suspected": 20,
+          "b1": 20,
+          "b2": 20
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0.305,
+          "flagged": 19,
+          "suspected": 20,
+          "b1": 20,
+          "b2": 20
+        }
+      }
+    },
+    {
+      "id": "tests/transport.test.js::HTTP transport::recognizes a no-content response as successful",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/transport.test.js::HTTP transport::marks a service-unavailable response as retryable",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/transport.test.js::HTTP transport::builds headers for a JSON request",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/transport.test.js::HTTP transport::URL-encodes a query containing a space",
+      "truth": "stable",
+      "mechanism": "none",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0,
+          "flagged": 0,
+          "suspected": 0,
+          "b1": 0,
+          "b2": 0
+        }
+      }
+    },
+    {
+      "id": "tests/transport.test.js::HTTP transport::retrieves a profile on the first request",
+      "truth": "flaky",
+      "mechanism": "intermittent_network",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0.23333333333333334,
+          "flagged": 4,
+          "suspected": 10,
+          "b1": 9,
+          "b2": 10
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0.29,
+          "flagged": 7,
+          "suspected": 17,
+          "b1": 14,
+          "b2": 17
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0.26,
+          "flagged": 16,
+          "suspected": 20,
+          "b1": 20,
+          "b2": 20
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0.3025,
+          "flagged": 20,
+          "suspected": 20,
+          "b1": 20,
+          "b2": 20
+        }
+      }
+    },
+    {
+      "id": "tests/transport.test.js::HTTP transport::accepts a successful catalog response",
+      "truth": "flaky",
+      "mechanism": "intermittent_network",
+      "byBudget": {
+        "3": {
+          "cohorts": 20,
+          "failureShare": 0.3,
+          "flagged": 1,
+          "suspected": 11,
+          "b1": 8,
+          "b2": 11
+        },
+        "5": {
+          "cohorts": 20,
+          "failureShare": 0.33,
+          "flagged": 8,
+          "suspected": 16,
+          "b1": 11,
+          "b2": 16
+        },
+        "10": {
+          "cohorts": 20,
+          "failureShare": 0.38,
+          "flagged": 19,
+          "suspected": 20,
+          "b1": 20,
+          "b2": 20
+        },
+        "20": {
+          "cohorts": 20,
+          "failureShare": 0.365,
+          "flagged": 20,
+          "suspected": 20,
+          "b1": 20,
+          "b2": 20
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+name: Heisenscope JUnit upload
+description: Upload one observed Jest or Vitest execution to a repository-scoped Heisenscope ingestion API.
+inputs:
+  api-url:
+    description: Heisenscope API base URL. Falls back to HEISENSCOPE_API_URL.
+    required: false
+  token:
+    description: Repository upload token from a GitHub Actions secret.
+    required: true
+  report-path:
+    description: Repository-relative path to one JUnit XML report.
+    default: junit.xml
+  framework:
+    description: Reporter framework (jest or vitest).
+    default: jest
+  test-outcome:
+    description: Original test step outcome (success, failure, cancelled, or infrastructure_error).
+    required: true
+  path-prefix:
+    description: Repository-relative directory against which the reporter's file paths are resolved.
+    required: false
+  runtime:
+    description: Stable tested-runtime description. Defaults to the Node.js executable on PATH.
+    required: false
+  environment:
+    description: Additional stable comparable execution environment (for example browser or dependency configuration).
+    required: false
+  variant:
+    description: Additional stable comparison label for environment grouping.
+    required: false
+  matrix:
+    description: JSON matrix object (toJSON(matrix)); used for execution identity and comparable environment.
+    required: false
+  matrix-job-index:
+    description: Zero-based strategy.job-index, when using a matrix.
+    required: false
+  shard-id:
+    description: Stable shard discriminator for independent executions.
+    required: false
+  workflow-call-id:
+    description: Unique stable caller discriminator for repeated reusable workflow invocations.
+    required: false
+  execution-id:
+    description: Stable discriminator for independently repeated executions within one job or step.
+    required: false
+  upload-key:
+    description: Optional explicit full upload-key override. Caller is responsible for uniqueness.
+    required: false
+  executed-at:
+    description: Optional actual execution timestamp in UTC ISO 8601; defaults to preparation time.
+    required: false
+  duration-ms:
+    description: Optional observed wall-clock test duration; defaults to the sum of reported case durations.
+    required: false
+  allow-local-http:
+    description: Explicitly permit HTTP to a loopback API for local testing.
+    default: "false"
+  fail-on-error:
+    description: Fail the upload step if ingestion fails. Test step outcome is recorded independently.
+    default: "false"
+outputs:
+  status:
+    description: stored, duplicate, skipped, or failed.
+  upload-id:
+    description: Ingestion upload identifier for a stored or duplicate report.
+  evidence:
+    description: complete or partial, as returned by the API.
+  error-code:
+    description: Safe diagnostic code when skipped or failed.
+runs:
+  using: node24
+  main: dist/index.js

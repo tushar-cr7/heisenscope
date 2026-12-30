@@ -1,0 +1,78 @@
+# Local development only. The databases have no password: never use this file on a server.
+#
+#   docker compose up --build          everything: dashboard http://127.0.0.1:5173, API http://127.0.0.1:3000
+#   docker compose up -d mongo redis   the databases only, for `npm run dev` with reloading on this computer
+#
+# Every port is open to this computer only. No language model is configured.
+name: heisenscope
+
+x-app: &app
+  image: heisenscope-dev
+  depends_on:
+    mongo:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+x-environment: &environment
+  NODE_ENV: development
+  MONGODB_URI: mongodb://mongo:27017/heisenscope
+  REDIS_URL: redis://redis:6379
+
+services:
+  mongo:
+    image: mongo:8.0
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:8.2
+    # noeviction is required by BullMQ. No persistence: MongoDB holds all pending work.
+    command: ["redis-server", "--maxmemory-policy", "noeviction", "--save", "", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    <<: *app
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    command: ["node", "apps/api/dist/server.js"]
+    environment:
+      <<: *environment
+      # Listens inside the container. The published port above all stays on this computer.
+      HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  worker:
+    <<: *app
+    pull_policy: never
+    command: ["node", "apps/api/dist/worker.js"]
+    environment:
+      <<: *environment
+      WORKER_HEALTH_PORT: "3001"
+
+  web:
+    image: heisenscope-dev
+    pull_policy: never
+    command: ["npm", "run", "dev", "-w", "@heisenscope/web", "--ignore-scripts", "--", "--host", "0.0.0.0"]
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      - api
+
+volumes:
+  mongo-data:

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="40" failures="9" errors="0" time="0.61">
+  <testsuite name="tests/workspace.test.js" errors="0" failures="1" skipped="0" time="0.202" tests="8" timestamp="2026-12-19T15:33:45">
+    <testcase classname="Workspace settings" name="returns unique project identifiers" time="0.004" file="tests/workspace.test.js"/>
+    <testcase classname="Workspace settings" name="normalizes member email whitespace" time="0.003" file="tests/workspace.test.js">
+      <failure>Error: expect(received).toBe(expected) // Object.is equality
+Expected: &quot;user@example.invalid&quot;
+Received: &quot; user@example.invalid &quot;
+Location: tests/workspace.test.js:31:54</failure>
+    </testcase>
+    <testcase classname="Workspace settings" name="merges workspace defaults with overrides" time="0" file="tests/workspace.test.js"/>
+    <testcase classname="Workspace settings" name="starts with the workspace feature disabled" time="0" file="tests/workspace.test.js"/>
+    <testcase classname="Workspace settings" name="enables the feature for the workspace" time="0.001" file="tests/workspace.test.js"/>
+    <testcase classname="Workspace settings" name="starts with an empty lookup cache" time="0" file="tests/workspace.test.js"/>
+    <testcase classname="Workspace settings" name="stores a lookup result in the module cache" time="0" file="tests/workspace.test.js"/>
+    <testcase classname="Workspace settings" name="keeps role comparison case-sensitive" time="0.001" file="tests/workspace.test.js"/>
+  </testsuite>
+  <testsuite name="tests/calendar.test.js" errors="0" failures="2" skipped="0" time="0.054" tests="7" timestamp="2026-12-19T15:33:45">
+    <testcase classname="Calendar rules" name="formats a UTC date without the time portion" time="0.001" file="tests/calendar.test.js"/>
+    <testcase classname="Calendar rules" name="recognizes Saturday as a weekend day" time="0" file="tests/calendar.test.js"/>
+    <testcase classname="Calendar rules" name="assigns an occurrence to the new calendar year" time="0.001" file="tests/calendar.test.js">
+      <failure>Error: expect(received).toBe(expected) // Object.is equality
+Expected: 2027
+Received: 2026
+Location: tests/calendar.test.js:33:53</failure>
+    </testcase>
+    <testcase classname="Calendar rules" name="advances a UTC date across a month boundary" time="0" file="tests/calendar.test.js"/>
+    <testcase classname="Calendar rules" name="displays the expected day near midnight" time="0.011" file="tests/calendar.test.js"/>
+    <testcase classname="Calendar rules" name="recognizes Thursday as a working day" time="0" file="tests/calendar.test.js"/>
+    <testcase classname="Calendar rules" name="calculates the inclusive expiry date" time="0" file="tests/calendar.test.js">
+      <failure>Error: expect(received).toBe(expected) // Object.is equality
+Expected: &quot;2026-12-19&quot;
+Received: &quot;2026-12-20&quot;
+Location: tests/calendar.test.js:22:75</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="tests/scheduling.test.js" errors="0" failures="2" skipped="0" time="0.05" tests="9" timestamp="2026-12-19T15:33:45">
+    <testcase classname="Job scheduling" name="resolves an already-completed job" time="0" file="tests/scheduling.test.js"/>
+    <testcase classname="Job scheduling" name="doubles the backoff on each retry" time="0" file="tests/scheduling.test.js"/>
+    <testcase classname="Job scheduling" name="expires the job at its exact deadline" time="0" file="tests/scheduling.test.js">
+      <failure>Error: expect(received).toBe(expected) // Object.is equality
+Expected: true
+Received: false
+Location: tests/scheduling.test.js:27:32</failure>
+    </testcase>
+    <testcase classname="Job scheduling" name="returns the primary response before the fallback" time="0.002" file="tests/scheduling.test.js">
+      <failure>Error: expect(received).toBe(expected) // Object.is equality
+Expected: &quot;primary&quot;
+Received: &quot;fallback&quot;
+Location: tests/scheduling.test.js:64:28</failure>
+    </testcase>
+    <testcase classname="Job scheduling" name="records completion before the response is read" time="0.001" file="tests/scheduling.test.js"/>
+    <testcase classname="Job scheduling" name="never reports negative remaining time" time="0" file="tests/scheduling.test.js"/>
+    <testcase classname="Job scheduling" name="returns null for an empty queue" time="0.001" file="tests/scheduling.test.js"/>
+    <testcase classname="Job scheduling" name="orders jobs by descending priority" time="0" file="tests/scheduling.test.js"/>
+    <testcase classname="Job scheduling" name="reads the most recent update after one microtask" time="0" file="tests/scheduling.test.js"/>
+  </testsuite>
+  <testsuite name="tests/cart.test.js" errors="0" failures="3" skipped="0" time="0.043" tests="10" timestamp="2026-12-19T15:33:45">
+    <testcase classname="Shopping cart" name="subtotal includes every item quantity" time="0.001" file="tests/cart.test.js">
+      <failure>Error: expect(received).toBe(expected) // Object.is equality
+Expected: 600
+Received: 200
+Location: tests/cart.test.js:35:58</failure>
+    </testcase>
+    <testcase classname="Shopping cart" name="generates an identifier with the expected prefix" time="0.001" file="tests/cart.test.js">
+      <failure>Error: expect(received).toMatch(expected)
+Expected pattern: /^CART-A-/
+Received string:  &quot;CART-B-890&quot;
+Location: tests/cart.test.js:43:43</failure>
+    </testcase>
+    <testcase classname="Shopping cart" name="sorts product SKUs without mutating the input" time="0" file="tests/cart.test.js"/>
+    <testcase classname="Shopping cart" name="selects the default promotion for a new cart" time="0.001" file="tests/cart.test.js"/>
+    <testcase classname="Shopping cart" name="applies a percentage discount" time="0" file="tests/cart.test.js"/>
+    <testcase classname="Shopping cart" name="caps the discount at the cart total" time="0" file="tests/cart.test.js"/>
+    <testcase classname="Shopping cart" name="samples a confidence score above the cutoff" time="0" file="tests/cart.test.js">
+      <failure>Error: expect(received).toBeGreaterThanOrEqual(expected)
+Expected: &gt;= 30
+Received:    25
+Location: tests/cart.test.js:47:45</failure>
+    </testcase>
+    <testcase classname="Shopping cart" name="counts distinct product SKUs" time="0" file="tests/cart.test.js"/>
+    <testcase classname="Shopping cart" name="calculates tax in integer cents" time="0" file="tests/cart.test.js"/>
+    <testcase classname="Shopping cart" name="formats a zero-cent amount" time="0" file="tests/cart.test.js"/>
+  </testsuite>
+  <testsuite name="tests/transport.test.js" errors="0" failures="1" skipped="0" time="0.039" tests="6" timestamp="2026-12-19T15:33:45">
+    <testcase classname="HTTP transport" name="retrieves a profile on the first request" time="0.001" file="tests/transport.test.js"/>
+    <testcase classname="HTTP transport" name="accepts a successful catalog response" time="0.001" file="tests/transport.test.js">
+      <failure>Error: expect(received).toBe(expected) // Object.is equality
+Expected: 200
+Received: 503
+Location: tests/transport.test.js:33:29</failure>
+    </testcase>
+    <testcase classname="HTTP transport" name="URL-encodes a query containing a space" time="0" file="tests/transport.test.js"/>
+    <testcase classname="HTTP transport" name="marks a service-unavailable response as retryable" time="0" file="tests/transport.test.js"/>
+    <testcase classname="HTTP transport" name="recognizes a no-content response as successful" time="0" file="tests/transport.test.js"/>
+    <testcase classname="HTTP transport" name="builds headers for a JSON request" time="0.001" file="tests/transport.test.js"/>
+  </testsuite>
+</testsuites>

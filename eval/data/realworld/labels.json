@@ -1,0 +1,272 @@
+{
+  "archiveMd5": "1134aba0e37d5582ac43f988c1307d81",
+  "source": "testLevelResults.md, column '#OD flaky tests'",
+  "projects": {
+    "Express-REST-API-Template": {
+      "tests": 4,
+      "orderDependentTests": 0
+    },
+    "JS_design_principles": {
+      "tests": 22,
+      "orderDependentTests": 0
+    },
+    "Jest-CSS-Modules": {
+      "tests": 2,
+      "orderDependentTests": 0
+    },
+    "KaTeX": {
+      "tests": 1216,
+      "orderDependentTests": 2
+    },
+    "ReactReduxTestingUsingJestEnzyme": {
+      "tests": 20,
+      "orderDependentTests": 0
+    },
+    "ReactTemplate": {
+      "tests": 10,
+      "orderDependentTests": 0
+    },
+    "commander.js": {
+      "tests": 1108,
+      "orderDependentTests": 0
+    },
+    "consolemock": {
+      "tests": 39,
+      "orderDependentTests": 0
+    },
+    "dom-testing-demo": {
+      "tests": 4,
+      "orderDependentTests": 0
+    },
+    "dubles-de-teste-com-jest": {
+      "tests": 7,
+      "orderDependentTests": 0
+    },
+    "electron-react-typescript-webpack-boilerplate": {
+      "tests": 5,
+      "orderDependentTests": 0
+    },
+    "fetch-mock-jest": {
+      "tests": 216,
+      "orderDependentTests": 0
+    },
+    "frisby": {
+      "tests": 102,
+      "orderDependentTests": 0
+    },
+    "gatsby-storybook-jest-starter": {
+      "tests": 6,
+      "orderDependentTests": 0
+    },
+    "gulp-jest": {
+      "tests": 5,
+      "orderDependentTests": 0
+    },
+    "javali": {
+      "tests": 3,
+      "orderDependentTests": 0
+    },
+    "javascript-algorithms": {
+      "tests": 558,
+      "orderDependentTests": 0
+    },
+    "javascript-data-structures-and-algorithms": {
+      "tests": 84,
+      "orderDependentTests": 0
+    },
+    "jest-chain": {
+      "tests": 27,
+      "orderDependentTests": 0
+    },
+    "jest-dashboard": {
+      "tests": 6,
+      "orderDependentTests": 0
+    },
+    "jest-environment-jsdom-global": {
+      "tests": 4,
+      "orderDependentTests": 0
+    },
+    "jest-expect-contain-deep": {
+      "tests": 9,
+      "orderDependentTests": 0
+    },
+    "jest-expect-message": {
+      "tests": 21,
+      "orderDependentTests": 0
+    },
+    "jest-fail-on-console": {
+      "tests": 10,
+      "orderDependentTests": 0
+    },
+    "jest-file-snapshot": {
+      "tests": 6,
+      "orderDependentTests": 0
+    },
+    "jest-image-snapshot": {
+      "tests": 100,
+      "orderDependentTests": 2
+    },
+    "jest-in-case": {
+      "tests": 5,
+      "orderDependentTests": 0
+    },
+    "jest-it-up": {
+      "tests": 28,
+      "orderDependentTests": 0
+    },
+    "jest-json-schema": {
+      "tests": 23,
+      "orderDependentTests": 0
+    },
+    "jest-junit": {
+      "tests": 53,
+      "orderDependentTests": 1
+    },
+    "jest-mock-now": {
+      "tests": 5,
+      "orderDependentTests": 1
+    },
+    "jest-react-profiler": {
+      "tests": 14,
+      "orderDependentTests": 0
+    },
+    "jest-sonar-reporter": {
+      "tests": 16,
+      "orderDependentTests": 0
+    },
+    "jest-webextension-mock": {
+      "tests": 173,
+      "orderDependentTests": 35
+    },
+    "jest-webpack": {
+      "tests": 24,
+      "orderDependentTests": 0
+    },
+    "jest-when": {
+      "tests": 86,
+      "orderDependentTests": 0
+    },
+    "jest_testing_basics": {
+      "tests": 21,
+      "orderDependentTests": 0
+    },
+    "js-stack-boilerplate": {
+      "tests": 9,
+      "orderDependentTests": 0
+    },
+    "lighthouse-badges": {
+      "tests": 29,
+      "orderDependentTests": 0
+    },
+    "lwc-test": {
+      "tests": 621,
+      "orderDependentTests": 0
+    },
+    "mock-express-request-response": {
+      "tests": 13,
+      "orderDependentTests": 0
+    },
+    "mockingoose": {
+      "tests": 94,
+      "orderDependentTests": 0
+    },
+    "modern-es6-npm-boilerplate": {
+      "tests": 3,
+      "orderDependentTests": 0
+    },
+    "native-testing-library": {
+      "tests": 159,
+      "orderDependentTests": 2
+    },
+    "node-flowtype-boilerplate": {
+      "tests": 2,
+      "orderDependentTests": 0
+    },
+    "normalizr": {
+      "tests": 75,
+      "orderDependentTests": 0
+    },
+    "p2p-editor": {
+      "tests": 4,
+      "orderDependentTests": 0
+    },
+    "react-boilerplate": {
+      "tests": 293,
+      "orderDependentTests": 0
+    },
+    "react-grid-layout": {
+      "tests": 95,
+      "orderDependentTests": 0
+    },
+    "react-loadable": {
+      "tests": 14,
+      "orderDependentTests": 0
+    },
+    "react-native-unit-tests": {
+      "tests": 14,
+      "orderDependentTests": 0
+    },
+    "react-testing-library": {
+      "tests": 237,
+      "orderDependentTests": 1
+    },
+    "serverless-jest-plugin": {
+      "tests": 30,
+      "orderDependentTests": 5
+    },
+    "sfdx-lwc-jest": {
+      "tests": 10,
+      "orderDependentTests": 0
+    },
+    "snappify": {
+      "tests": 11,
+      "orderDependentTests": 0
+    },
+    "svelte-jest": {
+      "tests": 4,
+      "orderDependentTests": 0
+    },
+    "tdd-playground": {
+      "tests": 14,
+      "orderDependentTests": 0
+    },
+    "test-mongoose-inmemory": {
+      "tests": 6,
+      "orderDependentTests": 0
+    },
+    "typescript-library-boilerplate": {
+      "tests": 2,
+      "orderDependentTests": 0
+    },
+    "vscode-jest-snippets": {
+      "tests": 183,
+      "orderDependentTests": 0
+    },
+    "vue-admin-template": {
+      "tests": 28,
+      "orderDependentTests": 0
+    },
+    "vue-test-utils-jest-example": {
+      "tests": 5,
+      "orderDependentTests": 0
+    },
+    "vue-testing-with-jest-conf17": {
+      "tests": 11,
+      "orderDependentTests": 1
+    },
+    "weekly-digest": {
+      "tests": 109,
+      "orderDependentTests": 0
+    }
+  },
+  "withoutRawResults": [
+    "jest-fixtures",
+    "jest-serializer-enzyme",
+    "pepperoni-app-kit"
+  ],
+  "skipped": {
+    "ambiguous test names, per report": 23106,
+    "report without an order in its name": 75,
+    "report without test results": 70
+  }
+}

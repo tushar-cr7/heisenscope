@@ -1,0 +1,100 @@
+{
+  "split": "development",
+  "eligibleForEvaluation": false,
+  "mode": "ordinary",
+  "zoo": {
+    "repository": "tushar-cr7/heisenscope-flaky-zoo",
+    "commit": "b4d61ad11afec60207f88475387ee3fd9cc36c87",
+    "labelsSha256": "0ab1ce3433531fda0eb1df503e3bc3ab5df4da1bdd4a67c5ebaca784176a02bd"
+  },
+  "environment": {
+    "node": "v24.12.0",
+    "platform": "win32"
+  },
+  "executions": 200,
+  "distinctTests": 40,
+  "inputsSha256": "b33f41be0698c5757bd4882a9b932d898c1d3648a8f795b3e43ed77078e4579a",
+  "outcomesSha256": "5a07779c2d024a739d39c40ee8849f100293fcb5ed614a93bd2630055cb46d37",
+  "cohorts": [
+    {
+      "history": "h00",
+      "firstSeed": 2000000,
+      "lastSeed": 2000019,
+      "experimentId": "2026-12-28T12-44-24-176Z-b20ba540-eaed-4b02-9648-9b8d0df02c55",
+      "startedAt": "2026-12-28T12:44:24.176Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h01",
+      "firstSeed": 2000020,
+      "lastSeed": 2000039,
+      "experimentId": "2026-12-28T12-44-24-163Z-721ddff8-9e68-45de-b9bd-18dc17795900",
+      "startedAt": "2026-12-28T12:44:24.163Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h02",
+      "firstSeed": 2000040,
+      "lastSeed": 2000059,
+      "experimentId": "2026-12-28T12-44-24-177Z-64078610-33a6-40af-b18d-8d886eaa0ece",
+      "startedAt": "2026-12-28T12:44:24.177Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h03",
+      "firstSeed": 2000060,
+      "lastSeed": 2000079,
+      "experimentId": "2026-12-28T12-44-24-180Z-64a38b7f-d096-47da-b75a-a1500d19c533",
+      "startedAt": "2026-12-28T12:44:24.180Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h04",
+      "firstSeed": 2000080,
+      "lastSeed": 2000099,
+      "experimentId": "2026-12-28T12-45-27-684Z-f283da7b-31c3-4298-acb3-0ba6e8a21c7a",
+      "startedAt": "2026-12-28T12:45:27.684Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h05",
+      "firstSeed": 2000100,
+      "lastSeed": 2000119,
+      "experimentId": "2026-12-28T12-45-27-690Z-95ce82d9-016f-4b90-8936-f3a4b08c9cdc",
+      "startedAt": "2026-12-28T12:45:27.690Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h06",
+      "firstSeed": 2000120,
+      "lastSeed": 2000139,
+      "experimentId": "2026-12-28T12-45-27-697Z-cad7b5de-1542-4006-ada7-843b0f58e774",
+      "startedAt": "2026-12-28T12:45:27.697Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h07",
+      "firstSeed": 2000140,
+      "lastSeed": 2000159,
+      "experimentId": "2026-12-28T12-45-27-738Z-b20f00ce-5dbc-4255-bc63-6414d75cb06c",
+      "startedAt": "2026-12-28T12:45:27.738Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h08",
+      "firstSeed": 2000160,
+      "lastSeed": 2000179,
+      "experimentId": "2026-12-28T12-45-27-747Z-ff38137b-d696-4add-9f6a-e6e7bc54ea3c",
+      "startedAt": "2026-12-28T12:45:27.747Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h09",
+      "firstSeed": 2000180,
+      "lastSeed": 2000199,
+      "experimentId": "2026-12-28T12-45-27-765Z-0ada8642-4d87-4c04-95f1-0b099f4c3e59",
+      "startedAt": "2026-12-28T12:45:27.765Z",
+      "validExecutions": 20
+    }
+  ]
+}

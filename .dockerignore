@@ -1,0 +1,16 @@
+# Only what is listed reaches the image, so that no local secret or data file can.
+*
+!package.json
+!package-lock.json
+!tsconfig.base.json
+!packages
+!apps
+!actions
+**/node_modules
+**/dist
+**/coverage
+**/.env
+**/.env.*
+**/*.env
+**/*.log
+**/*.local

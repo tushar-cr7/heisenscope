@@ -1,0 +1,180 @@
+{
+  "split": "heldout",
+  "eligibleForEvaluation": true,
+  "mode": "holdout",
+  "zoo": {
+    "repository": "tushar-cr7/heisenscope-flaky-zoo",
+    "commit": "b4d61ad11afec60207f88475387ee3fd9cc36c87",
+    "labelsSha256": "0ab1ce3433531fda0eb1df503e3bc3ab5df4da1bdd4a67c5ebaca784176a02bd"
+  },
+  "environment": {
+    "node": "v24.12.0",
+    "platform": "win32"
+  },
+  "executions": 400,
+  "distinctTests": 40,
+  "inputsSha256": "38b57e8a4f1b48e6413356e000d213e1c95a95d36ef1e88fb48a073985912321",
+  "outcomesSha256": "914c8dd987c94aab751c8dec1daf06e0b2c6bfd71918f2d7e570c19244488704",
+  "cohorts": [
+    {
+      "history": "h00",
+      "firstSeed": 3000000,
+      "lastSeed": 3000019,
+      "experimentId": "2026-12-28T12-59-35-857Z-65c16683-c186-4a36-8483-2bb097ad1e33",
+      "startedAt": "2026-12-28T12:59:35.857Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h01",
+      "firstSeed": 3000020,
+      "lastSeed": 3000039,
+      "experimentId": "2026-12-28T12-59-35-858Z-e85d78c5-b856-409f-bf89-5e8dd46912c7",
+      "startedAt": "2026-12-28T12:59:35.858Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h02",
+      "firstSeed": 3000040,
+      "lastSeed": 3000059,
+      "experimentId": "2026-12-28T12-59-35-866Z-b794eb68-78ed-4695-a1bc-4c56bbe6a2b4",
+      "startedAt": "2026-12-28T12:59:35.866Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h03",
+      "firstSeed": 3000060,
+      "lastSeed": 3000079,
+      "experimentId": "2026-12-28T12-59-35-887Z-5c776cfa-883a-4515-a452-e2fe0d7bd727",
+      "startedAt": "2026-12-28T12:59:35.887Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h04",
+      "firstSeed": 3000080,
+      "lastSeed": 3000099,
+      "experimentId": "2026-12-28T12-59-35-876Z-285c08b0-7755-4ea5-bcd0-57b5d9177caa",
+      "startedAt": "2026-12-28T12:59:35.876Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h05",
+      "firstSeed": 3000100,
+      "lastSeed": 3000119,
+      "experimentId": "2026-12-28T12-59-35-905Z-08133ff0-44e3-4715-8fd3-be88b3f04582",
+      "startedAt": "2026-12-28T12:59:35.905Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h06",
+      "firstSeed": 3000120,
+      "lastSeed": 3000139,
+      "experimentId": "2026-12-28T13-00-15-482Z-3c33bb26-c906-4857-a37f-2f404a862d17",
+      "startedAt": "2026-12-28T13:00:15.482Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h07",
+      "firstSeed": 3000140,
+      "lastSeed": 3000159,
+      "experimentId": "2026-12-28T13-00-15-504Z-b1c9a226-6a49-451f-990c-41ef12359291",
+      "startedAt": "2026-12-28T13:00:15.504Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h08",
+      "firstSeed": 3000160,
+      "lastSeed": 3000179,
+      "experimentId": "2026-12-28T13-00-15-702Z-e6362d4c-3427-44e2-b09e-ff487f195fd9",
+      "startedAt": "2026-12-28T13:00:15.702Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h09",
+      "firstSeed": 3000180,
+      "lastSeed": 3000199,
+      "experimentId": "2026-12-28T13-00-16-268Z-d06b41f0-bdcc-498e-b580-2a250d27ead8",
+      "startedAt": "2026-12-28T13:00:16.268Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h10",
+      "firstSeed": 3000200,
+      "lastSeed": 3000219,
+      "experimentId": "2026-12-28T13-00-16-813Z-212ecaf8-3053-49c1-86e4-7d75b5f38b79",
+      "startedAt": "2026-12-28T13:00:16.813Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h11",
+      "firstSeed": 3000220,
+      "lastSeed": 3000239,
+      "experimentId": "2026-12-28T13-00-16-941Z-00a305a4-5b9d-43b8-9f64-220ad91f00fb",
+      "startedAt": "2026-12-28T13:00:16.941Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h12",
+      "firstSeed": 3000240,
+      "lastSeed": 3000259,
+      "experimentId": "2026-12-28T13-00-56-509Z-320e8550-96b0-4da3-9adb-bf5f79d38e1a",
+      "startedAt": "2026-12-28T13:00:56.509Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h13",
+      "firstSeed": 3000260,
+      "lastSeed": 3000279,
+      "experimentId": "2026-12-28T13-00-56-692Z-f6830091-72ae-4614-81b5-ffc1620fcff8",
+      "startedAt": "2026-12-28T13:00:56.692Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h14",
+      "firstSeed": 3000280,
+      "lastSeed": 3000299,
+      "experimentId": "2026-12-28T13-00-58-018Z-7fbb1866-4672-46f8-b643-8c09fc1483b9",
+      "startedAt": "2026-12-28T13:00:58.018Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h15",
+      "firstSeed": 3000300,
+      "lastSeed": 3000319,
+      "experimentId": "2026-12-28T13-00-58-097Z-38b99ea3-f186-40c2-967e-b08402773d4c",
+      "startedAt": "2026-12-28T13:00:58.097Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h16",
+      "firstSeed": 3000320,
+      "lastSeed": 3000339,
+      "experimentId": "2026-12-28T13-00-58-113Z-d46780aa-6056-4047-8a97-6104a617ab91",
+      "startedAt": "2026-12-28T13:00:58.113Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h17",
+      "firstSeed": 3000340,
+      "lastSeed": 3000359,
+      "experimentId": "2026-12-28T13-00-58-654Z-a4cdafa3-ae2c-4a65-a35f-c52f1d2b5e59",
+      "startedAt": "2026-12-28T13:00:58.654Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h18",
+      "firstSeed": 3000360,
+      "lastSeed": 3000379,
+      "experimentId": "2026-12-28T13-01-45-778Z-9c9dadad-6ad4-4285-988e-46446e300936",
+      "startedAt": "2026-12-28T13:01:45.778Z",
+      "validExecutions": 20
+    },
+    {
+      "history": "h19",
+      "firstSeed": 3000380,
+      "lastSeed": 3000399,
+      "experimentId": "2026-12-28T13-01-47-065Z-accc5665-a86f-4479-86c6-cf18a46825a8",
+      "startedAt": "2026-12-28T13:01:47.065Z",
+      "validExecutions": 20
+    }
+  ]
+}

@@ -1,8 +1,15 @@
 import { MongoClient } from "mongodb";
 import { createApp } from "./app.js";
-import { parseEnv } from "./config.js";
+import { ConfigurationError, explicitDatabaseName, parseEnv } from "./config.js";
 import { startHttpServer } from "./http-server.js";
 import { checkMongoReadiness } from "./mongo-readiness.js";
+import { IngestService } from "./ingest/service.js";
+import { createIndexInitializer } from "./db/indexes.js";
+import { DashboardService } from "./dashboard/service.js";
+import { createProvider } from "./diagnosis/providers.js";
+import { DiagnosisService } from "./diagnosis/service.js";
+import { QuarantineService } from "./quarantine/service.js";
+import { QueueDispatcher } from "./queue/dispatcher.js";
 
 async function start() {
   const env = parseEnv(process.env);
@@ -10,22 +17,30 @@ async function start() {
     ? new MongoClient(env.MONGODB_URI, {
         serverSelectionTimeoutMS: 2_000,
         connectTimeoutMS: 2_000,
-        socketTimeoutMS: 3_000,
+        socketTimeoutMS: 10_000,
         waitQueueTimeoutMS: 2_000,
+        maxPoolSize: 12,
       })
     : undefined;
-
+  const db = mongo && env.MONGODB_URI ? mongo.db(explicitDatabaseName(env.MONGODB_URI)) : undefined;
+  // Optional: without it, or while it is down, uploads wait in MongoDB for the worker to find them.
+  const dispatcher = mongo && env.REDIS_URL ? new QueueDispatcher(env.REDIS_URL, { prefix: env.SCORING_QUEUE_PREFIX }) : undefined;
   const app = createApp({
     corsOrigins: env.CORS_ORIGINS,
     ...(mongo && {
       checkMongo: () => checkMongoReadiness(mongo),
+      queueState: () => dispatcher ? dispatcher.available ? "up" : "down" : "unconfigured",
     }),
+    ...(db && { checkSchema: createIndexInitializer(db) }),
+    ...(db && { ingest: new IngestService(db, dispatcher), dashboard: new DashboardService(db), quarantine: new QuarantineService(db),
+      diagnosis: new DiagnosisService(db, { providers: env.LLM_PROVIDERS.map(settings => createProvider(settings)), dailyCalls: env.LLM_DAILY_CALLS }) }),
   });
 
   const runtime = await startHttpServer(app, {
     host: env.HOST,
     port: env.PORT,
     closeResources: async () => {
+      await dispatcher?.close();
       await mongo?.close();
     },
   }).catch(() => {
@@ -35,6 +50,7 @@ async function start() {
 
   if (!runtime) return;
   if (!mongo) console.log("MongoDB is unconfigured; readiness will return 503.");
+  else if (!dispatcher) console.log("Redis is unconfigured; new uploads are scored when the worker next reconciles.");
 
   const { server, shutdown } = runtime;
 
@@ -72,7 +88,7 @@ async function start() {
   process.once("SIGTERM", onShutdown);
 }
 
-void start().catch(() => {
-  console.error("API startup failed. Check the environment configuration.");
+void start().catch((error: unknown) => {
+  console.error("API startup failed. " + (error instanceof ConfigurationError ? error.message : "Check the environment configuration."));
   process.exitCode = 1;
 });

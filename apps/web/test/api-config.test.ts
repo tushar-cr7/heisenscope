@@ -15,6 +15,11 @@ describe("API configuration", () => {
     expect(resolveApiUrl("http://127.0.0.1:3000", false)).toBe("http://127.0.0.1:3000");
   });
 
+  it.each(["http://api.example.com", "http://localhost.example.com", "http://10.0.0.5:3000"])("never sends a read token to %s unencrypted", (value) => {
+    expect(() => resolveApiUrl(value, false)).toThrow(/VITE_API_URL must use HTTPS/);
+    expect(() => resolveApiUrl(value, true)).toThrow(/VITE_API_URL must use HTTPS/);
+  });
+
   it.each(["/api", "ftp://example.com", "https://example.com?token=example"])(
     "rejects an invalid base URL (%s)",
     (value) => {

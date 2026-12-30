@@ -1,0 +1,6 @@
+{
+  "name": "@heisenscope/eval",
+  "private": true,
+  "type": "module",
+  "description": "Scientific evaluation harness. Deliberately not an npm workspace, so the release gate and lockfile stay unchanged."
+}

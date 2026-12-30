@@ -3,9 +3,16 @@ export interface HealthResponse {
   service: "heisenscope-api";
 }
 
-export type ReadinessResponse =
-  | { status: "ready"; dependencies: { mongodb: "up" } }
-  | { status: "not_ready"; dependencies: { mongodb: "down" | "unconfigured" } };
+export interface ReadinessResponse {
+  status: "ready" | "not_ready";
+  dependencies: {
+    mongodb: "up" | "down" | "unconfigured";
+    /** Collections, validators and indexes. "conflict" needs a migration. */
+    schema?: "ready" | "not_ready" | "conflict";
+    /** Information only. Uploads are accepted without it and scored later. */
+    queue?: "up" | "down" | "unconfigured";
+  };
+}
 
 export function isHealthResponse(value: unknown): value is HealthResponse {
   return (

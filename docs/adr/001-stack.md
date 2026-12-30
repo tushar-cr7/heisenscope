@@ -1,6 +1,6 @@
 # ADR-001: Stack and hosting on free tiers
 
-**Status:** Accepted (limits table updated 20 Dec 2026; remaining console numbers pending)
+**Status:** Accepted (limits table updated 21 Dec 2026; remaining console numbers pending)
 **Date:** 17 Dec 2026
 **Deciders:** RP
 **Related:** [spec.md](../spec.md) · Brief section 10 · Stack check of 17 Dec 2026
@@ -38,7 +38,7 @@ Heisenscope has to run in public, for free, for at least the 2027 internship and
 | Layer | Service | Notes |
 |---|---|---|
 | Frontend | Vercel Hobby | Backup: Render or Railway static site |
-| API + worker | Railway Free, **one service** | The BullMQ worker runs inside the API process |
+| API + worker | Railway Free, **one service** | The BullMQ worker runs inside the API process. **Amended by [ADR-003](003-queue-and-worker.md):** two services, three with Redis, which is the limit of the Free plan. [Settings and cost](../operations/deployment.md). Proposed in HS-211A, not deployed |
 | Redis | Railway Free, **second service** | Memory capped; not Upstash (BullMQ polling would burn its command quota) |
 | Backup API host | Render free web service | Only if Railway fails; no free background workers there |
 | Database | MongoDB Atlas Free cluster (formerly M0) | Batch writes, TTL on old executions |
@@ -66,10 +66,10 @@ The "Docs say" column is from official pages checked on 16-17 Dec 2026. **The "M
 
 | Service | Docs say (16-17 Dec 2026) | My console shows | Date checked |
 |---|---|---|---|
-| Vercel Hobby | 100 GB fast data transfer, 1M CDN requests, 1M function invocations a month; going over pauses the feature for up to 30 days | Hobby confirmed. Team-wide pre-deployment usage: 1.31 MB / 100 GB fast data transfer, 303.92 kB / 10 GB fast origin transfer, 69 / 1M CDN requests. Function invocation usage remains unverified. | 20 Dec 2026 |
-| Railway Free | $5 usage a month, no card. 1 project, up to 3 services, 0.5 GB RAM and 1 vCPU each. Sleeps after 5-10 min with no outbound traffic. No cron. RAM $10/GB-month, CPU $20/vCPU-month | Limited Trial confirmed: $5 remaining, 27 days remaining, $0 current and estimated bill. Plan page shows 2 vCPU and 0.5 GB RAM per service; trial usage page shows a 2 vCPU, 1 GB RAM, 1 GB disk grant. Post-trial plan and allowance remain unverified. | 20 Dec 2026 |
+| Vercel Hobby | 100 GB fast data transfer, 1M CDN requests, 1M function invocations a month; going over pauses the feature for up to 30 days | Hobby confirmed. Team-wide rolling 30-day usage: 2.39 MB / 100 GB fast data transfer, 329.23 kB / 10 GB fast origin transfer, 111 / 1M CDN requests, 0 function invocations. | 21 Dec 2026 |
+| Railway Free | $5 usage a month, no card. 1 project, up to 3 services, 0.5 GB RAM and 1 vCPU each. Sleeps after 5-10 min with no outbound traffic. No cron. RAM $10/GB-month, CPU $20/vCPU-month | Trial confirmed: $4.93 credit and 26 days remaining, $0.0674 current usage, $0.0752 estimated bill. Plan page showed 2 vCPU and 0.5 GB RAM per service; trial usage page showed a 2 vCPU, 1 GB RAM, 1 GB disk grant. Post-trial plan and allowance remain unverified. | 21 Dec 2026 |
 | Render free (backup) | 750 instance-hours a month; spins down after 15 min idle; ~1 min wake; no free background workers or cron | `TODO(RP)` (only if used) | `TODO` |
-| MongoDB Atlas Free | 0.5 GB storage, 100 ops/s, 500 connections, 1 free cluster per project, pauses after 30 days with no connections, MongoDB 8.0 | Free cluster confirmed: 512 MB storage, 500 maximum connections, AWS, MongoDB 8.0.40. Pre-deployment console snapshot showed 0 B storage and 0 active connections. `TODO(RP)`: exact AWS region. | 20 Dec 2026 |
+| MongoDB Atlas Free | 0.5 GB storage, 100 ops/s, 500 connections, 1 free cluster per project, pauses after 30 days with no connections, MongoDB 8.0 | Free cluster confirmed: AWS Mumbai (`ap-south-1`), MongoDB 8.0.40, 0.00 B / 512.00 MB data size, and 1 / 500 active connections. | 21 Dec 2026 |
 | Gemini API (AI Studio) | Free models include Gemini 3.5 Flash, 3.1 Flash-Lite, 2.5 Pro, 2.5 Flash, 2.5 Flash-Lite, Gemma 4. Quotas only shown in AI Studio. Third-party reading (Nov 2026): Flash ~5 RPM / 20 RPD, Flash-Lite ~15 RPM / 500 RPD | Signed up 17 Dec 2026. **Available from India: yes** (AI Studio and the Gemini API). `TODO(RP)`: exact model IDs + RPM / TPM / RPD for each model I'll pin | 17 Dec 2026 |
 | Groq free plan | e.g. `openai/gpt-oss-120b`: 10 req/min, 100 req/day, 8K tokens/min, 200K tokens/day | Signed up 17 Dec 2026. `TODO(RP)`: model ID + limits from console.groq.com | 17 Dec 2026 |
 | OpenRouter `:free` | 20 req/min, 50 req/day without purchased credits | Signed up 17 Dec 2026. `TODO(RP)`: model ID chosen, daily limit shown | 17 Dec 2026 |
@@ -99,6 +99,14 @@ The "Docs say" column is from official pages checked on 16-17 Dec 2026. **The "M
 - Atlas uses an explicit network allowlist and a database-scoped application user. Railway's outbound IPv4 address changed between the initial and CORS deployments. A temporary one-day `/32` entry for the verified current address was authorized and applied, and [the production `/ready` endpoint](https://heisenscopeapi-production.up.railway.app/ready) returned HTTP 200 with MongoDB up. The existing local access entry was preserved. This verification is valid for the observed instance while the temporary entry remains active. Redeployment, address changes, or expiry requires rechecking readiness and the applicable allowlist entry.
 - A subsequent deployment again changed the working outbound address. An authenticated database ping from the updated container succeeded after the temporary allowlist entry was rotated, while the application's lazy MongoDB connection remained down following earlier failed checks. Readiness now explicitly retries `MongoClient.connect()` before the ping. A focused regression test covers recovery from an initial connection failure.
 - Post-deployment Railway usage snapshot: $0.0009 current workspace usage, $0.0010 estimated bill, approximately $5 of the trial credit still available at dashboard precision. Service metrics showed 237 MB current memory and less than 0.01 vCPU. Metric-reported ceilings (1 GB memory and 20 vCPU) differ from the trial plan display above; the effective entitlement needs confirmation. The service uses one replica. Vercel's team-wide usage after deployment was 2.09 MB fast data transfer, 329.23 kB fast origin transfer, 102 CDN requests, and zero function invocations. No additional hosting resources were provisioned.
+
+### Final deployment verification (21 Dec 2026)
+
+- Both production services deployed successfully from `06866bb27de1d5353a1933b01dd9ef4ba8acd167`, which includes the MongoDB readiness recovery fix. [GitHub Actions CI](https://github.com/tushar-cr7/heisenscope/actions/runs/50638971743) passed its install, lint, type-checking, test and production build steps. Local verification passed all 46 tests.
+- The final Railway instance initially returned HTTP 503 with MongoDB down. Its verified outbound IPv4 was different from the previous deployment. The single temporary Railway `/32` allowlist entry was updated and renewed until 22 Dec 2026 at 13:37 UTC. The previous Railway address was removed, the existing local entry was retained, and the dashboard confirmed the two active entries.
+- The same running API recovered to HTTP 200 from `/ready` with MongoDB up after the Atlas update. Final checks also returned HTTP 200 from `/health` and the frontend, validated both TLS certificates, returned HTTP 204 for the allowed-origin CORS preflight, and confirmed that an unrelated origin received no allow-origin header. The deployed React application displayed `API is reachable.`
+- Railway usage on 21 Dec was $0.0674 with $4.93 trial credit remaining and 26 days remaining. Current API resource metrics showed 229 MB memory and less than 0.01 vCPU. Atlas and Vercel console snapshots are recorded above. The ongoing Railway Free allowance after the trial and durable database network access remain unverified.
+- The temporary Railway SSH identity used to verify the final container's public egress was removed from the account and its local files were deleted. The ignored local database configuration remains excluded from Git, the deployed environment's URI was verified in memory, and scanned API build and runtime logs contained no detected database credential patterns.
 
 ## Alternatives considered
 

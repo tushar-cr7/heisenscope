@@ -1,0 +1,8 @@
+# The image of compose.yaml, for local development only. Production does not use it (docs/operations/deployment.md).
+# Not named "Dockerfile", which a hosting service would pick up by itself.
+FROM node:24-bookworm-slim
+WORKDIR /app
+RUN chown node:node /app
+USER node
+COPY --chown=node:node . .
+RUN npm ci --no-audit --no-fund && npm run build -w @heisenscope/api

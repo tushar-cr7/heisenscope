@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 626" width="820" height="626" role="img" aria-label="False alarms when 1% of passes fail for infrastructure reasons" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<rect width="820" height="626" fill="#ffffff"/>
+<text x="24" y="32" font-size="17" font-weight="600" fill="#191919">False alarms when 1% of passes fail for infrastructure reasons</text>
+<text x="24" y="53" font-size="13" fill="#666666">Share of non-flaky zoo histories flagged. 28 stable or broken tests. Lines are 95% intervals.</text>
+<line x1="236" x2="236" y1="78" y2="590" stroke="#e6e6e6"/>
+<text x="236" y="608" font-size="12" fill="#666666" text-anchor="middle">0%</text>
+<line x1="362" x2="362" y1="78" y2="590" stroke="#e6e6e6"/>
+<text x="362" y="608" font-size="12" fill="#666666" text-anchor="middle">5%</text>
+<line x1="488" x2="488" y1="78" y2="590" stroke="#e6e6e6"/>
+<text x="488" y="608" font-size="12" fill="#666666" text-anchor="middle">10%</text>
+<line x1="614" x2="614" y1="78" y2="590" stroke="#e6e6e6"/>
+<text x="614" y="608" font-size="12" fill="#666666" text-anchor="middle">15%</text>
+<line x1="740" x2="740" y1="78" y2="590" stroke="#e6e6e6"/>
+<text x="740" y="608" font-size="12" fill="#666666" text-anchor="middle">20%</text>
+<text x="24" y="94" font-size="13" font-weight="600" fill="#191919">K = 3 runs</text>
+<text x="36" y="119" font-size="13" fill="#191919">Model: flagged</text>
+<g>
+<title>K = 3 runs, Model: flagged: 0.0% (95% 0.0–0.1%)</title>
+<line x1="236.09" x2="237.8" y1="115" y2="115" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="236.81" cy="115" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="119" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">0.0%</text>
+<text x="36" y="141" font-size="13" fill="#191919">Model: flagged or suspected</text>
+<g>
+<title>K = 3 runs, Model: flagged or suspected: 2.4% (95% 2.1–2.7%)</title>
+<line x1="289.54775" x2="303.77" y1="137" y2="137" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<circle cx="296.65999999999997" cy="137" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="141" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">2.4%</text>
+<text x="36" y="163" font-size="13" fill="#191919">B1: fail, then pass</text>
+<g>
+<title>K = 3 runs, B1: fail, then pass: 1.7% (95% 1.4–2.0%)</title>
+<line x1="271.90999999999997" x2="285.32" y1="159" y2="159" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<circle cx="278.48" cy="159" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="163" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">1.7%</text>
+<text x="36" y="185" font-size="13" fill="#191919">B2: any contradiction</text>
+<g>
+<title>K = 3 runs, B2: any contradiction: 2.4% (95% 2.1–2.7%)</title>
+<line x1="289.54775" x2="303.77" y1="181" y2="181" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/>
+<circle cx="296.65999999999997" cy="181" r="5" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="185" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">2.4%</text>
+<text x="24" y="222" font-size="13" font-weight="600" fill="#191919">K = 5 runs</text>
+<text x="36" y="247" font-size="13" fill="#191919">Model: flagged</text>
+<g>
+<title>K = 5 runs, Model: flagged: 0.1% (95% 0.0–0.2%)</title>
+<line x1="237.17" x2="240.14" y1="243" y2="243" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="238.52" cy="243" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="247" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">0.1%</text>
+<text x="36" y="269" font-size="13" fill="#191919">Model: flagged or suspected</text>
+<g>
+<title>K = 5 runs, Model: flagged or suspected: 4.0% (95% 3.7–4.4%)</title>
+<line x1="328.07" x2="346.88" y1="265" y2="265" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<circle cx="337.34000000000003" cy="265" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="269" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">4.0%</text>
+<text x="36" y="291" font-size="13" fill="#191919">B1: fail, then pass</text>
+<g>
+<title>K = 5 runs, B1: fail, then pass: 3.2% (95% 2.9–3.6%)</title>
+<line x1="309.70775000000003" x2="325.73" y1="287" y2="287" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<circle cx="317.53999999999996" cy="287" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="291" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">3.2%</text>
+<text x="36" y="313" font-size="13" fill="#191919">B2: any contradiction</text>
+<g>
+<title>K = 5 runs, B2: any contradiction: 4.0% (95% 3.7–4.4%)</title>
+<line x1="328.07" x2="346.88" y1="309" y2="309" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/>
+<circle cx="337.34000000000003" cy="309" r="5" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="313" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">4.0%</text>
+<text x="24" y="350" font-size="13" font-weight="600" fill="#191919">K = 10 runs</text>
+<text x="36" y="375" font-size="13" fill="#191919">Model: flagged</text>
+<g>
+<title>K = 10 runs, Model: flagged: 0.3% (95% 0.2–0.5%)</title>
+<line x1="241.94" x2="247.79" y1="371" y2="371" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="244.73" cy="371" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="375" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">0.3%</text>
+<text x="36" y="397" font-size="13" fill="#191919">Model: flagged or suspected</text>
+<g>
+<title>K = 10 runs, Model: flagged or suspected: 8.2% (95% 7.7–8.7%)</title>
+<line x1="429.95000000000005" x2="455.24" y1="393" y2="393" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<circle cx="442.37" cy="393" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="397" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">8.2%</text>
+<text x="36" y="419" font-size="13" fill="#191919">B1: fail, then pass</text>
+<g>
+<title>K = 10 runs, B1: fail, then pass: 7.4% (95% 6.9–7.9%)</title>
+<line x1="410.87" x2="434.36" y1="415" y2="415" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<circle cx="422.57" cy="415" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="419" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">7.4%</text>
+<text x="36" y="441" font-size="13" fill="#191919">B2: any contradiction</text>
+<g>
+<title>K = 10 runs, B2: any contradiction: 8.2% (95% 7.7–8.7%)</title>
+<line x1="429.95000000000005" x2="455.24" y1="437" y2="437" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/>
+<circle cx="442.37" cy="437" r="5" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="441" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">8.2%</text>
+<text x="24" y="478" font-size="13" font-weight="600" fill="#191919">K = 20 runs</text>
+<text x="36" y="503" font-size="13" fill="#191919">Model: flagged</text>
+<g>
+<title>K = 20 runs, Model: flagged: 0.1% (95% 0.0–0.1%)</title>
+<line x1="236.72" x2="239.42" y1="499" y2="499" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="237.89" cy="499" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="503" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">0.1%</text>
+<text x="36" y="525" font-size="13" fill="#191919">Model: flagged or suspected</text>
+<g>
+<title>K = 20 runs, Model: flagged or suspected: 15.5% (95% 14.9–16.1%)</title>
+<line x1="610.94" x2="642.17" y1="521" y2="521" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<circle cx="626.4199999999998" cy="521" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="525" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">15.5%</text>
+<text x="36" y="547" font-size="13" fill="#191919">B1: fail, then pass</text>
+<g>
+<title>K = 20 runs, B1: fail, then pass: 14.7% (95% 14.1–15.4%)</title>
+<line x1="592.22" x2="623.4499999999999" y1="543" y2="543" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<circle cx="607.52" cy="543" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="547" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">14.7%</text>
+<text x="36" y="569" font-size="13" fill="#191919">B2: any contradiction</text>
+<g>
+<title>K = 20 runs, B2: any contradiction: 15.5% (95% 14.9–16.1%)</title>
+<line x1="610.94" x2="642.17" y1="565" y2="565" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/>
+<circle cx="626.4199999999998" cy="565" r="5" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="569" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">15.5%</text>
+</svg>

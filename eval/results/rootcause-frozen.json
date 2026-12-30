@@ -1,0 +1,920 @@
+{
+  "classifierSha256": "426eb8f81a9ea747743d5db1740e55e3fb92e32702d8ae5b7a92cd50e7f19729",
+  "languageModel": "not measured",
+  "cohortA": {
+    "source": "Zenodo 7111773",
+    "archiveSha256": "b24a27b5f8d089a5afd6e60afbdfdc8e344be306d362cf95fcc5442e21821475",
+    "inputsSha256": "1df851d206f38f8eee695e175a0995ae26e4748c7e5c2674d6e00c833a37e6e1",
+    "items": 481,
+    "excluded": {
+      "imp dependency": 1,
+      "ui": 20,
+      "several causes": 7,
+      "resource leak": 9,
+      "io": 7,
+      "floating point operation": 1,
+      "irrelevant": 11,
+      "duplicated": 18
+    },
+    "rules": {
+      "n": 313,
+      "accuracy": {
+        "hits": 107,
+        "n": 313,
+        "estimate": 0.34185303514376997,
+        "interval": [
+          0.2894261383202137,
+          0.3973064891014546
+        ]
+      },
+      "coverage": {
+        "hits": 165,
+        "n": 313,
+        "estimate": 0.5271565495207667,
+        "interval": [
+          0.4702173478242013,
+          0.5835770061784156
+        ]
+      },
+      "accuracyWhenAnswering": {
+        "hits": 107,
+        "n": 165,
+        "estimate": 0.6484848484848484,
+        "interval": [
+          0.5704414574461927,
+          0.7210871497317566
+        ]
+      },
+      "abstention": {
+        "hits": 148,
+        "n": 313,
+        "estimate": 0.4728434504792332,
+        "interval": [
+          0.4164229938222975,
+          0.5297826521764517
+        ]
+      },
+      "macroF1": {
+        "estimate": 0.258182522318398,
+        "interval": [
+          0.20743986158397054,
+          0.31434685233542553
+        ]
+      },
+      "perClass": {
+        "async_timing": {
+          "precision": {
+            "hits": 57,
+            "n": 75,
+            "estimate": 0.76,
+            "interval": [
+              0.6474760438449572,
+              0.851130782485102
+            ]
+          },
+          "recall": {
+            "hits": 57,
+            "n": 139,
+            "estimate": 0.41007194244604317,
+            "interval": [
+              0.32743697344239153,
+              0.4966232717823782
+            ]
+          }
+        },
+        "network": {
+          "precision": {
+            "hits": 21,
+            "n": 43,
+            "estimate": 0.4883720930232558,
+            "interval": [
+              0.33305135386488693,
+              0.6453532269489863
+            ]
+          },
+          "recall": {
+            "hits": 21,
+            "n": 42,
+            "estimate": 0.5,
+            "interval": [
+              0.3419475770509487,
+              0.6580524229490381
+            ]
+          }
+        },
+        "environment": {
+          "precision": {
+            "hits": 28,
+            "n": 36,
+            "estimate": 0.7777777777777778,
+            "interval": [
+              0.6084823508426316,
+              0.8988494696550875
+            ]
+          },
+          "recall": {
+            "hits": 28,
+            "n": 116,
+            "estimate": 0.2413793103448276,
+            "interval": [
+              0.16677726705819063,
+              0.32962715293360867
+            ]
+          }
+        },
+        "date_time": {
+          "precision": {
+            "hits": 1,
+            "n": 1,
+            "estimate": 1,
+            "interval": [
+              0.024999999999999967,
+              1
+            ]
+          },
+          "recall": {
+            "hits": 1,
+            "n": 12,
+            "estimate": 0.08333333333333333,
+            "interval": [
+              0.0021075932318602238,
+              0.38479616515094417
+            ]
+          }
+        },
+        "state_or_order": {
+          "precision": {
+            "hits": 0,
+            "n": 6,
+            "estimate": 0,
+            "interval": [
+              0,
+              0.4592581264399006
+            ]
+          },
+          "recall": {
+            "hits": 0,
+            "n": 3,
+            "estimate": 0,
+            "interval": [
+              0,
+              0.7075982261787135
+            ]
+          }
+        },
+        "randomness": {
+          "precision": {
+            "hits": 0,
+            "n": 4,
+            "estimate": 0,
+            "interval": [
+              0,
+              0.6023646356164747
+            ]
+          },
+          "recall": {
+            "hits": 0,
+            "n": 1,
+            "estimate": 0,
+            "interval": [
+              0,
+              0.9750000000000001
+            ]
+          }
+        }
+      },
+      "confusion": {
+        "async_timing": {
+          "async_timing": 57,
+          "network": 11,
+          "environment": 6,
+          "date_time": 0,
+          "state_or_order": 1,
+          "randomness": 1,
+          "unknown": 63
+        },
+        "network": {
+          "async_timing": 3,
+          "network": 21,
+          "environment": 1,
+          "date_time": 0,
+          "state_or_order": 1,
+          "randomness": 1,
+          "unknown": 15
+        },
+        "environment": {
+          "async_timing": 12,
+          "network": 11,
+          "environment": 28,
+          "date_time": 0,
+          "state_or_order": 4,
+          "randomness": 2,
+          "unknown": 59
+        },
+        "date_time": {
+          "async_timing": 3,
+          "network": 0,
+          "environment": 0,
+          "date_time": 1,
+          "state_or_order": 0,
+          "randomness": 0,
+          "unknown": 8
+        },
+        "state_or_order": {
+          "async_timing": 0,
+          "network": 0,
+          "environment": 1,
+          "date_time": 0,
+          "state_or_order": 0,
+          "randomness": 0,
+          "unknown": 2
+        },
+        "randomness": {
+          "async_timing": 0,
+          "network": 0,
+          "environment": 0,
+          "date_time": 0,
+          "state_or_order": 0,
+          "randomness": 0,
+          "unknown": 1
+        }
+      }
+    },
+    "majority": {
+      "always": "async_timing",
+      "n": 313,
+      "accuracy": {
+        "hits": 139,
+        "n": 313,
+        "estimate": 0.4440894568690096,
+        "interval": [
+          0.38820723648821964,
+          0.5010398646954575
+        ]
+      },
+      "coverage": {
+        "hits": 313,
+        "n": 313,
+        "estimate": 1,
+        "interval": [
+          0.9882836202873677,
+          1
+        ]
+      },
+      "accuracyWhenAnswering": {
+        "hits": 139,
+        "n": 313,
+        "estimate": 0.4440894568690096,
+        "interval": [
+          0.38820723648821964,
+          0.5010398646954575
+        ]
+      },
+      "abstention": {
+        "hits": 0,
+        "n": 313,
+        "estimate": 0,
+        "interval": [
+          0,
+          0.011716379712642201
+        ]
+      },
+      "macroF1": {
+        "estimate": 0.10250737463126842,
+        "interval": [
+          0.09348659003831418,
+          0.11087420042643924
+        ]
+      },
+      "perClass": {
+        "async_timing": {
+          "precision": {
+            "hits": 139,
+            "n": 313,
+            "estimate": 0.4440894568690096,
+            "interval": [
+              0.38820723648821964,
+              0.5010398646954575
+            ]
+          },
+          "recall": {
+            "hits": 139,
+            "n": 139,
+            "estimate": 1,
+            "interval": [
+              0.973810355565786,
+              1
+            ]
+          }
+        },
+        "network": {
+          "precision": {
+            "hits": 0,
+            "n": 0,
+            "estimate": null,
+            "interval": null
+          },
+          "recall": {
+            "hits": 0,
+            "n": 42,
+            "estimate": 0,
+            "interval": [
+              0,
+              0.08408385494035517
+            ]
+          }
+        },
+        "environment": {
+          "precision": {
+            "hits": 0,
+            "n": 0,
+            "estimate": null,
+            "interval": null
+          },
+          "recall": {
+            "hits": 0,
+            "n": 116,
+            "estimate": 0,
+            "interval": [
+              0,
+              0.03130036074328997
+            ]
+          }
+        },
+        "date_time": {
+          "precision": {
+            "hits": 0,
+            "n": 0,
+            "estimate": null,
+            "interval": null
+          },
+          "recall": {
+            "hits": 0,
+            "n": 12,
+            "estimate": 0,
+            "interval": [
+              0,
+              0.2646484693970512
+            ]
+          }
+        },
+        "state_or_order": {
+          "precision": {
+            "hits": 0,
+            "n": 0,
+            "estimate": null,
+            "interval": null
+          },
+          "recall": {
+            "hits": 0,
+            "n": 3,
+            "estimate": 0,
+            "interval": [
+              0,
+              0.7075982261787135
+            ]
+          }
+        },
+        "randomness": {
+          "precision": {
+            "hits": 0,
+            "n": 0,
+            "estimate": null,
+            "interval": null
+          },
+          "recall": {
+            "hits": 0,
+            "n": 1,
+            "estimate": 0,
+            "interval": [
+              0,
+              0.9750000000000001
+            ]
+          }
+        }
+      },
+      "confusion": {
+        "async_timing": {
+          "async_timing": 139,
+          "network": 0,
+          "environment": 0,
+          "date_time": 0,
+          "state_or_order": 0,
+          "randomness": 0,
+          "unknown": 0
+        },
+        "network": {
+          "async_timing": 42,
+          "network": 0,
+          "environment": 0,
+          "date_time": 0,
+          "state_or_order": 0,
+          "randomness": 0,
+          "unknown": 0
+        },
+        "environment": {
+          "async_timing": 116,
+          "network": 0,
+          "environment": 0,
+          "date_time": 0,
+          "state_or_order": 0,
+          "randomness": 0,
+          "unknown": 0
+        },
+        "date_time": {
+          "async_timing": 12,
+          "network": 0,
+          "environment": 0,
+          "date_time": 0,
+          "state_or_order": 0,
+          "randomness": 0,
+          "unknown": 0
+        },
+        "state_or_order": {
+          "async_timing": 3,
+          "network": 0,
+          "environment": 0,
+          "date_time": 0,
+          "state_or_order": 0,
+          "randomness": 0,
+          "unknown": 0
+        },
+        "randomness": {
+          "async_timing": 1,
+          "network": 0,
+          "environment": 0,
+          "date_time": 0,
+          "state_or_order": 0,
+          "randomness": 0,
+          "unknown": 0
+        }
+      }
+    },
+    "undeterminedByAuthors": {
+      "n": 94,
+      "abstention": {
+        "hits": 70,
+        "n": 94,
+        "estimate": 0.7446808510638298,
+        "interval": [
+          0.6443267160296888,
+          0.829060476935463
+        ]
+      }
+    }
+  },
+  "cohortB": {
+    "seeds": [
+      4000020,
+      4000219
+    ],
+    "zooCommit": "b4d61ad11afec60207f88475387ee3fd9cc36c87",
+    "inputsSha256": "b3c1ff4f4566214539719d432818d555cc160d47fc2940e24608d978a4b3d7dc",
+    "histories": 120,
+    "tests": 12,
+    "rules": {
+      "n": 12,
+      "accuracy": {
+        "hits": 2,
+        "n": 12,
+        "estimate": 0.16666666666666666,
+        "interval": [
+          0.0208625254600925,
+          0.48413774868596726
+        ]
+      },
+      "coverage": {
+        "hits": 9,
+        "n": 12,
+        "estimate": 0.75,
+        "interval": [
+          0.42814153812181566,
+          0.9451393554720073
+        ]
+      },
+      "accuracyWhenAnswering": {
+        "hits": 2,
+        "n": 9,
+        "estimate": 0.2222222222222222,
+        "interval": [
+          0.028144973477898287,
+          0.6000935737163122
+        ]
+      },
+      "abstention": {
+        "hits": 3,
+        "n": 12,
+        "estimate": 0.25,
+        "interval": [
+          0.05486064452799319,
+          0.5718584618781892
+        ]
+      },
+      "macroF1": {
+        "estimate": 0.16969696969696968,
+        "interval": [
+          0,
+          0.27272727272727276
+        ]
+      },
+      "perClass": {
+        "async_timing": {
+          "precision": {
+            "hits": 1,
+            "n": 8,
+            "estimate": 0.125,
+            "interval": [
+              0.003159723531251902,
+              0.5265096708752066
+            ]
+          },
+          "recall": {
+            "hits": 1,
+            "n": 3,
+            "estimate": 0.3333333333333333,
+            "interval": [
+              0.008403758659612626,
+              0.9057006759497539
+            ]
+          }
+        },
+        "network": {
+          "precision": {
+            "hits": 1,
+            "n": 1,
+            "estimate": 1,
+            "interval": [
+              0.024999999999999967,
+              1
+            ]
+          },
+          "recall": {
+            "hits": 1,
+            "n": 2,
+            "estimate": 0.5,
+            "interval": [
+              0.012579117093425032,
+              0.9874208829065749
+            ]
+          }
+        },
+        "date_time": {
+          "precision": {
+            "hits": 0,
+            "n": 0,
+            "estimate": null,
+            "interval": null
+          },
+          "recall": {
+            "hits": 0,
+            "n": 2,
+            "estimate": 0,
+            "interval": [
+              0,
+              0.841886116991581
+            ]
+          }
+        },
+        "state_or_order": {
+          "precision": {
+            "hits": 0,
+            "n": 0,
+            "estimate": null,
+            "interval": null
+          },
+          "recall": {
+            "hits": 0,
+            "n": 2,
+            "estimate": 0,
+            "interval": [
+              0,
+              0.841886116991581
+            ]
+          }
+        },
+        "randomness": {
+          "precision": {
+            "hits": 0,
+            "n": 0,
+            "estimate": null,
+            "interval": null
+          },
+          "recall": {
+            "hits": 0,
+            "n": 3,
+            "estimate": 0,
+            "interval": [
+              0,
+              0.7075982261787135
+            ]
+          }
+        }
+      },
+      "confusion": {
+        "async_timing": {
+          "async_timing": 1,
+          "network": 0,
+          "environment": 0,
+          "date_time": 0,
+          "state_or_order": 0,
+          "randomness": 0,
+          "unknown": 2
+        },
+        "network": {
+          "async_timing": 0,
+          "network": 1,
+          "environment": 0,
+          "date_time": 0,
+          "state_or_order": 0,
+          "randomness": 0,
+          "unknown": 1
+        },
+        "date_time": {
+          "async_timing": 2,
+          "network": 0,
+          "environment": 0,
+          "date_time": 0,
+          "state_or_order": 0,
+          "randomness": 0,
+          "unknown": 0
+        },
+        "state_or_order": {
+          "async_timing": 2,
+          "network": 0,
+          "environment": 0,
+          "date_time": 0,
+          "state_or_order": 0,
+          "randomness": 0,
+          "unknown": 0
+        },
+        "randomness": {
+          "async_timing": 3,
+          "network": 0,
+          "environment": 0,
+          "date_time": 0,
+          "state_or_order": 0,
+          "randomness": 0,
+          "unknown": 0
+        }
+      }
+    },
+    "majority": {
+      "always": "async_timing",
+      "n": 12,
+      "accuracy": {
+        "hits": 3,
+        "n": 12,
+        "estimate": 0.25,
+        "interval": [
+          0.05486064452799319,
+          0.5718584618781892
+        ]
+      },
+      "coverage": {
+        "hits": 12,
+        "n": 12,
+        "estimate": 1,
+        "interval": [
+          0.7353515306029519,
+          1
+        ]
+      },
+      "accuracyWhenAnswering": {
+        "hits": 3,
+        "n": 12,
+        "estimate": 0.25,
+        "interval": [
+          0.05486064452799319,
+          0.5718584618781892
+        ]
+      },
+      "abstention": {
+        "hits": 0,
+        "n": 12,
+        "estimate": 0,
+        "interval": [
+          0,
+          0.2646484693970512
+        ]
+      },
+      "macroF1": {
+        "estimate": 0.08,
+        "interval": [
+          0,
+          0.13333333333333333
+        ]
+      },
+      "perClass": {
+        "async_timing": {
+          "precision": {
+            "hits": 3,
+            "n": 12,
+            "estimate": 0.25,
+            "interval": [
+              0.05486064452799319,
+              0.5718584618781892
+            ]
+          },
+          "recall": {
+            "hits": 3,
+            "n": 3,
+            "estimate": 1,
+            "interval": [
+              0.2924017738212862,
+              1
+            ]
+          }
+        },
+        "network": {
+          "precision": {
+            "hits": 0,
+            "n": 0,
+            "estimate": null,
+            "interval": null
+          },
+          "recall": {
+            "hits": 0,
+            "n": 2,
+            "estimate": 0,
+            "interval": [
+              0,
+              0.841886116991581
+            ]
+          }
+        },
+        "date_time": {
+          "precision": {
+            "hits": 0,
+            "n": 0,
+            "estimate": null,
+            "interval": null
+          },
+          "recall": {
+            "hits": 0,
+            "n": 2,
+            "estimate": 0,
+            "interval": [
+              0,
+              0.841886116991581
+            ]
+          }
+        },
+        "state_or_order": {
+          "precision": {
+            "hits": 0,
+            "n": 0,
+            "estimate": null,
+            "interval": null
+          },
+          "recall": {
+            "hits": 0,
+            "n": 2,
+            "estimate": 0,
+            "interval": [
+              0,
+              0.841886116991581
+            ]
+          }
+        },
+        "randomness": {
+          "precision": {
+            "hits": 0,
+            "n": 0,
+            "estimate": null,
+            "interval": null
+          },
+          "recall": {
+            "hits": 0,
+            "n": 3,
+            "estimate": 0,
+            "interval": [
+              0,
+              0.7075982261787135
+            ]
+          }
+        }
+      },
+      "confusion": {
+        "async_timing": {
+          "async_timing": 3,
+          "network": 0,
+          "environment": 0,
+          "date_time": 0,
+          "state_or_order": 0,
+          "randomness": 0,
+          "unknown": 0
+        },
+        "network": {
+          "async_timing": 2,
+          "network": 0,
+          "environment": 0,
+          "date_time": 0,
+          "state_or_order": 0,
+          "randomness": 0,
+          "unknown": 0
+        },
+        "date_time": {
+          "async_timing": 2,
+          "network": 0,
+          "environment": 0,
+          "date_time": 0,
+          "state_or_order": 0,
+          "randomness": 0,
+          "unknown": 0
+        },
+        "state_or_order": {
+          "async_timing": 2,
+          "network": 0,
+          "environment": 0,
+          "date_time": 0,
+          "state_or_order": 0,
+          "randomness": 0,
+          "unknown": 0
+        },
+        "randomness": {
+          "async_timing": 3,
+          "network": 0,
+          "environment": 0,
+          "date_time": 0,
+          "state_or_order": 0,
+          "randomness": 0,
+          "unknown": 0
+        }
+      }
+    },
+    "perTest": {
+      "tests/calendar.test.js::Calendar rules::assigns an occurrence to the new calendar year": {
+        "truth": "date_time",
+        "said": {
+          "async_timing": 10
+        }
+      },
+      "tests/calendar.test.js::Calendar rules::displays the expected day near midnight": {
+        "truth": "date_time",
+        "said": {
+          "async_timing": 10
+        }
+      },
+      "tests/cart.test.js::Shopping cart::generates an identifier with the expected prefix": {
+        "truth": "randomness",
+        "said": {
+          "async_timing": 10
+        }
+      },
+      "tests/cart.test.js::Shopping cart::samples a confidence score above the cutoff": {
+        "truth": "randomness",
+        "said": {
+          "async_timing": 10
+        }
+      },
+      "tests/cart.test.js::Shopping cart::selects the default promotion for a new cart": {
+        "truth": "randomness",
+        "said": {
+          "async_timing": 10
+        }
+      },
+      "tests/scheduling.test.js::Job scheduling::reads the most recent update after one microtask": {
+        "truth": "async_timing",
+        "said": {
+          "unknown": 10
+        }
+      },
+      "tests/scheduling.test.js::Job scheduling::records completion before the response is read": {
+        "truth": "async_timing",
+        "said": {
+          "async_timing": 10
+        }
+      },
+      "tests/scheduling.test.js::Job scheduling::returns the primary response before the fallback": {
+        "truth": "async_timing",
+        "said": {
+          "unknown": 10
+        }
+      },
+      "tests/transport.test.js::HTTP transport::accepts a successful catalog response": {
+        "truth": "network",
+        "said": {
+          "unknown": 10
+        }
+      },
+      "tests/transport.test.js::HTTP transport::retrieves a profile on the first request": {
+        "truth": "network",
+        "said": {
+          "network": 10
+        }
+      },
+      "tests/workspace.test.js::Workspace settings::starts with an empty lookup cache": {
+        "truth": "state_or_order",
+        "said": {
+          "async_timing": 10
+        }
+      },
+      "tests/workspace.test.js::Workspace settings::starts with the workspace feature disabled": {
+        "truth": "state_or_order",
+        "said": {
+          "async_timing": 10
+        }
+      }
+    }
+  }
+}

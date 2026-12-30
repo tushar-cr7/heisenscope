@@ -1,0 +1,122 @@
+# Verifies a release candidate. Started by hand, publishes and deploys nothing, and uses no secret.
+# Meant for a separate, isolated private repository. Read docs/operations/release-candidate.md before
+# registering or dispatching it: publishing the code and the audit job each need their own approval.
+name: Release candidate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Lint, types, every test, migration rehearsal, reference replay, builds and the Action bundle.
+  verify:
+    uses: ./.github/workflows/ci.yml
+
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Check the local development stack on a fresh runner
+        run: |
+          docker compose config --quiet
+          docker compose up -d --build --wait --wait-timeout 120
+          curl -fsS --retry 20 --retry-delay 3 --retry-all-errors http://127.0.0.1:3000/ready
+          curl -fsS --retry 20 --retry-delay 3 --retry-all-errors 'http://127.0.0.1:5173/?demo' | grep -qi '<html'
+          docker compose exec -T worker node --input-type=module -e '
+            for (let i = 0; i < 40; i++) {
+              const res = await fetch("http://127.0.0.1:3001/ready").catch(() => null);
+              if (res?.ok) { console.log(await res.text()); process.exit(0); }
+              await new Promise(resolve => setTimeout(resolve, 3000));
+            }
+            throw new Error("Worker did not become ready");'
+          docker compose ps
+      - if: always()
+        run: docker compose down --volumes
+
+  # The live queue tests, repeated, and then a server that really stops.
+  redis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      mongodb:
+        image: mongo:8.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --eval 'db.adminCommand({ ping: 1 })'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:8.2
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      MONGODB_TEST_URI: mongodb://127.0.0.1:27017
+      REDIS_TEST_URL: redis://127.0.0.1:6379
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build -w @heisenscope/shared
+      - name: Record the Redis image
+        env:
+          REDIS_CONTAINER: ${{ job.services.redis.id }}
+        run: |
+          docker inspect --format '{{.Config.Image}} {{.Image}}' "$REDIS_CONTAINER"
+          docker exec "$REDIS_CONTAINER" redis-server --version
+      - name: Live queue tests, five times
+        working-directory: apps/api
+        run: |
+          for i in 1 2 3 4 5; do
+            echo "::group::Run $i"
+            npx vitest run test/queue.integration.test.ts --reporter=default --reporter=json --outputFile.json="$RUNNER_TEMP/queue-$i.json"
+            echo "::endgroup::"
+          done
+      - name: Real restarts and repeated worker crashes
+        working-directory: apps/api
+        env:
+          REDIS_TEST_CONTAINER: ${{ job.services.redis.id }}
+        run: >-
+          npx vitest run test/redis-restart.integration.test.ts
+          --reporter=default --reporter=json --outputFile.json="$RUNNER_TEMP/restart.json"
+      # Vitest is content with skipped tests. This is not.
+      - name: All 16 live Redis tests passed, in every run
+        run: >-
+          node .github/scripts/require-tests.mjs --distinct=16
+          "$RUNNER_TEMP/queue-1.json=14" "$RUNNER_TEMP/queue-2.json=14" "$RUNNER_TEMP/queue-3.json=14"
+          "$RUNNER_TEMP/queue-4.json=14" "$RUNNER_TEMP/queue-5.json=14" "$RUNNER_TEMP/restart.json=2"
+
+  # Sends the names and versions of the dependencies to the npm registry.
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+      - name: Production dependencies
+        run: npm audit --omit=dev --audit-level=moderate
+      - name: Everything, including build tools
+        if: ${{ !cancelled() }}
+        run: npm audit --audit-level=high
+      - name: Registry signatures
+        if: ${{ !cancelled() }}
+        run: npm ci --ignore-scripts --no-audit --no-fund && npm audit signatures

@@ -1,10 +1,16 @@
 node_modules/
 dist/
+# GitHub downloads the runtime bundles directly; these are intentional release artifacts.
+!actions/upload/dist/
+!actions/upload/dist/index.js
+!actions/quarantine/dist/
+!actions/quarantine/dist/index.js
 coverage/
 .vite/
 *.tsbuildinfo
 *.log
 .env
+atlas-credentials.env
 .env.*
 !.env.example
 *.local

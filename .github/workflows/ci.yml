@@ -3,6 +3,7 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read
@@ -10,16 +11,46 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:8.0
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --eval 'db.adminCommand({ ping: 1 })'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:8.2
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: "24"
           cache: npm
-      - run: npm ci
+      - run: npm ci --no-audit --no-fund
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm run test
+      - run: npm run test -- -- --reporter=default --reporter=json --outputFile.json=test-results.json
+        env:
+          MONGODB_TEST_URI: mongodb://127.0.0.1:27017
+          REDIS_TEST_URL: redis://127.0.0.1:6379
+      # Only the two tests that stop a Redis server may be skipped here. The release candidate runs them.
+      - run: >-
+          node .github/scripts/require-tests.mjs --skipped=redis-restart.integration.test.ts:2
+          packages/shared/test-results.json apps/api/test-results.json
+          apps/web/test-results.json actions/upload/test-results.json
       - run: npm run build
         env:
           VITE_API_URL: https://api.example.invalid
+      - run: git diff --exit-code -- actions/upload/dist/index.js actions/quarantine/dist/index.js

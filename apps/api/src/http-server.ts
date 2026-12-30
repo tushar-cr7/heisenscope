@@ -11,7 +11,9 @@ export async function startHttpServer(
   app: RequestListener,
   { host, port, closeResources }: ServerOptions,
 ) {
-  const server = createServer(app);
+  const server = createServer({
+    headersTimeout: 15_000, requestTimeout: 45_000, connectionsCheckingInterval: 1_000,
+  }, app);
   let shutdownPromise: Promise<void> | undefined;
 
   function shutdown(): Promise<void> {

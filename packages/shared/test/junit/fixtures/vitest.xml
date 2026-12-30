@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="21" failures="8" errors="0" time="0.0450543">
+    <testsuite name="after.test.js" timestamp="2026-12-21T14:21:14.841Z" hostname="fixture-host" tests="2" failures="1" errors="0" skipped="0" time="0.0037313">
+        <testcase classname="after.test.js" name="case" time="0.0008258">
+        </testcase>
+        <testcase classname="after.test.js" name="after.test.js" time="0.0037313">
+            <failure message="synthetic afterAll" type="Error">
+Error: synthetic afterAll
+ ❯ after.test.js:1:24
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="before.test.js" timestamp="2026-12-21T14:21:14.845Z" hostname="fixture-host" tests="2" failures="1" errors="0" skipped="1" time="0.003302">
+        <testcase classname="before.test.js" name="case" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="before.test.js" name="before.test.js" time="0.003302">
+            <failure message="synthetic beforeAll" type="Error">
+Error: synthetic beforeAll
+ ❯ before.test.js:1:25
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="import.test.js" timestamp="2026-12-21T14:21:14.847Z" hostname="fixture-host" tests="1" failures="1" errors="0" skipped="0" time="0">
+        <testcase classname="import.test.js" name="import.test.js" time="0">
+            <failure message="synthetic load failure" type="Error">
+Error: synthetic load failure
+ ❯ import.test.js:1:7
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="nested.test.js" timestamp="2026-12-21T14:21:14.848Z" hostname="fixture-host" tests="4" failures="2" errors="0" skipped="1" time="0.0047763">
+        <testcase classname="nested.test.js" name="A &gt; B &gt; case" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="nested.test.js" name="A &gt; C &gt; case" time="0.0006363">
+        </testcase>
+        <testcase classname="nested.test.js" name="B" time="0.002769">
+            <failure message="synthetic nested beforeAll" type="Error">
+Error: synthetic nested beforeAll
+ ❯ nested.test.js:1:69
+            </failure>
+        </testcase>
+        <testcase classname="nested.test.js" name="C" time="0.0012263">
+            <failure message="synthetic nested afterAll" type="Error">
+Error: synthetic nested afterAll
+ ❯ nested.test.js:1:187
+            </failure>
+        </testcase>
+    </testsuite>
+    <testsuite name="normal.test.js" timestamp="2026-12-21T14:21:14.850Z" hostname="fixture-host" tests="12" failures="3" errors="0" skipped="2" time="0.0332447">
+        <testcase classname="normal.test.js" name="Outer &gt; Inner &gt; works &amp; café 💫" time="0.0011371">
+        </testcase>
+        <testcase classname="normal.test.js" name="Outer &gt; Inner &gt; fails" time="0.0042799">
+            <failure message="expected 1 to be 2 // Object.is equality" type="AssertionError">
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ normal.test.js:4:35
+            </failure>
+        </testcase>
+        <testcase classname="normal.test.js" name="Outer &gt; Inner &gt; skips" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="normal.test.js" name="Outer &gt; Inner &gt; todo" time="0">
+            <skipped/>
+        </testcase>
+        <testcase classname="normal.test.js" name="Outer &gt; Inner &gt; duplicate" time="0.0001687">
+        </testcase>
+        <testcase classname="normal.test.js" name="Outer &gt; Inner &gt; duplicate" time="0.0005002">
+            <failure message="expected 1 to be 2 // Object.is equality" type="AssertionError">
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ normal.test.js:8:39
+            </failure>
+        </testcase>
+        <testcase classname="normal.test.js" name="Outer &gt; Inner &gt; parameter 1" time="0.0001496">
+        </testcase>
+        <testcase classname="normal.test.js" name="Outer &gt; Inner &gt; parameter 2" time="0.0000784">
+        </testcase>
+        <testcase classname="normal.test.js" name="Outer &gt; Inner &gt; unlabeled" time="0.0000876">
+        </testcase>
+        <testcase classname="normal.test.js" name="Outer &gt; Inner &gt; unlabeled" time="0.0000791">
+        </testcase>
+        <testcase classname="normal.test.js" name="Outer &gt; Inner &gt; timeout" time="0.0248507">
+            <failure message="Test timed out in 20ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with &quot;testTimeout&quot;." type="Error">
+Error: Test timed out in 20ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with &quot;testTimeout&quot;.
+ ❯ normal.test.js:11:5
+            </failure>
+        </testcase>
+        <testcase classname="normal.test.js" name="top level" time="0.0002048">
+        </testcase>
+    </testsuite>
+</testsuites>
+

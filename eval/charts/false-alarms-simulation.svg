@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 754" width="820" height="754" role="img" aria-label="False alarms in simulated repositories after 20 runs" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+<rect width="820" height="754" fill="#ffffff"/>
+<text x="24" y="32" font-size="17" font-weight="600" fill="#191919">False alarms in simulated repositories after 20 runs</text>
+<text x="24" y="53" font-size="13" fill="#666666">Share of non-flaky tests flagged. 200 repositories, 7,000 non-flaky tests. Lines are 95% intervals.</text>
+<line x1="236" x2="236" y1="78" y2="718" stroke="#e6e6e6"/>
+<text x="236" y="736" font-size="12" fill="#666666" text-anchor="middle">0%</text>
+<line x1="336.8" x2="336.8" y1="78" y2="718" stroke="#e6e6e6"/>
+<text x="336.8" y="736" font-size="12" fill="#666666" text-anchor="middle">5%</text>
+<line x1="437.6" x2="437.6" y1="78" y2="718" stroke="#e6e6e6"/>
+<text x="437.6" y="736" font-size="12" fill="#666666" text-anchor="middle">10%</text>
+<line x1="538.4" x2="538.4" y1="78" y2="718" stroke="#e6e6e6"/>
+<text x="538.4" y="736" font-size="12" fill="#666666" text-anchor="middle">15%</text>
+<line x1="639.2" x2="639.2" y1="78" y2="718" stroke="#e6e6e6"/>
+<text x="639.2" y="736" font-size="12" fill="#666666" text-anchor="middle">20%</text>
+<line x1="740" x2="740" y1="78" y2="718" stroke="#e6e6e6"/>
+<text x="740" y="736" font-size="12" fill="#666666" text-anchor="middle">25%</text>
+<text x="24" y="94" font-size="13" font-weight="600" fill="#191919">No faults</text>
+<text x="36" y="119" font-size="13" fill="#191919">Model: flagged</text>
+<g>
+<title>No faults, Model: flagged: 0.0% (95% 0.0–0.1%)</title>
+<line x1="236" x2="237.06211739941523" y1="115" y2="115" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="236" cy="115" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="119" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">0.0%</text>
+<text x="36" y="141" font-size="13" fill="#191919">Model: flagged or suspected</text>
+<g>
+<title>No faults, Model: flagged or suspected: 0.0% (95% 0.0–0.1%)</title>
+<line x1="236" x2="237.06211739941523" y1="137" y2="137" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<circle cx="236" cy="137" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="141" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">0.0%</text>
+<text x="36" y="163" font-size="13" fill="#191919">B1: fail, then pass</text>
+<g>
+<title>No faults, B1: fail, then pass: 0.0% (95% 0.0–0.1%)</title>
+<line x1="236" x2="237.06211739941523" y1="159" y2="159" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<circle cx="236" cy="159" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="163" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">0.0%</text>
+<text x="36" y="185" font-size="13" fill="#191919">B2: any contradiction</text>
+<g>
+<title>No faults, B2: any contradiction: 0.0% (95% 0.0–0.1%)</title>
+<line x1="236" x2="237.06211739941523" y1="181" y2="181" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/>
+<circle cx="236" cy="181" r="5" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="185" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">0.0%</text>
+<text x="24" y="222" font-size="13" font-weight="600" fill="#191919">0.1% independent faults</text>
+<text x="36" y="247" font-size="13" fill="#191919">Model: flagged</text>
+<g>
+<title>0.1% independent faults, Model: flagged: 0.0% (95% 0.0–0.1%)</title>
+<line x1="236" x2="237.06211739941523" y1="243" y2="243" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="236" cy="243" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="247" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">0.0%</text>
+<text x="36" y="269" font-size="13" fill="#191919">Model: flagged or suspected</text>
+<g>
+<title>0.1% independent faults, Model: flagged or suspected: 1.7% (95% 1.4–2.0%)</title>
+<line x1="263.936" x2="276.32" y1="265" y2="265" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<circle cx="269.984" cy="265" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="269" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">1.7%</text>
+<text x="36" y="291" font-size="13" fill="#191919">B1: fail, then pass</text>
+<g>
+<title>0.1% independent faults, B1: fail, then pass: 1.3% (95% 1.1–1.6%)</title>
+<line x1="257.6" x2="268.832" y1="287" y2="287" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<circle cx="263.072" cy="287" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="291" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">1.3%</text>
+<text x="36" y="313" font-size="13" fill="#191919">B2: any contradiction</text>
+<g>
+<title>0.1% independent faults, B2: any contradiction: 1.8% (95% 1.5–2.1%)</title>
+<line x1="265.664" x2="278.048" y1="309" y2="309" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/>
+<circle cx="271.712" cy="309" r="5" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="313" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">1.8%</text>
+<text x="24" y="350" font-size="13" font-weight="600" fill="#191919">1% independent faults</text>
+<text x="36" y="375" font-size="13" fill="#191919">Model: flagged</text>
+<g>
+<title>1% independent faults, Model: flagged: 0.1% (95% 0.0–0.1%)</title>
+<line x1="236.288" x2="238.304" y1="371" y2="371" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="237.152" cy="371" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="375" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">0.1%</text>
+<text x="36" y="397" font-size="13" fill="#191919">Model: flagged or suspected</text>
+<g>
+<title>1% independent faults, Model: flagged or suspected: 15.3% (95% 14.4–16.3%)</title>
+<line x1="526.88" x2="564.3199999999999" y1="393" y2="393" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<circle cx="545.312" cy="393" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="397" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">15.3%</text>
+<text x="36" y="419" font-size="13" fill="#191919">B1: fail, then pass</text>
+<g>
+<title>1% independent faults, B1: fail, then pass: 13.2% (95% 12.4–14.1%)</title>
+<line x1="485.696" x2="519.6800000000001" y1="415" y2="415" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<circle cx="502.688" cy="415" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="419" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">13.2%</text>
+<text x="36" y="441" font-size="13" fill="#191919">B2: any contradiction</text>
+<g>
+<title>1% independent faults, B2: any contradiction: 16.1% (95% 15.1–17.0%)</title>
+<line x1="540.992" x2="579.008" y1="437" y2="437" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/>
+<circle cx="560" cy="437" r="5" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="441" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">16.1%</text>
+<text x="24" y="478" font-size="13" font-weight="600" fill="#191919">Outages, not marked</text>
+<text x="36" y="503" font-size="13" fill="#191919">Model: flagged</text>
+<g>
+<title>Outages, not marked, Model: flagged: 0.2% (95% 0.0–0.4%)</title>
+<line x1="236.288" x2="244.928" y1="499" y2="499" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="240.032" cy="499" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="503" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">0.2%</text>
+<text x="36" y="525" font-size="13" fill="#191919">Model: flagged or suspected</text>
+<g>
+<title>Outages, not marked, Model: flagged or suspected: 16.5% (95% 13.2–19.8%)</title>
+<line x1="501.824" x2="635.456" y1="521" y2="521" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<circle cx="568.3520000000001" cy="521" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="525" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">16.5%</text>
+<text x="36" y="547" font-size="13" fill="#191919">B1: fail, then pass</text>
+<g>
+<title>Outages, not marked, B1: fail, then pass: 12.8% (95% 9.7–16.0%)</title>
+<line x1="431.84000000000003" x2="559.424" y1="543" y2="543" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<circle cx="494.62399999999997" cy="543" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="547" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">12.8%</text>
+<text x="36" y="569" font-size="13" fill="#191919">B2: any contradiction</text>
+<g>
+<title>Outages, not marked, B2: any contradiction: 17.4% (95% 13.9–20.9%)</title>
+<line x1="516.224" x2="656.768" y1="565" y2="565" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/>
+<circle cx="586.208" cy="565" r="5" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="569" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">17.4%</text>
+<text x="24" y="606" font-size="13" font-weight="600" fill="#191919">Same outages, marked by CI</text>
+<text x="36" y="631" font-size="13" fill="#191919">Model: flagged</text>
+<g>
+<title>Same outages, marked by CI, Model: flagged: 0.0% (95% 0.0–1.8%)</title>
+<line x1="236" x2="272.84308615595467" y1="627" y2="627" stroke="#257de0" stroke-width="2" stroke-linecap="round"/>
+<circle cx="236" cy="627" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="631" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">0.0%</text>
+<text x="36" y="653" font-size="13" fill="#191919">Model: flagged or suspected</text>
+<g>
+<title>Same outages, marked by CI, Model: flagged or suspected: 0.0% (95% 0.0–1.8%)</title>
+<line x1="236" x2="272.84308615595467" y1="649" y2="649" stroke="#f47230" stroke-width="2" stroke-linecap="round"/>
+<circle cx="236" cy="649" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="653" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">0.0%</text>
+<text x="36" y="675" font-size="13" fill="#191919">B1: fail, then pass</text>
+<g>
+<title>Same outages, marked by CI, B1: fail, then pass: 0.0% (95% 0.0–1.8%)</title>
+<line x1="236" x2="272.84308615595467" y1="671" y2="671" stroke="#00b894" stroke-width="2" stroke-linecap="round"/>
+<circle cx="236" cy="671" r="5" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="675" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">0.0%</text>
+<text x="36" y="697" font-size="13" fill="#191919">B2: any contradiction</text>
+<g>
+<title>Same outages, marked by CI, B2: any contradiction: 0.0% (95% 0.0–1.8%)</title>
+<line x1="236" x2="272.84308615595467" y1="693" y2="693" stroke="#f2a600" stroke-width="2" stroke-linecap="round"/>
+<circle cx="236" cy="693" r="5" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+</g>
+<text x="756" y="697" font-size="13" fill="#191919" style="font-variant-numeric: tabular-nums">0.0%</text>
+</svg>

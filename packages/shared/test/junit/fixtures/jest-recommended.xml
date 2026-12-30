@@ -1,0 +1,169 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="jest tests" tests="15" failures="5" errors="1" time="1.091">
+  <testsuite name="Outer" errors="0" failures="3" skipped="1" timestamp="2026-12-21T14:24:31" time="0.494" tests="11">
+    <testcase classname="Outer &gt; Inner" name="works &amp; café 💫" time="0.002" file="normal.test.js">
+    </testcase>
+    <testcase classname="Outer &gt; Inner" name="fails" time="0.002" file="normal.test.js">
+      <failure>Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: 2
+Received: 1
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]</failure>
+    </testcase>
+    <testcase classname="Outer &gt; Inner" name="skips" time="0" file="normal.test.js">
+      <skipped />
+    </testcase>
+    <testcase classname="Outer &gt; Inner" name="todo" time="0" file="normal.test.js">
+    </testcase>
+    <testcase classname="Outer &gt; Inner" name="duplicate" time="0.001" file="normal.test.js">
+    </testcase>
+    <testcase classname="Outer &gt; Inner" name="duplicate" time="0" file="normal.test.js">
+      <failure>Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: 2
+Received: 1
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]</failure>
+    </testcase>
+    <testcase classname="Outer &gt; Inner" name="parameter 1" time="0.001" file="normal.test.js">
+    </testcase>
+    <testcase classname="Outer &gt; Inner" name="parameter 2" time="0" file="normal.test.js">
+    </testcase>
+    <testcase classname="Outer &gt; Inner" name="unlabeled" time="0" file="normal.test.js">
+    </testcase>
+    <testcase classname="Outer &gt; Inner" name="unlabeled" time="0.001" file="normal.test.js">
+    </testcase>
+    <testcase classname="Outer &gt; Inner" name="timeout" time="0.031" file="normal.test.js">
+      <failure>Error: thrown: "Exceeded timeout of 20 ms for a test.
+Add a timeout value to this test to increase the timeout, if this is a long-running test. See http[absolute path removed]"
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+
+[cause]: Error: thrown: "Exceeded timeout of 20 ms for a test.
+Add a timeout value to this test to increase the timeout, if this is a long-running test. See http[absolute path removed]"
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]</failure>
+    </testcase>
+    <testcase classname="" name="top level" time="0" file="normal.test.js">
+    </testcase>
+  </testsuite>
+  <testsuite name="A" errors="0" failures="1" skipped="0" timestamp="2026-12-21T14:24:31" time="0.062" tests="2">
+    <testcase classname="A &gt; B" name="case" time="0" file="nested.test.js">
+      <failure>Error: synthetic nested beforeAll
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]</failure>
+    </testcase>
+    <testcase classname="A &gt; C" name="case" time="0" file="nested.test.js">
+    </testcase>
+    <testcase classname="" name="Test execution failure: could be caused by test hooks like 'afterAll'." time="0" file="nested.test.js">
+      <failure>{"message":"","stack":"Error: synthetic nested afterAll\n    at Object.&lt;anonymous&gt; ([absolute path removed]&lt;anonymous&gt;)\n    at callAsyncCircusFn ([absolute path removed]"}</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="undefined" errors="0" failures="1" skipped="0" timestamp="2026-12-21T14:24:31" time="0.065" tests="1">
+    <testcase classname="" name="case" time="0" file="before.test.js">
+      <failure>Error: synthetic beforeAll
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]
+    [stack location removed]</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="undefined" errors="0" failures="0" skipped="0" timestamp="2026-12-21T14:24:31" time="0.063" tests="1">
+    <testcase classname="" name="case" time="0" file="after.test.js">
+    </testcase>
+    <testcase classname="" name="Test execution failure: could be caused by test hooks like 'afterAll'." time="0" file="after.test.js">
+      <failure>{"message":"","stack":"Error: synthetic afterAll\n    at Object.&lt;anonymous&gt; ([absolute path removed]&lt;anonymous&gt;)\n    at callAsyncCircusFn ([absolute path removed]"}</failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="import.test.js" errors="1" failures="0" skipped="0" timestamp="1970-01-01T00:00:00" time="0" tests="0">
+    <testcase classname="Test suite failed to run" name="import.test.js" time="0" file="import.test.js">
+      <error>  ● Test suite failed to run
+
+    synthetic load failure
+
+    &gt; 1 | throw new Error("synthetic load failure"); test("never", () =&gt; {});
+        |       ^
+      2 |
+    [stack location removed]
+</error>
+    </testcase>
+    <testcase classname="Test suite failed to run" name="import.test.js" time="0" file="import.test.js">
+      <failure>{}</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

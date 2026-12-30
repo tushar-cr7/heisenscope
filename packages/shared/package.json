@@ -7,6 +7,30 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./ingest": {
+      "types": "./dist/ingest/contract.d.ts",
+      "default": "./dist/ingest/contract.js"
+    },
+    "./scoring": {
+      "types": "./dist/scoring/index.d.ts",
+      "default": "./dist/scoring/index.js"
+    },
+    "./dashboard": {
+      "types": "./dist/dashboard/contract.d.ts",
+      "default": "./dist/dashboard/contract.js"
+    },
+    "./quarantine": {
+      "types": "./dist/quarantine/contract.d.ts",
+      "default": "./dist/quarantine/contract.js"
+    },
+    "./diagnosis": {
+      "types": "./dist/diagnosis/index.d.ts",
+      "default": "./dist/diagnosis/index.js"
+    },
+    "./junit": {
+      "types": "./dist/junit/index.d.ts",
+      "default": "./dist/junit/index.js"
     }
   },
   "scripts": {
@@ -14,5 +38,12 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
+  },
+  "dependencies": {
+    "@federicocarboni/saxe": "^0.8.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0"
   }
 }

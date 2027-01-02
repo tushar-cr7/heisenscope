@@ -45,26 +45,52 @@ export function Connect({ apiUrl, note, onConnected, onRejected, onCancel }: Pro
   return (
     <main className="connect">
       <p className="brand"><Logo />Heisenscope</p>
-      <h1>Connect a repository</h1>
-      {note && <p className="connect-note" role="status">{note}</p>}
-      <form onSubmit={event => void submit(event)} noValidate>
-        <label htmlFor="token">Read token</label>
-        {/* Not controlled: the value stays out of component state and is discarded with the form. */}
-        <input id="token" ref={input} type="password" autoComplete="off" autoCapitalize="none" spellCheck={false} placeholder="hsr_…"
-          aria-invalid={problem !== null} aria-describedby="token-help token-problem" autoFocus />
-        <p id="token-problem" className="problem" role="alert">{problem}</p>
-        <div className="actions">
-          <button type="submit" className="primary" disabled={busy}>{busy ? "Connecting…" : "Connect"}</button>
-          {onCancel && <button type="button" onClick={onCancel}>Cancel</button>}
-        </div>
-      </form>
-      <p id="token-help" className="quiet">An administrator issues read tokens. Each one covers one repository and cannot upload or change anything. It stays in this tab's memory, so you enter it again after a reload.</p>
-      {!onCancel && <section className="connect-more" aria-labelledby="demo-title">
-        <h2 id="demo-title">No token?</h2>
-        <p><a className="button" href="?demo">Explore the demo</a></p>
-        <p className="quiet">Synthetic data. No account, token or running server needed.</p>
-      </section>}
-      <Onboarding />
+      <div className="connect-form">
+        <h1>Connect a repository</h1>
+        <p className="connect-lead">See which Jest and Vitest tests are flaky on GitHub Actions, and the evidence for it.</p>
+        {note && <p className="connect-note" role="status">{note}</p>}
+        <form onSubmit={event => void submit(event)} noValidate>
+          <label htmlFor="token">Read token</label>
+          {/* Not controlled: the value stays out of component state and is discarded with the form. */}
+          <input id="token" ref={input} type="password" autoComplete="off" autoCapitalize="none" spellCheck={false} placeholder="hsr_…"
+            aria-invalid={problem !== null} aria-describedby="token-help token-problem" autoFocus />
+          <p id="token-problem" className="problem" role="alert">{problem}</p>
+          <div className="actions">
+            <button type="submit" className="primary" disabled={busy}>{busy ? "Connecting…" : "Connect"}</button>
+            {onCancel && <button type="button" onClick={onCancel}>Cancel</button>}
+          </div>
+        </form>
+        <p id="token-help" className="quiet">An administrator issues read tokens. Each one covers one repository and cannot upload or change anything. It stays in this tab's memory, so you enter it again after a reload.</p>
+      </div>
+      <div className="connect-more">
+        {!onCancel && <section className="connect-demo" aria-labelledby="demo-title">
+          <div>
+            <h2 id="demo-title">No token?</h2>
+            <p>Look around with synthetic data. No account, token or running server needed.</p>
+          </div>
+          <a className="button" href="?demo">Explore the demo</a>
+        </section>}
+        <Flip />
+        <Onboarding />
+      </div>
     </main>
+  );
+}
+
+/** What the word means here. A drawing of the definition, not of anybody's results. */
+function Flip() {
+  return (
+    <figure className="flip">
+      <svg viewBox="0 0 480 132" aria-hidden="true">
+        <path className="flip-rail" d="M64 36H468M64 84H468" />
+        <path className="flip-gap" d="M300 16V104" />
+        <path className="flip-line" d="M96 36H148M148 84H200M200 36H252M348 84H400" />
+        <path className="flip-turn" d="M148 36V84M200 84V36" />
+        {[[96, 36], [174, 84], [252, 36], [348, 84], [400, 84]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="4.5" data-failed={y === 84 || undefined} />)}
+        <text x="0" y="40">passed</text><text x="0" y="88">failed</text>
+        <text x="174" y="124" textAnchor="middle">one commit, two flips</text><text x="384" y="124" textAnchor="middle">next commit, no flip</text>
+      </svg>
+      <figcaption>A flaky test passes and fails on the same commit. Once is a suspicion, and the label needs more. Between two commits the code changed, so a different outcome there proves nothing.</figcaption>
+    </figure>
   );
 }

@@ -1,0 +1,43 @@
+.connect { display: grid; grid-template-columns: minmax(320px, 400px) minmax(0, 560px); grid-template-rows: auto 1fr; gap: 0 96px; justify-content: center; max-width: 1180px; min-height: 100vh; margin: 0 auto; padding: 32px; }
+.connect > .brand { grid-column: 1 / -1; margin-bottom: 9vh; }
+.connect h1 { font-size: 28px; letter-spacing: -.02em; }
+.connect-lead { margin-top: 8px; color: var(--secondary); font-size: 15px; }
+.connect-note { margin-top: 16px; padding: 10px 14px; border: 1px solid var(--control); border-radius: var(--radius); background: var(--raised); }
+.connect form { margin-top: 28px; }
+.connect label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; }
+.connect input { width: 100%; min-height: 42px; }
+.connect form .problem { margin-top: 8px; }
+.connect form .primary { min-height: 38px; padding: 0 20px; }
+.connect-form > .quiet { margin-top: 24px; }
+.connect-more { display: grid; align-content: start; gap: 28px; }
+.connect-demo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 18px 20px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); }
+.connect-demo > div { flex: 1 1 260px; }
+.connect-demo p { color: var(--secondary); }
+.flip svg { display: block; width: 100%; height: auto; }
+.flip svg text { fill: var(--muted); font: 12px var(--sans); }
+.flip svg circle { fill: var(--bg); stroke: var(--green); stroke-width: 2; }
+.flip svg circle[data-failed] { stroke: var(--red); }
+.flip svg path { fill: none; stroke-width: 1.5; }
+.flip-rail { stroke: var(--line); }
+.flip-gap { stroke: var(--line-strong); stroke-dasharray: 3 4; }
+.flip-line { stroke: var(--control); }
+.flip svg .flip-turn { stroke: var(--amber); stroke-width: 2.5; }
+.flip figcaption { margin-top: 12px; color: var(--secondary); font-size: 13px; max-width: 60ch; }
+.onboarding { border-top: 1px solid var(--line); padding-top: 16px; }
+.onboarding > summary { font-weight: 600; }
+.onboarding > ol { display: grid; gap: 20px; margin: 16px 0 0; counter-reset: step; }
+.onboarding > ol > li { position: relative; padding-left: 36px; counter-increment: step; min-width: 0; }
+.onboarding > ol > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border: 1px solid var(--line-strong); border-radius: 5px; color: var(--secondary); font: 500 12px/20px var(--mono); text-align: center; }
+.onboarding > .quiet { margin-top: 20px; }
+.code { margin: 10px 0 8px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.code-head { display: flex; align-items: center; gap: 8px; padding: 4px 6px 4px 12px; border-bottom: 1px solid var(--line); color: var(--secondary); font-size: 12px; }
+.code-head [aria-live] { order: -1; margin-left: auto; color: var(--green); }
+.code-head > span:first-child { order: -2; }
+.code pre { padding: 12px; overflow-x: auto; font-family: var(--mono); font-size: 12px; line-height: 1.6; }
+.code pre:focus-visible { outline-offset: -2px; }
+
+@media (max-width: 960px) {
+  .connect { grid-template-columns: minmax(0, 520px); grid-template-rows: none; align-content: start; gap: 40px; padding: 24px; }
+  .connect > .brand { margin-bottom: 0; }
+}
+@media (max-width: 600px) { .connect { gap: 32px; padding: 20px 16px 48px; } }

@@ -1,0 +1,27 @@
+@font-face { font-family: "Plex Sans"; font-weight: 100 700; font-display: swap; src: url("../fonts/ibm-plex-sans-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plex Mono"; font-weight: 400; font-display: swap; src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plex Mono"; font-weight: 500; font-display: swap; src: url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
+
+:root {
+  color-scheme: dark;
+  /* Graphite, from the page up to what lies on top of it. */
+  --bg: #0c0d0f; --rail: #101113; --surface: #131417; --raised: #1a1c20; --lifted: #22252b;
+  --line: #24272d; --line-strong: #353942; --control: #666b78;
+  /* Text keeps at least 4.5:1 on every surface above, controls 3:1 on the first four. */
+  --text: #ecedf1; --secondary: #b0b4bf; --muted: #8e939f;
+  --accent: #a3a5ff; --accent-fill: #5a5cd6; --accent-hover: #6466dc; --accent-soft: #1d1e33;
+  --red: #ff7b7f; --amber: #eeb04c; --green: #4fcb9f; --neutral: #a4a9b5;
+  /* Fills, checked for colour-vision deficiency against each other and the surface. */
+  --red-fill: #e23d4e; --amber-fill: #c58400; --green-fill: #12a37a; --neutral-fill: #6b707c;
+  /* The two measurements. */
+  --score: #8b8df8; --rate: #6cc7dc; --rate-fill: #2fa3bd;
+  --hatch: repeating-linear-gradient(-45deg, var(--line-strong) 0 1px, transparent 1px 5px);
+  /* Behind text. */
+  --hatch-soft: repeating-linear-gradient(-45deg, #1f2227 0 1px, transparent 1px 5px);
+  --sans: "Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --mono: "Plex Mono", ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  --radius: 6px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  font: 14px/1.5 var(--sans);
+  color: var(--text); background: var(--bg);
+}

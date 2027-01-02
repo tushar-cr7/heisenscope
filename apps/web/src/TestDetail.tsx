@@ -3,7 +3,8 @@ import { scopeIdSchema, type EnvironmentDetail, type StandingDetail, type TestRe
 import type { Reader } from "./api-client";
 import type { Controls } from "./Controls";
 import { DiagnosisPanel } from "./DiagnosisPanel";
-import { Badge, describeRate, Failure, Glyph, Interval, Loading, Unconfirmed, Verdict } from "./parts";
+import { Axis, RateBand, ScoreRuler } from "./instruments";
+import { Badge, Failure, Glyph, Loading, Notice, Unconfirmed, Verdict } from "./parts";
 import { QuarantinePanel } from "./QuarantinePanel";
 import { test as testResource, testAddress } from "./resources";
 import { href, type Route } from "./route";
@@ -24,35 +25,33 @@ export function TestDetail({ reader, repositoryId, branch, testId, route, contro
   delete list.test;
   delete list.scope;
   delete list.scopesAfter;
-  const back = <a className="back" href={href(list)}>← All tests on {branch}</a>;
+  const back = <a className="back" href={href(list)}><span aria-hidden="true">←</span> All tests on {branch}</a>;
 
   // While another workflow or job of this test loads, its name and the list stay, so that the focus does too.
   const shown = data ?? (superseded?.testId === testId && superseded.branch === branch ? superseded : null);
-  if (!shown) return <>{back}{error ? <Failure error={error} retry={refresh} /> : <Loading what="test" />}</>;
+  if (!shown) return <>{back}<h1 className="sr-only">One test on {branch}</h1>{error ? <Failure error={error} retry={refresh} /> : <Loading what="test" />}</>;
   const { identity, asOf } = shown;
   // A scope that cannot be read was still asked for, so the default is not put in its place.
   const standing = data && readable ? data.standing : null;
   return (
-    <div data-unconfirmed={unconfirmed || !data || undefined} aria-busy={!data}>
+    <div className="enter" data-unconfirmed={unconfirmed || !data || undefined} aria-busy={!data}>
       {back}
       {unconfirmed && <Unconfirmed error={error} time={timeOfDay(asOf)} retry={refresh} />}
       <header className="test-head">
         <h1>{identity?.name ?? "Unnamed test"}</h1>
-        <p>{identity && <>{identity.suite && <span>{identity.suite}</span>}<span className="mono">{identity.file}</span></>}</p>
+        {identity && <p className="test-where">{identity.suite && <span>{identity.suite}</span>}<span className="mono">{identity.file}</span></p>}
         <p className="freshness"><span>Read at <time dateTime={asOf}>{timeOfDay(asOf)}</time></span><span>Test ID <span className="mono">{testId}</span></span>
-          <button type="button" className="plain" onClick={refresh}>Refresh</button></p>
+          {!controls.demo && <button type="button" className="plain" onClick={refresh}>Refresh</button>}</p>
       </header>
       {(shown.scopeCount > 1 || (data && !standing)) && <Scopes answer={shown} route={route} current={data ? standing?.scopeId : requested} />}
       {!data ? (error ? <Failure error={error} retry={refresh} /> : <Loading what="workflow and job" />) :
         standing ? <StandingView key={standing.scopeId} standing={standing} asOf={asOf}
           target={standing.scopeId ? { reader, repositoryId, branch, testId, scopeId: standing.scopeId, controls, standing, confirmed: !unconfirmed, refresh } : null} /> :
-        <div className="notice">
-          {requested === undefined ? <p>No answer for this test.</p> : <>
-            <p><strong>This workflow and job is not available.</strong></p>
-            <p className="quiet">{readable ? `The link asks for one that has no stored result for this test on ${branch}. Its results may have expired or been removed.`
-              : "The link does not name exactly one workflow and job."} Nothing else is shown in its place.</p>
-          </>}
-        </div>}
+        requested === undefined ? <Notice mark="unavailable" title="No answer for this test." /> :
+        <Notice mark="unavailable" title="This workflow and job is not available.">
+          <p className="quiet">{readable ? `The link asks for one that has no stored result for this test on ${branch}. Its results may have expired or been removed.`
+            : "The link does not name exactly one workflow and job."} Nothing else is shown in its place.</p>
+        </Notice>}
     </div>
   );
 }
@@ -98,7 +97,7 @@ export interface Target {
 }
 
 function StandingView({ standing, asOf, target }: { standing: StandingDetail; asOf: string; target: Target | null }) {
-  const { environments, scope, previous } = standing;
+  const { environments, previous } = standing;
   const [selected, setSelected] = useState<string | null>(null);
   const shown = environments.find(item => item.id === selected) ?? environments.find(item => item.deciding) ??
     environments.find(item => previous && item.classification === previous.classification && item.reason === previous.reason) ??
@@ -107,50 +106,57 @@ function StandingView({ standing, asOf, target }: { standing: StandingDetail; as
   // Without a current decision, every environment is only what was last scored.
   const current = authoritative ? environments.filter(item => item.inNewestRun) : [];
   const past = environments.filter(item => !current.includes(item));
+  // An environment that skipped the test in the newest run is listed here too, so "earlier" would be wrong for it.
+  const pastTitle = past.some(item => item.evidence.eligible === 0) ? "Other environments" : "Earlier environments";
   const table = (title: string, note: string, rows: EnvironmentDetail[]) => rows.length > 0 && (
     <Environments title={title} note={note} rows={rows} asOf={asOf} shown={shown?.id} onSelect={setSelected} past={rows !== current} />
   );
   return (
     <>
       <Decision standing={standing} asOf={asOf} />
-      {scope && (
-        <p className="scope-line">Runs in <strong>{scopeName(scope)}</strong>{scope.workflowPath && <span className="mono">{scope.workflowPath}</span>}
-          {scope.workflowCallId && <span className="mono">{scope.workflowCallId}</span>}</p>
-      )}
-      {target && <QuarantinePanel {...target} />}
-      {environments.length === 0 && (
-        <div className="notice"><p><strong>No scored evidence.</strong></p><p className="quiet">There are no counts, estimates or environments to show for this test on this branch.</p></div>
-      )}
-      {table("Current environments", "Took part in the newest workflow run. Each is scored separately and results are never added together.", current)}
-      {table(authoritative ? "Earlier environments" : "Last scored evidence",
-        authoritative ? "Did not take part in the newest workflow run, or their evidence is too old. They do not affect the label."
-          : "These results were computed before the state above. None of them is a current decision.", past)}
-      {target && <DiagnosisPanel {...target} />}
-      {shown && <EvidenceView environment={shown} past={!current.includes(shown)} target={target} />}
+      <div className="investigation" data-aside={target !== null || undefined}>
+        {target && <QuarantinePanel {...target} />}
+        <div className="findings">
+          {environments.length === 0 && (
+            <Notice mark="unavailable" title="No scored evidence."><p className="quiet">There are no counts, estimates or environments to show for this test on this branch.</p></Notice>
+          )}
+          {table("Current environments", "Took part in the newest workflow run. Each is scored separately and results are never added together.", current)}
+          {table(authoritative ? pastTitle : "Last scored evidence",
+            authoritative ? "Did not take part in the newest workflow run, had no eligible execution, or their evidence is too old. They do not affect the label."
+              : "These results were computed before the state above. None of them is a current decision.", past)}
+          {shown && <EvidenceView environment={shown} past={!current.includes(shown)} target={target} />}
+          {target && <DiagnosisPanel {...target} />}
+        </div>
+      </div>
     </>
   );
 }
 
 function Decision({ standing, asOf }: { standing: StandingDetail; asOf: string }) {
-  const { status, classification, reason, previous, environments, quarantineEligible, historicalFlaky } = standing;
+  const { status, classification, reason, previous, environments, quarantineEligible, historicalFlaky, scope } = standing;
   const deciding = environments.find(item => item.deciding);
   return (
     <section className="decision" data-mark={status === "current" ? classification : "withheld"} aria-labelledby="decision-title">
-      <div>
+      <div className="decision-verdict">
         <p className="source">Statistical detection</p>
         <h2 id="decision-title">{status === "current" ? "Current label" : "No current label"}</h2>
         <p className="decision-label"><Verdict standing={standing} /></p>
-        <p>{status === "pending" ? <>{standing.pendingUploads ? <>{plural(standing.pendingUploads, "newer upload")} waiting to be scored{standing.pendingSince && ` since ${dateTime(standing.pendingSince)}`}.</> : "Its evidence is being updated."} The label is withheld until that is done.</>
+        <p className="decision-reason">{status === "pending" ? <>{standing.pendingUploads ? <>{plural(standing.pendingUploads, "newer upload")} waiting to be scored{standing.pendingSince && ` since ${dateTime(standing.pendingSince)}`}.</> : "Its evidence is being updated."} The label is withheld until that is done.</>
           : status === "unavailable" ? "Nothing valid is stored for this test, or the repository is being purged."
           : reason && reasons[reason]}</p>
         {previous && (
           <p className="quiet">Before this, the evidence said <strong>{labels[previous.classification].toLowerCase()}</strong> ({reasonNames[previous.reason].toLowerCase()}) as of {dateTime(previous.asOf)}. That is history, not a decision.</p>
         )}
         {status === "current" && historicalFlaky && <p className="quiet">It was flaky in an environment that is no longer current.</p>}
+        {scope && (
+          <p className="scope-line">Runs in <strong>{scopeName(scope)}</strong>{scope.workflowPath && <span className="mono">{scope.workflowPath}</span>}
+            {scope.workflowCallId && <span className="mono">{scope.workflowCallId}</span>}</p>
+        )}
       </div>
       <dl className="decision-facts">
         <div><dt>Flakiness score</dt>
-          <dd>{standing.score === null ? "None" : score(standing.score)}</dd>
+          <dd className="figure">{standing.score === null ? "None" : score(standing.score)}</dd>
+          {standing.score !== null && <dd><ScoreRuler score={standing.score} past={false} /><Axis of="score" /></dd>}
           <dd className="quiet">{standing.score === null ? "No current evidence supports one." : "Model probability that the test is intermittent, given these counts. The highest of its current environments. It is not a measured chance that this label is right."}</dd></div>
         <div><dt>Decided by</dt>
           <dd className="small">{deciding ? environmentName(deciding.variant) : "No environment"}</dd>
@@ -167,12 +173,12 @@ function Environments({ title, note, rows, asOf, shown, onSelect, past }: {
   title: string; note: string; rows: EnvironmentDetail[]; asOf: string; shown: string | undefined; onSelect: (id: string) => void; past: boolean;
 }) {
   return (
-    <section className="environments" aria-label={title}>
+    <section className="environments fluid" aria-label={title}>
       <h2>{title}</h2>
       <table>
         <caption>{note}</caption>
         <thead><tr><th scope="col">Environment</th><th scope="col">{past ? "Label at the time" : "Label"}</th><th scope="col" className="numeric">Score</th><th scope="col">Failed / passed</th>
-          <th scope="col">Estimated failure rate <span className="axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></span></th><th scope="col">Newest evidence</th></tr></thead>
+          <th scope="col">Estimated failure rate <Axis of="rate" /></th><th scope="col">Newest evidence</th></tr></thead>
         <tbody>
           {rows.map(row => {
             const { passed, failed } = executions(row.evidence);
@@ -184,7 +190,8 @@ function Environments({ title, note, rows, asOf, shown, onSelect, past }: {
                 <td data-label="Score" className="numeric">{row.evidence.eligible ? score(row.score) : <span className="quiet">None</span>}</td>
                 <td data-label="Failed / passed">{number(failed)} / {number(passed)}</td>
                 <td data-label="Estimated failure rate">{row.failureRate.basis === "none" ? <span className="quiet">No eligible execution</span> :
-                  <span className="rate"><Interval {...row.failureRate} center={row.failureRate.mean} tone={past ? "past" : "accent"} description={describeRate(row.failureRate)} /><span>{percent(row.failureRate.mean)}</span></span>}</td>
+                  <><span className="rate"><RateBand {...row.failureRate} past={past} /><span>{percent(row.failureRate.mean)}</span></span>
+                    {row.failureRate.basis === "failing_code" && <span className="quiet rate-basis">From the failing commits only</span>}</>}</td>
                 <td data-label="Newest evidence">{row.evidenceTo ? <time dateTime={row.evidenceTo} title={dateTime(row.evidenceTo)}>{ago(row.evidenceTo, asOf)}</time> : <span className="quiet">None</span>}</td>
               </tr>
             );
@@ -204,31 +211,31 @@ function EvidenceView({ environment, past, target }: { environment: EnvironmentD
   const { passed, failed } = executions(evidence);
   const reproduced = failed - evidence.failures - evidence.streak - evidence.unresolved;
   const excluded = Object.entries(evidence.excluded).filter(([, count]) => count > 0);
-  const tone = past ? "past" as const : "accent" as const;
   return (
-    <section className="evidence" aria-labelledby="evidence-title">
+    <section className="evidence" aria-labelledby="evidence-title" data-past={past || undefined}>
       <h2 id="evidence-title">Evidence from {environmentName(environment.variant)}</h2>
-      {past && <p className="quiet"><Glyph mark="historical" /> Context only. This does not support a current decision.</p>}
+      {past && <p className="evidence-past"><Glyph mark="historical" /> Context only. This does not support a current decision.</p>}
       {target && <Timeline key={environment.id} {...target} environmentId={environment.id} variant={environment.variant} basis={environment.scoredAt} />}
       {evidence.eligible === 0 ? (
         <p>No execution was eligible, so there is no score, failure rate or interval to show.</p>
       ) : (
         <div className="quantities">
           <div>
+            <p className="source">How often it fails</p>
             <h3>Failure rate, if the test is intermittent</h3>
             <p className="figure">{percent(failureRate.mean)}</p>
-            <Interval {...failureRate} center={failureRate.mean} tone={tone} description={describeRate(failureRate)} />
-            <p className="axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></p>
+            <RateBand {...failureRate} past={past} />
+            <Axis of="rate" />
             <p>95% credible interval {percent(failureRate.lower)} to {percent(failureRate.upper)}</p>
             <p className="quiet">{failureRate.basis === "failing_code" ? "Estimated from the failing commits alone, because passes on other commits say nothing about them." : "Estimated from commits that have passed at least once."}
               {evidence.unresolved > 0 && " The upper end also covers the case that the unresolved failures were intermittent."} This interval is about the failure rate, not about the score.</p>
           </div>
           <div>
+            <p className="source">Whether it is flaky</p>
             <h3>Flakiness score in this environment</h3>
             <p className="figure">{score(environment.score)}</p>
-            <Interval lower={scoreSensitivity.min} upper={scoreSensitivity.max} center={environment.score} tone={tone}
-              description={`Score ${score(environment.score)}, from ${score(scoreSensitivity.min)} to ${score(scoreSensitivity.max)} depending on the unresolved failures`} />
-            <p className="axis" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span></p>
+            <ScoreRuler score={environment.score} bounds={scoreSensitivity} past={past} />
+            <Axis of="score" />
             <p>Sensitivity bounds {score(scoreSensitivity.min)} to {score(scoreSensitivity.max)}</p>
             <p className="quiet">{evidence.unresolved > 0 ? `The lowest and highest score, depending on how ${plural(evidence.unresolved, "unresolved failure")} would turn out.` : "There are no unresolved failures, so the bounds equal the score."} The bounds are scenarios and carry no probability.</p>
           </div>

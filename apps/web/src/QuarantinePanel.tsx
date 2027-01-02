@@ -23,14 +23,14 @@ export function QuarantinePanel(target: Target) {
   }, [basis, refresh]);
 
   return (
-    <section className="panel" aria-labelledby="quarantine-title" data-unconfirmed={unconfirmed || undefined}>
+    <section className="panel quarantine" aria-labelledby="quarantine-title" data-unconfirmed={unconfirmed || undefined}>
       <p className="source">Operator decision</p>
       <h2 id="quarantine-title">Quarantine</h2>
       {!data ? error ? <p role="alert">Whether this test is quarantined could not be read. {explain(error)} <button type="button" className="plain" onClick={refresh}>Try again</button></p> : <Loading what="quarantine" /> : <>
         {unconfirmed && <p className="quiet" role="status">Read at {dateTime(data.asOf)}, and could not be confirmed since.</p>}
-        <p className="panel-state" role="status"><strong>{data.quarantined ? "Quarantined" : "Not quarantined"}</strong>
-          {data.effect && <span className="tag">{effects[data.effect][0]}</span>}</p>
-        <p>{data.effect ? effects[data.effect][1] : "Failures of this test count as usual."}</p>
+        <p className="panel-state" role="status" data-quarantined={data.quarantined || undefined}><strong>{data.quarantined ? "Quarantined" : "Not quarantined"}</strong>
+          {data.effect && <span className="tag" data-effect={data.effect}>{effects[data.effect][0]}</span>}</p>
+        <p className="panel-meaning">{data.effect ? effects[data.effect][1] : "Failures of this test count as usual."}</p>
         {problem && <p className="problem" role="alert">{problem}</p>}
         {controls.operator ? <Decide key={`${data.revision} ${controls.operator.name}`} {...target} state={data} onProblem={setProblem} disabled={unconfirmed || !target.confirmed} reload={refresh} />
           : <Unlock controls={controls} repositoryId={repositoryId} purpose={data.quarantined ? "To release this test, with a management token." : "To quarantine this test, with a management token."} />}
@@ -83,10 +83,10 @@ function History({ events }: { events: QuarantineEvent[] }) {
   if (!events.length) return null;
   return (
     <div className="history">
-      <h3>History</h3>
+      <h3>Decision history</h3>
       <ol>
         {events.map(({ revision, action, at, operator, credential, reason, evidence }) => (
-          <li key={revision}>
+          <li key={revision} data-action={action}>
             <p><strong>{action === "quarantine" ? "Quarantined" : "Released"}</strong> by <span title={`Token ${credential}`}>{operator}</span> <time dateTime={at}>{dateTime(at)}</time></p>
             <p className="prose">{reason}</p>
             {evidence && <p className="quiet">Based on score {score(evidence.score)} (model version {evidence.modelVersion}), {evidence.environments.map(item =>

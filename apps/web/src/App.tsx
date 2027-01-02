@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { testQuerySchema, type BranchesResponse, type Repository } from "@heisenscope/shared/dashboard";
+import type { BranchesResponse, Repository } from "@heisenscope/shared/dashboard";
 import type { Operator, Reader } from "./api-client";
 import { Connect } from "./Connect";
 import { Branch } from "./Branch";
+import { BranchNav } from "./BranchNav";
 import { TestDetail } from "./TestDetail";
-import { Failure, Loading, Logo } from "./parts";
+import { Failure, Loading, Logo, Notice } from "./parts";
 import { branches as branchesResource, branchesAddress } from "./resources";
 import { href, navigate, parseRoute, useHash, type Route } from "./route";
 import { useResource } from "./use-resource";
-import { dateTime, number } from "./wording";
+import { dateTime } from "./wording";
 
 export interface Connection extends Repository {
   reader: Reader;
@@ -79,70 +80,62 @@ function Workspace({ connection, connections, route, apiUrl, demo, onOperator, o
 
   // The control that led here is gone, so move the focus to the new content.
   const main = useRef<HTMLElement>(null), view = route.test ?? "";
+  // The view that was last given the focus. A demo opens as a page of its own: nothing led to its first one.
+  const focused = useRef(demo ? view : null);
   useEffect(() => {
+    if (focused.current === view) return;
+    focused.current = view;
     main.current?.focus();
     window.scrollTo(0, 0);
   }, [view]);
   useEffect(() => { document.title = `${demo ? "Demo · " : ""}${owner}/${name}${branch ? ` · ${branch}` : ""} · Heisenscope`; }, [demo, owner, name, branch]);
 
   return (
-    <>
+    <div className="shell">
       <a className="skip" href="#content" onClick={event => { event.preventDefault(); main.current?.focus(); }}>Skip to content</a>
-      <header className="topbar">
-        <a className="brand" href={href({ repo: repositoryId, ...(branch && { branch }) })}><Logo />Heisenscope</a>
-        <label className="picker"><span>Repository</span>
-          <select value={repositoryId} onChange={event => navigate({ repo: event.target.value })}>
-            {connections.map(item => <option key={item.repositoryId} value={item.repositoryId}>{item.owner}/{item.name}</option>)}
-          </select>
-        </label>
-        <label className="picker"><span>Branch</span>
-          <select value={branch ?? ""} disabled={!branch} onChange={event => navigate({ repo: repositoryId, branch: event.target.value })}>
-            {!branch && <option value="">{list.data ? "No branches" : "Loading…"}</option>}
-            {branch && !known.includes(branch) && <option value={branch}>{branch}</option>}
-            {known.map(item => <option key={item} value={item}>{item}</option>)}
-          </select>
-        </label>
-        <div className="topbar-end">
-          {operator && <span className="operator">Controls unlocked for {operator.name} <button type="button" className="plain" onClick={() => onOperator(null)}>Lock</button></span>}
-          {demo ? <a href={window.location.pathname}>Exit demo</a> : <>
+      <header className="rail">
+        <div className="rail-brand">
+          <a className="brand" href={href({ repo: repositoryId, ...(branch && { branch }) })}><Logo />Heisenscope</a>
+          {demo && <span className="tag synthetic">Synthetic data</span>}
+        </div>
+        <div className="rail-pickers">
+          <label className="picker"><span>Repository</span>
+            <span className="select"><select value={repositoryId} onChange={event => navigate({ repo: event.target.value })}>
+              {connections.map(item => <option key={item.repositoryId} value={item.repositoryId}>{item.owner}/{item.name}</option>)}
+            </select></span>
+          </label>
+          <label className="picker picker-branch"><span>Branch</span>
+            <span className="select"><select value={branch ?? ""} disabled={!branch} onChange={event => navigate({ repo: repositoryId, branch: event.target.value })}>
+              {!branch && <option value="">{list.data ? "No branches" : "Loading…"}</option>}
+              {branch && !known.includes(branch) && <option value={branch}>{branch}</option>}
+              {known.map(item => <option key={item} value={item}>{item}</option>)}
+            </select></span>
+          </label>
+        </div>
+        {list.data && <BranchNav key={repositoryId} repositoryId={repositoryId} list={list.data} current={branch} />}
+        <div className="rail-end">
+          {operator && <p className="operator"><span>Controls unlocked for {operator.name}</span> <button type="button" className="plain" onClick={() => onOperator(null)}>Lock</button></p>}
+          {demo ? <a className="button" href={window.location.pathname}>Exit demo</a> : <>
             <button type="button" className="plain" onClick={onAdd}>Add repository</button>
             <button type="button" className="plain" onClick={onDisconnect}>Disconnect</button>
           </>}
         </div>
       </header>
-      {demo && <p className="demo-banner" role="note"><strong>Demo with synthetic data.</strong> Invented test reports, scored by the real model and recorded on {dateTime(demo.recordedAt)}. Nothing here comes from a real repository, and nothing can be changed.</p>}
-      {list.data?.truncated && <BranchEntry listed={list.data.branches.length} onOpen={name => navigate({ repo: repositoryId, branch: name })} />}
       <main id="content" ref={main} tabIndex={-1}>
-        {!branch ? (
-          list.error ? <Failure error={list.error} retry={list.refresh} /> :
-          !list.data ? <Loading what="branches" /> :
-          <div className="notice"><p><strong>No reports yet.</strong></p>
-            <p className="quiet">{owner}/{name} has not uploaded a test report in the last 90 days. Add the Heisenscope upload step to its workflow to begin.</p></div>
-        ) : route.test ? <TestDetail reader={reader} repositoryId={repositoryId} branch={branch} testId={route.test} route={here}
-          controls={{ apiUrl, operator: operator ?? null, onOperator, demo: demo !== undefined }} />
-          : <Branch reader={reader} repositoryId={repositoryId} branch={branch} route={here} />}
+        {demo && <p className="demo-banner" role="note"><strong>Demo with synthetic data.</strong> Invented test reports, scored by the real model and recorded on {dateTime(demo.recordedAt)}. Times are counted from the recording. Nothing here comes from a real repository, and nothing can be changed.</p>}
+        <div className="page">
+          {!branch ? <>
+            <h1 className="sr-only">{owner}/{name}</h1>
+            {list.error ? <Failure error={list.error} retry={list.refresh} /> :
+            !list.data ? <Loading what="branches" /> :
+            <Notice mark="unavailable" title="No reports yet.">
+              <p className="quiet">{owner}/{name} has not uploaded a test report in the last 90 days. Add the Heisenscope upload step to its workflow to begin.</p>
+            </Notice>}
+          </> : route.test ? <TestDetail reader={reader} repositoryId={repositoryId} branch={branch} testId={route.test} route={here}
+            controls={{ apiUrl, operator: operator ?? null, onOperator, demo: demo !== undefined }} />
+            : <Branch reader={reader} repositoryId={repositoryId} branch={branch} route={here} demo={demo !== undefined} />}
+        </div>
       </main>
-    </>
-  );
-}
-
-/** For a branch too old to be in the list. It is read like any other, within the same repository. */
-function BranchEntry({ listed, onOpen }: { listed: number; onOpen: (name: string) => void }) {
-  const [name, setName] = useState("");
-  const [invalid, setInvalid] = useState(false);
-  return (
-    <form className="branch-entry" onSubmit={event => {
-      event.preventDefault();
-      const branch = testQuerySchema.shape.branch.safeParse(name.trim());
-      setInvalid(!branch.success);
-      if (branch.success) { onOpen(branch.data); setName(""); }
-    }}>
-      <p>Only the {number(listed)} most recently uploaded branches are listed.</p>
-      <label><span>Branch name</span>
-        <input value={name} maxLength={256} spellCheck={false} autoComplete="off" aria-invalid={invalid || undefined}
-          onChange={event => { setName(event.target.value); setInvalid(false); }} /></label>
-      <button type="submit">Open branch</button>
-      {invalid && <p className="problem" role="alert">Enter a branch name of at most 256 characters.</p>}
-    </form>
+    </div>
   );
 }

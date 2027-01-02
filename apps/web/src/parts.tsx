@@ -1,9 +1,9 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import type { Environment, Standing } from "@heisenscope/shared/dashboard";
 import type { ApiError } from "./api-client";
-import { labels, percent, statuses } from "./wording";
+import { labels, statuses } from "./wording";
 
-type Mark = Environment["classification"] | Exclude<Standing["status"], "current"> | "suspected";
+export type Mark = Environment["classification"] | Exclude<Standing["status"], "current"> | "suspected";
 
 // Shapes differ as well as colours, so a label never depends on colour alone.
 const shapes: Record<Mark, ReactNode> = {
@@ -34,30 +34,39 @@ export function Verdict({ standing }: { standing: Pick<Standing, "status" | "cla
   return <Badge mark={standing.classification}>{labels[standing.classification]}</Badge>;
 }
 
-/** An interval and its central value on a fixed scale from 0 to 1. The numbers are printed next to it. */
-export function Interval({ lower, upper, center, tone = "accent", description }: { lower: number; upper: number; center: number; tone?: "accent" | "past"; description: string }) {
+/** A path that breaks after a slash and not in the middle of a name. */
+export function Path({ children }: { children: string }) {
+  return <span className="mono">{children.split(/(?<=\/)/).map((part, i) => <Fragment key={i}>{i > 0 && <wbr />}{part}</Fragment>)}</span>;
+}
+
+/** Something to say in place of results. */
+export function Notice({ mark, title, children }: { mark: Mark; title: ReactNode; children?: ReactNode }) {
   return (
-    <span className="interval" data-tone={tone} role="img" aria-label={description} title={description}>
-      <span className="interval-band" style={{ left: percentage(lower), width: percentage(Math.max(upper - lower, 0)) }} />
-      <span className="interval-center" style={{ left: percentage(center) }} />
-    </span>
+    <div className="notice">
+      <span className="notice-mark"><Glyph mark={mark} /></span>
+      <p><strong>{title}</strong></p>
+      {children}
+    </div>
   );
 }
-const percentage = (value: number) => `${value * 100}%`;
-export const describeRate = ({ mean, lower, upper }: { mean: number; lower: number; upper: number }) =>
-  `Estimate ${percent(mean)}, 95% credible interval ${percent(lower)} to ${percent(upper)}`;
 
-export function Loading({ what }: { what: string }) {
+const scan = "M1 4H12V16H23V4H34V16H47";
+
+/** `rows` holds the place of a list, so that the page does not jump when it arrives. */
+export function Loading({ what, rows = 0 }: { what: string; rows?: number }) {
   const [slow, setSlow] = useState(false);
   useEffect(() => {
     const timer = setTimeout(() => setSlow(true), 4_000);
     return () => clearTimeout(timer);
   }, []);
   return (
-    <div className="notice" role="status">
-      <p><span className="spinner" aria-hidden="true" />Loading {what}…</p>
-      {slow && <p className="quiet">Waking the server. After a quiet period this can take up to a minute.</p>}
-    </div>
+    <>
+      <div className="notice loading" role="status">
+        <p><svg className="scan" viewBox="0 0 48 20" aria-hidden="true"><path d={scan} pathLength="100" /><path d={scan} pathLength="100" /></svg>Loading {what}…</p>
+        {slow && <p className="quiet">Waking the server. After a quiet period this can take up to a minute.</p>}
+      </div>
+      {rows > 0 && <div className="ghost" aria-hidden="true">{Array.from({ length: rows }, (_, i) => <span key={i} />)}</div>}
+    </>
   );
 }
 
@@ -73,7 +82,8 @@ export const explain = (error: ApiError) => failures[error.kind];
 
 export function Failure({ error, retry, children }: { error: ApiError; retry: () => void; children?: ReactNode }) {
   return (
-    <div className="notice" role="alert">
+    <div className="notice" role="alert" data-kind="failure">
+      <span className="notice-mark"><Glyph mark="broken" /></span>
       <p><strong>{explain(error)}</strong></p>
       {error.retryable && <p className="quiet">Trying again automatically.</p>}
       <div className="actions"><button type="button" onClick={retry}>Try again</button>{children}</div>
@@ -91,10 +101,11 @@ export function Unconfirmed({ error, time, retry }: { error: ApiError | null; ti
   );
 }
 
+/** An H whose bar is a flip: one test, two outcomes. */
 export function Logo() {
   return (
-    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="10" cy="10" r="8.2" /><path d="M4.5 10H7l1.8-4 2.6 8 1.6-4h2.5" />
+    <svg className="logo" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 3.5v17M19 3.5v17" stroke="currentColor" /><path d="M5 8.5h7v7h7" />
     </svg>
   );
 }

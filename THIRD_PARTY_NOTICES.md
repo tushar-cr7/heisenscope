@@ -13,6 +13,12 @@ The committed bundles `actions/upload/dist/index.js` and `actions/quarantine/dis
 
 Other dependencies are installed from npm and keep their own licenses.
 
+## Fonts in the dashboard
+
+| Path | Source | License |
+|---|---|---|
+| `apps/web/src/fonts/*.woff2` | IBM Plex Sans (variable) and IBM Plex Mono 400 and 500, Latin subsets, unmodified files of `@fontsource-variable/ibm-plex-sans` and `@fontsource/ibm-plex-mono` 6.0.1 | [SIL Open Font License 1.1](apps/web/src/fonts/OFL.txt), copyright IBM Corp., reserved font name "Plex" |
+
 ## Data
 
 | Path | Source | License |

@@ -1,0 +1,61 @@
+.skip { position: fixed; left: 8px; top: -60px; z-index: 3; background: var(--lifted); border-radius: var(--radius); padding: 10px 14px; }
+.skip:focus { top: 8px; }
+.shell { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100vh; background: linear-gradient(to right, var(--rail) 255px, var(--line) 255px 256px, transparent 256px); }
+.rail { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 20px; padding: 20px 16px 16px; background: var(--rail); border-right: 1px solid var(--line); }
+.rail-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15px; letter-spacing: -.01em; color: var(--text); text-decoration: none; }
+.logo path:last-child { stroke: var(--score); }
+.synthetic { background: var(--hatch-soft); color: var(--text); }
+.rail-pickers { display: grid; gap: 12px; }
+.rail .picker { display: grid; gap: 4px; font-size: 12px; }
+.rail .picker select { font-size: 14px; }
+/* The list below does the same and says when each branch was last uploaded. */
+.rail .picker-branch { display: none; }
+
+.branches { display: flex; flex-direction: column; gap: 8px; min-height: 0; flex: 1; }
+.branches h2 { font-size: 12px; font-weight: 400; color: var(--secondary); }
+.branches h2 span { color: var(--muted); margin-left: 4px; }
+.branches form { display: grid; gap: 8px; color: var(--secondary); font-size: 12px; }
+.branches form label { display: grid; gap: 4px; }
+.branches form input { width: 100%; min-width: 0; font-size: 13px; }
+.branches ul { overflow-y: auto; margin: 0 -8px; padding: 0 0 4px; }
+.branches li a { display: grid; padding: 6px 10px; border-radius: var(--radius); color: var(--secondary); text-decoration: none; transition: background-color .12s; }
+.branches li a:hover { background: var(--raised); color: var(--text); }
+.branches li a:focus-visible { outline-offset: -2px; }
+.branches li a[aria-current] { background: var(--accent-soft); color: var(--text); }
+.branches li a[aria-current] .branch-name { font-weight: 600; }
+.branch-name { overflow-wrap: anywhere; }
+.branch-time { font-size: 12px; color: var(--muted); }
+.branches > .plain { align-self: start; }
+.rail-end { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+.rail-end .button { width: 100%; }
+.operator { flex: 1 1 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 4px 6px 10px; margin-bottom: 4px; border: 1px solid var(--accent-fill); border-radius: var(--radius); background: var(--accent-soft); font-size: 13px; }
+
+.demo-banner { padding: 9px 32px; border-bottom: 1px solid var(--line-strong); background: var(--hatch-soft), var(--rail); color: var(--secondary); font-size: 13px; }
+.demo-banner strong { color: var(--text); }
+.page { max-width: 1320px; margin: 0 auto; padding: 28px 32px 64px; }
+
+@media (max-width: 1119px) {
+  .shell { display: block; background: none; }
+  .rail { position: static; height: auto; flex-flow: row wrap; align-items: center; gap: 12px 20px; padding: 12px 24px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .rail-pickers { order: 3; flex: 1 1 100%; grid-template-columns: 1fr 1fr; }
+  .rail .picker-branch { display: grid; }
+  .rail-end { margin: 0 0 0 auto; padding: 0; border: 0; }
+  .rail-end .button { width: auto; }
+  .operator { flex: none; margin: 0; }
+  .branches { display: none; }
+  .branches:has(form[data-truncated]) { display: block; order: 4; flex: 1 1 100%; }
+  .branches:has(form[data-truncated]) > :not(form) { display: none; }
+  .branches form { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .branches form p { grid-column: 1 / -1; }
+  .demo-banner { padding: 9px 24px; }
+  .page { padding: 24px 24px 56px; }
+}
+@media (max-width: 600px) {
+  .rail { padding: 12px 16px; }
+  .rail-pickers { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  .rail-end:has(.operator) { flex: 1 1 100%; }
+  .operator { flex: 1 1 100%; }
+  .demo-banner { padding: 9px 16px; }
+  .page { padding: 20px 16px 48px; }
+}

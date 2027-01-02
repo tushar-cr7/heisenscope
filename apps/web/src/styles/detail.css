@@ -1,0 +1,198 @@
+.back { display: inline-block; margin: -4px 0 12px -8px; padding: 4px 8px; border-radius: 4px; font-size: 13px; color: var(--secondary); text-decoration: none; }
+.back span { display: inline-block; transition: transform .15s var(--ease); }
+.back:hover { color: var(--text); background: var(--raised); }
+.back:hover span { transform: translateX(-2px); }
+.test-head { display: grid; gap: 4px; }
+.test-head h1 { font-size: 26px; }
+.test-where { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; color: var(--secondary); }
+.scopes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.scopes .quiet.mono { display: block; }
+.scopes + .notice { margin-top: 20px; }
+.scopes a:not(.button) { display: flex; align-items: center; gap: 16px; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius); color: var(--secondary); text-decoration: none; transition: background-color .12s, border-color .12s; }
+.scopes a:not(.button):hover { background: var(--raised); border-color: var(--control); }
+.scopes a[aria-current] { color: var(--text); border-color: var(--accent-fill); background: var(--accent-soft); }
+.scope-pages { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+
+/* The decision */
+.decision { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(0, 1.55fr); margin-top: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.decision-verdict { padding: 20px 24px; }
+.decision h2, .decision dt { font-size: 13px; font-weight: 500; color: var(--secondary); letter-spacing: 0; }
+.decision-label { margin: 8px 0; }
+.decision-label .badge { gap: 12px; font-size: 28px; line-height: 1.2; letter-spacing: -.02em; }
+.decision-label .glyph { width: 36px; height: 36px; padding: 8px; border-radius: 8px; }
+.decision-reason { max-width: 52ch; }
+.decision-verdict .quiet { margin-top: 8px; }
+.scope-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--secondary); font-size: 13px; }
+.scope-line, .scopes a, .test-where > span, .back { overflow-wrap: anywhere; }
+.scope-line strong { color: var(--text); font-weight: 500; }
+.decision-facts { display: grid; grid-template-columns: 1.7fr 1fr 1fr; border-left: 1px solid var(--line); }
+.decision-facts > div { padding: 20px; }
+.decision-facts > div + div { border-left: 1px solid var(--line); }
+.decision-facts .small { margin: 8px 0 4px; font-size: 16px; font-weight: 500; }
+.decision-facts .quiet { font-size: 12px; }
+.decision-facts .axis { margin-bottom: 10px; }
+.figure { font-size: 32px; line-height: 1.35; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+
+/* What a person decided stands beside what the evidence says. */
+.investigation { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 20px; align-items: start; }
+.findings { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+@media (min-width: 1360px) {
+  .investigation[data-aside] { grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; margin-top: 28px; }
+  .investigation > .quarantine { grid-column: 2; grid-row: 1; }
+  .findings { grid-column: 1; grid-row: 1; }
+}
+/* Stays in view next to the evidence, unless a long history would hide its own end. */
+@media (min-width: 1360px) and (min-height: 860px) {
+  .investigation > .quarantine:not(:has(.history li:nth-child(3))) { position: sticky; top: 24px; }
+}
+
+/* Environments, all on one scale */
+.environments caption { margin-top: 2px; }
+.environments tbody tr { transition: background-color .1s; }
+.environments tbody > tr > * { vertical-align: middle; }
+.environments tr[data-shown] { background: var(--surface); }
+.environments tr[data-shown] > th { box-shadow: inset 2px 0 0 var(--accent); }
+.environments th button { justify-content: flex-start; font-family: var(--mono); font-size: 13px; margin-left: -6px; text-align: left; }
+.environments tbody th { min-width: 180px; }
+.environments :is(th, td) { padding-inline: 8px; }
+.environments th button[aria-pressed="true"] { color: var(--text); font-weight: 500; }
+.environments th .tag { margin-left: 4px; }
+.environments thead th:nth-child(5) { width: 36%; }
+.environments thead .axis { width: calc(100% - 62px); }
+.environments .rate-basis { display: block; font-size: 12px; }
+.rate { display: grid; grid-template-columns: minmax(80px, 1fr) 50px; align-items: center; gap: 12px; font-variant-numeric: tabular-nums; }
+.axis { display: flex; justify-content: space-between; font-size: 11px; line-height: 1.5; color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+
+/* Both scales run from 0 to 1. The rate is a filled band around a line, the score a point on a ruler. */
+.interval { position: relative; display: block; height: 20px; border-inline: 1px solid var(--line-strong); background: linear-gradient(var(--line-strong), var(--line-strong)) center / 100% 1px no-repeat, linear-gradient(var(--line-strong), var(--line-strong)) center / 1px 100% no-repeat; }
+.interval > span { position: absolute; }
+.interval-band { top: 5px; height: 10px; min-width: 2px; border-radius: 2px; background: var(--rate-fill); opacity: .55; }
+.interval-center { top: 1px; width: 2px; height: 18px; margin-left: -1px; background: var(--rate); }
+.interval[data-kind="score"] { background: linear-gradient(var(--line-strong), var(--line-strong)) center / 100% 1px no-repeat, repeating-linear-gradient(to right, var(--line-strong) 0 1px, transparent 1px 10%) center / 100% 8px no-repeat; }
+.interval-bounds { top: 2px; height: 16px; border: 1.5px solid var(--score); border-block-color: transparent; background: var(--hatch); }
+.interval-point { top: 4px; width: 12px; height: 12px; margin-left: -6px; border-radius: 2px; background: var(--score); box-shadow: 0 0 0 2px var(--surface); transform: rotate(45deg); }
+.interval[data-past] { --rate: var(--neutral); --rate-fill: var(--neutral-fill); --score: var(--neutral); }
+.interval[data-past] .interval-band { background: var(--hatch); box-shadow: inset 0 0 0 1px var(--neutral-fill); opacity: 1; }
+
+/* Evidence of one environment */
+.evidence { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.evidence-past { display: flex; align-items: center; gap: 8px; margin-top: -8px; color: var(--secondary); font-size: 13px; }
+.quantities { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.quantities > div { padding: 18px 20px 20px; }
+.quantities > div + div { border-left: 1px solid var(--line); }
+.quantities .axis { margin-bottom: 10px; }
+.quantities .quiet { margin-top: 4px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 28px; }
+.facts > div { padding: 12px 0; border-top: 1px solid var(--line); }
+.facts dt { font-size: 12px; color: var(--muted); }
+.facts dd { font-variant-numeric: tabular-nums; }
+.facts dd.quiet { font-size: 12px; }
+.facts .wrap { word-break: break-all; }
+
+/* The trace: one strip per commit */
+.timeline { padding: 18px 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.timeline h3 { color: var(--text); font-size: 14px; }
+.timeline .notice, .panel .notice { justify-items: start; padding: 12px 0 0; border: 0; text-align: left; }
+.trace { display: grid; grid-template-columns: 48px minmax(0, 1fr); margin-top: 16px; }
+.trace-rails { position: relative; font-size: 11px; color: var(--muted); }
+.trace-rails span { position: absolute; top: 7px; }
+.trace-rails span + span { top: 37px; }
+.commits { display: flex; flex-wrap: wrap; align-items: flex-start; row-gap: 14px; }
+.commits > li { position: relative; padding: 0 6px; border-left: 1px solid var(--line); min-width: 70px; }
+.commits > li > ol { position: relative; background: linear-gradient(var(--line), var(--line)) 0 15px / 100% 1px no-repeat, linear-gradient(var(--line), var(--line)) 0 45px / 100% 1px no-repeat; }
+.commits > li[data-mixed] { background: linear-gradient(var(--amber-fill), var(--amber-fill)) 0 0 / 100% 2px no-repeat, #1b1811; }
+.commits svg:not(.glyph) { position: absolute; left: 6px; top: 0; pointer-events: none; fill: none; stroke: var(--control); stroke-width: 1.5; }
+.commits svg .flips { stroke: var(--amber); stroke-width: 2.5; }
+.commits ol li { position: absolute; z-index: 1; display: grid; place-items: center; width: 24px; height: 24px; }
+.commits ol li .glyph { width: 16px; height: 16px; padding: 3px; border-radius: 50%; background: #10302a; box-shadow: 0 0 0 2px var(--surface); transition: transform .12s var(--ease); }
+.commits ol li:hover .glyph { transform: scale(1.3); }
+.commits ol li[data-outcome="passed"] { color: var(--green); }
+.commits ol li[data-outcome="failed"] { color: #fff; }
+.commits ol li[data-outcome="failed"] .glyph { background: var(--red-fill); border-radius: 4px; }
+.commits ol li[data-outcome="skipped"], .commits ol li[data-excluded] { color: var(--secondary); }
+.commits ol li:is([data-outcome="skipped"], [data-excluded]) .glyph { background: var(--surface); outline: 1px dashed var(--control); outline-offset: -1px; }
+.commits > li > p { display: grid; padding: 2px 0 4px 4px; }
+.commits > li > p .mono { color: var(--muted); font-size: 11px; }
+.flip-count { color: var(--amber); font-size: 11px; line-height: 1.3; }
+.readout { grid-column: 1 / -1; margin-top: 10px; padding: 7px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); font: 12px/1.5 var(--mono); }
+.readout[data-idle] { color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 12px; color: var(--secondary); font-size: 12px; }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.legend li:nth-child(1) .glyph { color: var(--green); }
+.legend li:nth-child(2) .glyph { color: var(--red); }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+.swatch[data-excluded] { border: 1px dashed var(--control); }
+.swatch[data-flip] { width: 2.5px; border-radius: 0; background: var(--amber); }
+.timeline > .quiet { margin-top: 10px; }
+.timeline details { margin-top: 10px; }
+.timeline summary, .diagnosis summary { color: var(--accent); width: fit-content; }
+.timeline details table { margin-top: 10px; }
+[data-unconfirmed] .commits svg .flips { stroke: var(--control); }
+[data-unconfirmed] .commits ol li .glyph { background: var(--raised); color: var(--muted); }
+[data-unconfirmed] .commits > li[data-mixed] { background: none; }
+
+/* Quarantine: what a person decided */
+.panel-state { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 14px; }
+.panel-state strong { font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+.panel-state:not([data-quarantined]) strong { color: var(--secondary); font-weight: 500; }
+.panel-meaning { margin-top: 6px; color: var(--secondary); }
+.unlock { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; }
+.control { max-width: 640px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.control label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 13px; }
+.control input, .control textarea { width: 100%; display: block; }
+.control > .quiet { margin-top: 10px; }
+.panel .problem { margin-top: 8px; }
+.history { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.history ol { margin-top: 12px; }
+.history li { position: relative; padding: 0 0 18px 20px; }
+.history li:last-child { padding-bottom: 0; }
+.history li::before { content: ""; position: absolute; left: 0; top: 6px; width: 9px; height: 9px; border: 2px solid var(--control); border-radius: 50%; }
+.history li[data-action="quarantine"]::before { background: var(--control); }
+.history li:not(:last-child)::after { content: ""; position: absolute; left: 4px; top: 19px; bottom: -2px; width: 1px; background: var(--line-strong); }
+.history time { display: block; color: var(--muted); font-size: 12px; }
+.history .prose { margin-top: 4px; }
+.history .quiet { margin-top: 4px; font-size: 12px; }
+
+/* Hypotheses: a dashed frame, because nothing in it has been established */
+.diagnosis { border-style: dashed; border-color: var(--line-strong); }
+.diagnosis > p:not(.source) { margin-top: 6px; }
+.diagnosis h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; }
+.observations { margin-top: 8px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+.observations li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; padding: 10px 14px; }
+.observations li + li { border-top: 1px solid var(--line); }
+.observations .observation-id { color: var(--accent); line-height: 20px; }
+.observations pre { font-family: var(--mono); font-size: 12px; line-height: 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.observations .quiet { font-size: 12px; }
+.hypotheses { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
+.hypotheses > * > * + * { margin-top: 6px; }
+.cause { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.hypotheses > * .cause { margin-top: 14px; }
+.cause strong { font-size: 16px; }
+.hypotheses h4 { margin-top: 14px; }
+.steps { list-style: square; padding-left: 18px; }
+.steps li::marker { color: var(--control); }
+.steps li + li { margin-top: 4px; }
+.hypotheses summary { margin-top: 20px; }
+
+@media (max-width: 1240px) {
+  .decision { grid-template-columns: minmax(0, 1fr); }
+  .decision-facts { border-left: 0; border-top: 1px solid var(--line); }
+}
+@container (max-width: 660px) {
+  .environments tbody th { min-width: 0; }
+  .environments .rate { justify-self: stretch; }
+  .hypotheses { grid-template-columns: minmax(0, 1fr); }
+  .environments tr[data-shown] { padding-left: 12px; box-shadow: inset 2px 0 0 var(--accent); }
+  .environments tr[data-shown] > th { box-shadow: none; }
+}
+@media (max-width: 700px) {
+  .decision-verdict, .decision-facts > div { padding: 16px; }
+  .quantities { grid-template-columns: minmax(0, 1fr); }
+  .decision-facts { grid-template-columns: 1fr 1fr; }
+  .decision-facts > div:first-child { grid-column: 1 / -1; }
+  .decision-facts > div + div, .quantities > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .decision-facts > div:last-child { border-left: 1px solid var(--line); }
+  .panel, .timeline { padding: 16px; }
+  .trace { grid-template-columns: minmax(0, 1fr); }
+  .trace-rails { display: none; }
+}

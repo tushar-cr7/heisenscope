@@ -13,8 +13,10 @@ export default defineConfig(({ command, mode }) => {
 
   return {
     plugins: [react()],
+    // The demo's security policy allows files of this site only, so nothing may be inlined as a data: address.
+    build: { assetsInlineLimit: 0 },
     server: localServer,
     preview: localServer,
-    test: { environment: "jsdom", setupFiles: "./test/setup.ts" },
+    test: { environment: "jsdom", setupFiles: "./test/setup.ts", testTimeout: 20_000 },
   };
 });

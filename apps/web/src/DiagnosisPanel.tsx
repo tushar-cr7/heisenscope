@@ -53,7 +53,7 @@ export function DiagnosisPanel({ reader, repositoryId, branch, testId, scopeId, 
   }
 
   return (
-    <section className="panel" aria-labelledby="diagnosis-title" data-unconfirmed={unconfirmed || undefined}>
+    <section className="panel diagnosis fluid" aria-labelledby="diagnosis-title" data-unconfirmed={unconfirmed || undefined}>
       <p className="source">Hypotheses</p>
       <h2 id="diagnosis-title">Why it might be flaky</h2>
       {!data ? error ? <p role="alert">Hypotheses could not be read. {explain(error)} <button type="button" className="plain" onClick={refresh}>Try again</button></p> : <Loading what="hypotheses" /> :
@@ -62,7 +62,7 @@ export function DiagnosisPanel({ reader, repositoryId, branch, testId, scopeId, 
           <h3>What was observed</h3>
           <ul className="observations">
             {data.observations.map(item => (
-              <li key={item.id}><span className="mono" aria-label={`Observation ${item.id}`}>{item.id}</span>
+              <li key={item.id}><span className="mono observation-id" aria-label={`Observation ${item.id}`}>{item.id}</span>
                 {item.kind === "failure" ? <div><pre>{item.text}</pre><span className="quiet">Seen in {number(item.count)} of the recorded failures</span></div> : <p>{item.text}</p>}</li>
             ))}
           </ul>

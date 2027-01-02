@@ -20,6 +20,17 @@ describe("the demo's security policy", () => {
     expect(read("vite.config.ts")).toContain("assetsInlineLimit: 0"); // small files would become data: addresses
   });
 
+  it("is as strict for the dashboard, which may also reach its API", () => {
+    const { headers } = JSON.parse(read("../../vercel.json")) as { headers: { source: string; headers: { key: string; value: string }[] }[] };
+    expect(headers.map(rule => rule.source)).toEqual(["/(.*)"]);
+    const policy = headers[0]!.headers.find(header => header.key === "Content-Security-Policy")!.value;
+    const rules = new Map(policy.split("; ").map(rule => [rule.split(" ")[0], rule.split(" ").slice(1)]));
+    expect(rules.get("default-src")).toEqual(["'self'"]);
+    expect(rules.get("frame-ancestors")).toEqual(["'none'"]);
+    expect(rules.get("connect-src")).toEqual([expect.stringMatching(/^https:\/\/[a-z0-9.-]+$/)]); // one exact address
+    expect(policy).not.toMatch(/unsafe|\*|data:/);
+  });
+
   it("covers fonts that come with their license", () => {
     const fonts = readdirSync(resolve(web, "src/fonts"));
     expect(fonts.filter(name => name.endsWith(".woff2"))).toHaveLength(3);

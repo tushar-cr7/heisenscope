@@ -2,7 +2,7 @@
 
 How the API, worker, Redis, dashboard and database are configured in production. **Nothing here has been applied to a hosted service.** Deployment waits for the gates in the [production checklist](production-checklist.md).
 
-> **Merging to `main` deploys.** Railway and Vercel both build from it. Finish steps 1–5 of the [rollout](#rollout) first, or switch off automatic deployments.
+> **Know what a merge to `main` starts.** Vercel's Git connection was removed on 30 December 2026, so the dashboard is deployed by hand. Check in Railway's service settings whether the API still deploys from `main`. Before any automatic deployment is switched on, finish steps 1–5 of the [rollout](#rollout).
 
 ## Services
 
@@ -111,6 +111,8 @@ Use the official `redis:8.2` image, the version that CI tests. Set `REDIS_PASSWO
 | Output | `apps/web/dist` |
 | Node.js | 24.x |
 | `VITE_API_URL` | Production scope only |
+
+[vercel.json](../../vercel.json) sets the security headers, and Vercel reads it from the directory that is deployed. Its `connect-src` names the API's address. **If that address changes, change it there and in `VITE_API_URL` together**, or the browser blocks every request.
 
 The address becomes part of the page, so changing it needs a new build. Preview deployments have no allowed CORS origin and cannot read the API. Keep it that way.
 
